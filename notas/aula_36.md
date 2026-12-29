@@ -1,4 +1,4 @@
-# ADD-A36 – Apresentação dos projetos e síntese final
+# ADD-A36 – Apresentação dos projetos e síntese
 
 **Pré-requisitos:** todo o curso; em especial, conclusões ([aula 35](aula_35.md)) e incerteza ([aula 15](aula_15.md)). **Base:** `painel_pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

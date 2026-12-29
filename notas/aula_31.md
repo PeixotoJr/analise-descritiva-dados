@@ -1,4 +1,4 @@
-# ADD-A31 – Princípios de design de dashboards
+# ADD-A31 – Design de dashboards
 
 **Pré-requisitos:** hierarquia ([aula 22](aula_22.md)) e KPIs ([aula 30](aula_30.md)). **Base:** `lojas_mensal.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

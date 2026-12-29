@@ -3,7 +3,7 @@
 Do dado bruto à decisão: preparar, descrever, relacionar e comunicar.
 Prof. Me. Júlio Peixoto da Silva Júnior. Curso de 72 h, em 36 encontros de 2 h.
 
-> **Fase 3 de 6 concluída.** Notebooks, dados, listas, guias, aplicativos, o pacote Python, os 21 laboratórios web e as notas das 36 aulas estão completos. Faltam o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
+> **Fase 4 de 6 concluída.** Notebooks, dados, listas, guias, aplicativos, o pacote Python, os 21 laboratórios web, as notas das 36 aulas e o portal estão completos. Faltam a automação e a publicação. Os slides aguardam a autorização da UNIFOR para publicar o template.
 
 A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sintéticos**. Nenhum resultado vale como fato do mercado.
 
@@ -61,6 +61,13 @@ A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sinté
 
 ## Começar
 
+**Portal da disciplina:** reúne tudo por aula, com notas, laboratórios, notebooks e exercícios. Ele é gerado a partir destes arquivos:
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/gerar_portal.py            # grava em build/portal; abra index.html com dois cliques
+```
+
 **Laboratórios web, no computador ou no celular:** baixe o repositório e abra `web/index.html` com dois cliques. Não precisa de instalação, conta nem internet. No GitHub, os links da tabela mostram o código; eles abrirão prontos quando o portal existir.
 
 **No Google Colab, sem instalar nada:** baixe o notebook da tabela, abra [colab.research.google.com](https://colab.research.google.com) e use *Arquivo > Fazer upload de notebook*. A primeira leitura de dados pede o CSV, que está em [datasets](datasets).
@@ -87,6 +94,7 @@ streamlit run laboratorios/unidade_04/app_painel_aroeira.py  # painel executivo,
 |---|---|
 | [laboratorios](laboratorios) | 35 notebooks e 2 aplicativos |
 | [web](web) | laboratórios interativos em JavaScript |
+| [site](site) | estilo, comportamento e configuração do portal; as páginas são geradas |
 | [notas](notas) | notas de aula |
 | [datasets](datasets) | bases sintéticas; veja o [dicionário](docs/dicionario-de-dados.md) |
 | [atividades](atividades) | listas de exercícios das quatro unidades |
@@ -121,7 +129,9 @@ python scripts/verificar_publicacao.py    # trava contra gabaritos, dados pessoa
 npm install && npm run lint               # só para quem mexe nos laboratórios web
 ```
 
-Os testes dos laboratórios web usam o Node.js e o Chrome ou Chromium. Sem eles, são pulados com aviso.
+Os testes dos laboratórios web e do portal usam o Node.js e o Chrome ou Chromium. Sem eles, são pulados com aviso.
+
+O portal não é editado à mão: para mudar uma página, mude a nota, a lista ou o guia e gere de novo. O endereço do repositório fica em `site/config.json`; quando for preenchido, surgem os links do Colab.
 
 A tabela de aulas é gerada por `python scripts/gerar_planejamento.py`. Os notebooks também são gerados, no repositório do professor: para corrigir um deles, abra uma *issue*.
 

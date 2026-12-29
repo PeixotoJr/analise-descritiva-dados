@@ -1,4 +1,4 @@
-# ADD-A27 – Dispersão, mapas de calor e relações entre variáveis
+# ADD-A27 – Dispersão e mapas de calor
 
 **Pré-requisitos:** correlação ([aula 13](aula_13.md)) e canais visuais ([aula 21](aula_21.md)). **Base:** `pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

@@ -1,4 +1,4 @@
-# ADD-A32 – Oficina de Data Studio: dados e primeira página
+# ADD-A32 – Dashboards no Data Studio (Looker Studio)
 
 **Pré-requisitos:** preparação dos dados ([aula 5](aula_05.md)) e KPIs ([aula 30](aula_30.md)). **Base:** `pedidos.csv` e `clientes.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

@@ -1,4 +1,4 @@
-# ADD-A25 – Histogramas, densidades e formas da distribuição
+# ADD-A25 – Histogramas e distribuições
 
 **Pré-requisitos:** classes e histograma ([aula 8](aula_08.md)) e percentis ([aula 10](aula_10.md)). **Base:** `pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

@@ -2,6 +2,17 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.7.0 – 29/12/2026 (Fase 4, portal; não publicada)
+
+### Acrescentado
+- Portal da disciplina, gerado por `scripts/gerar_portal.py`: 56 páginas, com uma por aula, além dos 21 laboratórios. Abre do disco ou no GitHub Pages, sem rastreadores.
+- Cada aula reúne nota, laboratório, notebook, exercícios e leituras. A página de aulas tem busca por assunto.
+- `site/config.json`, com o endereço do repositório. Enquanto estiver vazio, não há links para o Colab.
+- Testes do portal: links e âncoras, conteúdo, fórmulas, celular, teclado, acessibilidade e uso sem JavaScript.
+
+### Alterado
+- Títulos de 12 notas da Unidade IV, agora iguais aos do planejamento e dos slides.
+
 ## 0.6.0 – 29/12/2026 (Fase 3, Unidade IV; não publicada)
 
 ### Acrescentado

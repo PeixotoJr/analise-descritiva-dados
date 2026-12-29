@@ -26,19 +26,19 @@ Uma página por aula, para ler antes ou depois do encontro. Complementam os slid
 | [20](aula_20.md) | Matriz de confusão, corte e responsabilidade |
 | [21](aula_21.md) | Fundamentos da visualização e percepção |
 | [22](aula_22.md) | Princípios de design da informação |
-| [23](aula_23.md) | Escolha do gráfico conforme a pergunta |
-| [24](aula_24.md) | Gráficos de barras e linhas |
-| [25](aula_25.md) | Histogramas, densidades e formas da distribuição |
-| [26](aula_26.md) | Boxplots e comparação de grupos |
-| [27](aula_27.md) | Dispersão, mapas de calor e relações entre variáveis |
+| [23](aula_23.md) | A escolha do gráfico |
+| [24](aula_24.md) | Barras e linhas |
+| [25](aula_25.md) | Histogramas e distribuições |
+| [26](aula_26.md) | Boxplots e comparação entre grupos |
+| [27](aula_27.md) | Dispersão e mapas de calor |
 | [28](aula_28.md) | Cor, acessibilidade e gráficos enganosos |
 | [29](aula_29.md) | Storytelling com dados |
-| [30](aula_30.md) | Indicadores-chave de desempenho (KPIs) |
-| [31](aula_31.md) | Princípios de design de dashboards |
-| [32](aula_32.md) | Oficina de Data Studio: dados e primeira página |
-| [33](aula_33.md) | Filtros, interatividade e segmentação |
-| [34](aula_34.md) | Dashboards para públicos diferentes e Google AI Studio |
-| [35](aula_35.md) | Oficina de validação do projeto |
-| [36](aula_36.md) | Apresentação dos projetos e síntese final |
+| [30](aula_30.md) | Indicadores de desempenho (KPIs) |
+| [31](aula_31.md) | Design de dashboards |
+| [32](aula_32.md) | Dashboards no Data Studio (Looker Studio) |
+| [33](aula_33.md) | Filtros, segmentação e interatividade |
+| [34](aula_34.md) | Painéis por público e Google AI Studio |
+| [35](aula_35.md) | Oficina do projeto: validar e comunicar |
+| [36](aula_36.md) | Apresentação dos projetos e síntese |
 
 A Rede Aroeira é fictícia, e seus dados são sintéticos. Os números citados são conferidos por teste automático.

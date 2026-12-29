@@ -1,4 +1,4 @@
-# ADD-A24 – Gráficos de barras e linhas
+# ADD-A24 – Barras e linhas
 
 **Pré-requisitos:** escolha do gráfico ([aula 23](aula_23.md)). **Base:** `lojas_mensal.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

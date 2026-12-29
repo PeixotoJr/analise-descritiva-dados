@@ -25,6 +25,11 @@ Alunos e colegas podem apontar erros, sugerir exercícios e propor melhorias. Ab
 - Tudo funciona por teclado, em tela de 360 px e sem acesso à rede. Nada é enviado nem guardado.
 - Execute `npm run lint` e `pytest tests/web`.
 
+## Portal
+
+- As páginas são geradas por `python scripts/gerar_portal.py`. Edite a nota, a lista ou o guia, e nunca o arquivo gerado.
+- Aparência e comportamento ficam em `site/`. Execute `pytest tests/portal`.
+
 ## Notação
 
 - Desvio-padrão amostral, com divisor n − 1. Se usar outro, avise.

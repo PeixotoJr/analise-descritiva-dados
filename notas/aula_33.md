@@ -1,4 +1,4 @@
-# ADD-A33 – Filtros, interatividade e segmentação
+# ADD-A33 – Filtros, segmentação e interatividade
 
 **Pré-requisitos:** incerteza ([aula 15](aula_15.md)), padrão e ruído ([aula 27](aula_27.md)) e Data Studio ([aula 32](aula_32.md)). **Base:** `painel_pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

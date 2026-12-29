@@ -1,4 +1,4 @@
-# ADD-A34 – Dashboards para públicos diferentes e Google AI Studio
+# ADD-A34 – Painéis por público e Google AI Studio
 
 **Pré-requisitos:** design de dashboards ([aula 31](aula_31.md)) e filtros ([aula 33](aula_33.md)). **Base:** `painel_pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

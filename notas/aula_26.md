@@ -1,4 +1,4 @@
-# ADD-A26 – Boxplots e comparação de grupos
+# ADD-A26 – Boxplots e comparação entre grupos
 
 **Pré-requisitos:** quartis e boxplot ([aula 10](aula_10.md)) e intervalo de confiança ([aula 15](aula_15.md)). **Base:** `pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

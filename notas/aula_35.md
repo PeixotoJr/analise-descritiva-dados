@@ -1,4 +1,4 @@
-# ADD-A35 – Oficina de validação do projeto
+# ADD-A35 – Oficina do projeto: validar e comunicar
 
 **Pré-requisitos:** Data Studio ([aula 32](aula_32.md)), filtros ([aula 33](aula_33.md)) e integridade ([aula 28](aula_28.md)). **Base:** `painel_pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

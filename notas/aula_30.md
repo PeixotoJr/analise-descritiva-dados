@@ -1,4 +1,4 @@
-# ADD-A30 – Indicadores-chave de desempenho (KPIs)
+# ADD-A30 – Indicadores de desempenho (KPIs)
 
 **Pré-requisitos:** probabilidade condicional ([aula 3](aula_03.md)) e storytelling ([aula 29](aula_29.md)). **Base:** `painel_pedidos.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

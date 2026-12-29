@@ -1,4 +1,4 @@
-# ADD-A23 – Escolha do gráfico conforme a pergunta
+# ADD-A23 – A escolha do gráfico
 
 **Pré-requisitos:** escalas de mensuração ([aula 2](aula_02.md)) e canais visuais ([aula 21](aula_21.md)). **Base:** `lojas_mensal.csv`, da Rede Aroeira (empresa fictícia, dados sintéticos).
 

@@ -2,6 +2,6 @@
   "name": "analise-descritiva-dados-web",
   "private": true,
   "description": "Só para verificar o código dos laboratórios web. Eles rodam sem instalar nada.",
-  "scripts": { "lint": "eslint web" },
+  "scripts": { "lint": "eslint web site" },
   "devDependencies": { "@eslint/js": "10.0.1", "eslint": "10.17.0", "globals": "17.0.0" }
 }
