@@ -6,4 +6,4 @@ Os notebooks não dependem deste pacote: cada um traz o que precisa, para abrir 
 from . import classificacao, dados, descritiva, graficos, indicadores, probabilidade, qualidade, regressao
 
 __all__ = ["classificacao", "dados", "descritiva", "graficos", "indicadores", "probabilidade", "qualidade", "regressao"]
-__version__ = "0.4.0"
+__version__ = "0.5.0"

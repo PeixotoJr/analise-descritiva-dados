@@ -85,3 +85,4 @@ A forma levanta a hipótese. A conversa com a operação confirma.
 - Exercícios: [lista da Unidade II](../atividades/lista_unidade_02.md), questões 23 a 26
 - Convenções: [curtose](../docs/convencoes-de-calculo.md)
 - Leituras: Belfiore (2015), Anscombe (1973) e Westfall (2014), na [bibliografia da unidade](../referencias/bibliografia_unidade_02.md)
+- Próxima: [aula 13](aula_13.md)

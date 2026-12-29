@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from analise import classificacao, dados, descritiva, probabilidade
+from analise import classificacao, dados, descritiva, probabilidade, regressao
 from scipy import stats
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -38,6 +38,27 @@ def test_medidas(x):
     assert r["m"] == pytest.approx(np.mean(x)) and r["md"] == pytest.approx(np.median(x)) and r["s"] == pytest.approx(np.std(x, ddof=1))
     assert r["a"] == pytest.approx(descritiva.quartis(x)) and r["b"] == pytest.approx(descritiva.quartis(x, "interpolacao"))
     assert r["c"] == pytest.approx(descritiva.cercas(x, 2))
+
+
+@pytest.mark.parametrize("gl", [1, 3, 10, 28, 286, 5000])
+def test_distribuicao_t(gl):
+    for c in (0.5, 0.8, 0.95, 0.99):
+        assert js("A.tCritico(d.c, d.g)", c=c, g=gl) == pytest.approx(stats.t.ppf((1 + c) / 2, gl), rel=1e-7)
+    for t in (0, 0.3, 2, 8.4, 40):
+        assert js("A.caudasT(d.t, d.g)", t=t, g=gl) == pytest.approx(2 * stats.t.sf(t, gl), rel=1e-6, abs=1e-12)
+
+
+def test_inferencia():
+    lojas = dados.carregar("lojas_mensal.csv")
+    for x, y in [(lojas["marketing_mil"].tolist(), lojas["receita_mil"].tolist()), ([1, 2, 3, 4, 5], [4, 5, 8, 9, 9])]:
+        r, ref = js("A.inferencia(d.x, d.y, 0.95)", x=x, y=y), regressao.ajustar(x, y)
+        assert (r["r2"], r["se"], r["ep"], r["p"]) == pytest.approx((ref.r2, ref.erro_regressao, ref.erros_padrao[1], ref.valores_p()[1]))
+        assert (r["de"], r["ate"]) == pytest.approx(tuple(ref.intervalos()[1]))
+
+
+def test_logistica():
+    p = rng.random(20).tolist()
+    assert js("d.p.map((p) => A.sigmoide(Math.log(A.chance(p))))", p=p) == pytest.approx(p)
 
 
 def test_modas():
@@ -155,6 +176,11 @@ def test_le_numeros_digitados(texto):
         "A.quartis([1, 2], 'outro')",
         "A.lerNumeros('2, x')",
         "A.forma([1, 1, 1, 1])",
+        "A.chance(1)",
+        "A.chance(0)",
+        "A.tCritico(1, 5)",
+        "A.tCritico(0.95, 0)",
+        "A.inferencia([1, 2], [1, 2])",
         "A.forma([1, 2, 3])",
         "A.classes([1, 2], 0, 0)",
         "A.classes([0, 1e6], 1, 0)",

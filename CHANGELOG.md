@@ -2,6 +2,13 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.5.0 – 29/12/2026 (Fase 3, Unidade III; não publicada)
+
+### Acrescentado
+- Três laboratórios web: `cobertura`, `residuos` e `logistica`. São 17 de 21.
+- Notas das aulas 13 a 20, com os números conferidos por teste.
+- Distribuição t, inferência na reta e sigmoide no núcleo em JavaScript, comparadas com o Python.
+
 ## 0.4.0 – 29/12/2026 (Fase 3, Unidade II; não publicada)
 
 ### Acrescentado

@@ -59,6 +59,7 @@ td input::-webkit-inner-spin-button { appearance: none; margin: 0; }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: .4rem .7rem; text-align: right; border-bottom: 1px solid var(--linha); font-weight: 400; }
 th:first-child, td:first-child { text-align: left; }
+.texto th, .texto td { text-align: left; }
 thead th, thead td { font-weight: 600; border-bottom: 2px solid var(--marinho); vertical-align: bottom; }
 .equacao { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 .equacao .katex-display { margin: .6rem 0; text-align: left; }

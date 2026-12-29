@@ -65,7 +65,8 @@ def test_todos_os_controles(abrir, modulo):
             for v in (c["min"], c["max"]):
                 mudar(pg, c["id"], v)
         elif c["tipo"] == "radio":
-            marcar(pg, c["nome"], c["valor"])
+            if pg.locator(f'input[name="{c["nome"]}"][value="{c["valor"]}"]').is_enabled():  # no jogo, só vale o primeiro palpite
+                marcar(pg, c["nome"], c["valor"])
         elif c["tipo"] == "checkbox":
             caixa = pg.locator(f"#{c['id']}")
             caixa.click() if caixa.is_enabled() else mudar(pg, c["id"], True)
@@ -353,6 +354,63 @@ def test_forma(abrir):
     x = pd.read_csv(RAIZ / "datasets/clientes.csv")["renda_mensal"]
     mudar(pg, "base", "renda")
     assert [texto(pg, i) for i in ("n_media", "n_md", "n_as", "n_cu")] == [br(x.mean(), 0), br(x.median(), 0), br(x.skew(), 2), br(x.kurt(), 2)]
+
+
+def test_cobertura(abrir):
+    """Em muitos estudos, a proporção de acertos se aproxima da confiança prometida, com qualquer n."""
+    pg = abrir("cobertura")
+    for conf, prometido in (("3", 95), ("1", 80)):
+        for n in ("0", "4"):
+            mudar(pg, "conf", conf)
+            mudar(pg, "n", n)
+            for _ in range(9):
+                pg.locator("#cem").click()
+            assert texto(pg, "n_est") == "1.000"
+            assert numero(pg, "n_ac") == pytest.approx(prometido, abs=4 * 100 * np.sqrt(prometido / 100 * (1 - prometido / 100) / 1000)), (conf, n)
+    pg.locator("#um").click()
+    assert texto(pg, "n_est") == "1.001"
+    larga = numero(pg, "n_larg")
+    mudar(pg, "n", 6)
+    assert numero(pg, "n_larg") < larga / 1.5
+
+
+def test_residuos(abrir):
+    """Cada defeito aparece na medida que deveria denunciá-lo. No jogo, a resposta fica escondida até o palpite."""
+    pg = abrir("residuos")
+    mudar(pg, "tipo", "nenhum")
+    base = {k: numero(pg, k) for k in ("n_esq", "n_dir", "n_vz")}
+    assert abs(base["n_vz"]) < 0.25 and 0.7 < base["n_dir"] / base["n_esq"] < 1.4
+    mudar(pg, "tipo", "funil")
+    assert numero(pg, "n_dir") > 2 * numero(pg, "n_esq")
+    mudar(pg, "tipo", "ondas")
+    assert numero(pg, "n_vz") > 0.4
+    mudar(pg, "tipo", "curva")
+    assert numero(pg, "n_vz") > 0.5 and numero(pg, "n_b1") == pytest.approx(2, abs=0.15)
+    mudar(pg, "tipo", "ponto")
+    a, r = (float(v.replace(",", ".")) for v in re.search(r"está a ([\d,]+) .* só ([\d,]+)\.", texto(pg, "leitura2")).groups())
+    assert a > 3 * r and numero(pg, "n_b1") < 1.5
+    marcar(pg, "modo", "jogo")
+    assert texto(pg, "n_r2") == "?" and not pg.locator("#g_dados").is_visible()
+    vistos = set()
+    for _ in range(15):
+        marcar(pg, "palpite", "nenhum")
+        vistos.add(re.search(r"(nenhum defeito|curva|funil|dependência)", texto(pg, "leitura")).group(1))
+        pg.locator("#outro").click()
+    assert len(vistos) == 4 and re.fullmatch(r"\d+ de 15 certas\.", texto(pg, "placar"))
+
+
+def test_logistica(abrir):
+    """Tabela da razão de chances e os dois clientes da aula 19."""
+    pg = abrir("logistica")
+    mudar(pg, "rc", 1.5)
+    for p, depois in ((10, "14,3%"), (50, "60,0%"), (90, "93,1%")):
+        mudar(pg, "p", p)
+        assert texto(pg, "p1") == depois
+    marcar(pg, "modo", "perfil")
+    assert texto(pg, "n_p") == "57,7%"
+    for id_, v in (("satisfacao", 5), ("reclamacoes", 0), ("meses", 36), ("app", False)):
+        mudar(pg, id_, v)
+    assert texto(pg, "n_p") == "7,9%"
 
 
 def test_dados_em_dia():

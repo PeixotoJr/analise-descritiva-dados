@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dobrar a chance é dobrar a probabilidade? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 19</p>
+<h1>Dobrar a chance é dobrar a probabilidade?</h1>
+</div></header>
+<main>
+<p class="abre">A regressão logística fala em <strong>razão de chances</strong> (<em>odds ratio</em>). Quase todo mundo ouve “probabilidade”, e não é a mesma coisa. Converta uma na outra e depois monte o perfil de um cliente da Rede Aroeira.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<fieldset><legend>Modo</legend><label class="opcao"><input type="radio" name="modo" value="conv" checked><span>Conversor</span></label><label class="opcao"><input type="radio" name="modo" value="perfil"><span>Perfil de um cliente</span></label></fieldset><fieldset id="c_conv"><div><div class="linha-nome"><label for="p">Probabilidade antes</label><output for="p"></output></div><input type="range" id="p" min="1" max="99" step="1" value="10" data-unidade="%"></div><div><div class="linha-nome"><label for="rc">Razão de chances</label><output for="rc"></output></div><input type="range" id="rc" min="0.1" max="5" step="0.1" value="2" data-unidade=""></div></fieldset><fieldset id="c_perfil" hidden><div><div class="linha-nome"><label for="satisfacao">Nota de satisfação</label><output for="satisfacao"></output></div><input type="range" id="satisfacao" min="1" max="5" step="1" value="2" data-unidade=""></div><div><div class="linha-nome"><label for="reclamacoes">Reclamações</label><output for="reclamacoes"></output></div><input type="range" id="reclamacoes" min="0" max="5" step="1" value="2" data-unidade=""></div><div><div class="linha-nome"><label for="meses">Meses de casa</label><output for="meses"></output></div><input type="range" id="meses" min="1" max="120" step="1" value="6" data-unidade=""></div><label class="opcao"><input type="checkbox" id="app" checked><span>Prefere o aplicativo</span></label></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><div id="d_conv" class="rolar"><table><thead><tr><td></td><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead><tbody><tr><th scope="row">Probabilidade</th><td id="p0"></td><td id="p1"></td></tr><tr><th scope="row">Chance</th><td id="o0"></td><td id="o1"></td></tr><tr><th scope="row">Log-chance</th><td id="z0"></td><td id="z1"></td></tr></tbody></table></div><div id="d_perfil" hidden><h2 class="sub">O que cada característica soma à log-chance</h2><svg id="partes"></svg><dl class="numeros"><div><dt>Probabilidade</dt><dd id="n_p"></dd></div><div><dt>Chance</dt><dd id="n_o"></dd></div><div><dt>Log-chance</dt><dd id="n_z"></dd></div></dl></div>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>A reta vive na log-chance, que vai a qualquer valor. A curva em S a leva para a probabilidade, que fica entre 0 e 1.</p>
+<h2>Como comunicar</h2><p>Diga em probabilidade, com um caso concreto: “de 10% para 18%”. Diga também que a previsão descreve um grupo de clientes parecidos, e não o destino de uma pessoa. E que o modelo mostra associação: resolver a reclamação pode ou não segurar o cliente.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Com razão de chances igual a 2, em que faixa a probabilidade quase dobra? Em que faixa ela mal se mexe? Como você reescreveria a manchete “hábito dobra o risco”?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_03/lab19_logistica.ipynb" download>Notebook da aula 19</a> · <a href="../../../notas/aula_19.md">Nota da aula 19</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

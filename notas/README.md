@@ -16,7 +16,15 @@ Uma página por aula, para ler antes ou depois do encontro. Complementam os slid
 | [10](aula_10.md) | Quartis, percentis e boxplot |
 | [11](aula_11.md) | Variância, desvio-padrão e coeficiente de variação |
 | [12](aula_12.md) | Assimetria, curtose e parecer descritivo |
+| [13](aula_13.md) | Correlação: associação não é causa |
+| [14](aula_14.md) | Regressão linear simples e mínimos quadrados |
+| [15](aula_15.md) | Ajuste e inferência na regressão |
+| [16](aula_16.md) | Regressão linear múltipla |
+| [17](aula_17.md) | Pressupostos, resíduos e diagnóstico |
+| [18](aula_18.md) | Multicolinearidade e escolha do modelo |
+| [19](aula_19.md) | Regressão logística: sigmoide e chances |
+| [20](aula_20.md) | Matriz de confusão, corte e responsabilidade |
 
-As notas das Unidades III e IV estão em desenvolvimento.
+As notas da Unidade IV estão em desenvolvimento.
 
 A Rede Aroeira é fictícia, e seus dados são sintéticos. Os números citados são conferidos por teste automático.

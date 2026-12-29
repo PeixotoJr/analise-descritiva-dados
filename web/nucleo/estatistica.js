@@ -107,6 +107,52 @@
     return (2 * (q3 - q1)) / Math.cbrt(x.length);
   }
 
+  /* Distribuição t: P(T <= t) pela beta incompleta (fração contínua de Lentz) e o valor crítico por bisseção. */
+  function lnGama(v) {
+    const c = [76.18009172947146, -86.50532032941678, 24.01409824083091, -1.231739572450155, 0.001208650973866179, -0.000005395239384953];
+    let s = 1.000000000190015, y = v;
+    c.forEach((k) => { s += k / ++y; });
+    return Math.log((2.5066282746310007 * s) / v) - (v + 5.5) + (v + 0.5) * Math.log(v + 5.5);
+  }
+  function betaIncompleta(a, b, x) {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    if (x > (a + 1) / (a + b + 2)) return 1 - betaIncompleta(b, a, 1 - x);
+    const seguro = (v) => (Math.abs(v) < 1e-300 ? 1e-300 : v);
+    let c = 1, d = 1 / seguro(1 - ((a + b) * x) / (a + 1)), h = d;
+    for (let m = 1; m <= 300; m++) {
+      let k = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
+      d = 1 / seguro(1 + k * d); c = seguro(1 + k / c); h *= d * c;
+      k = (-(a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
+      d = 1 / seguro(1 + k * d); c = seguro(1 + k / c);
+      const passo = d * c;
+      h *= passo;
+      if (Math.abs(passo - 1) < 1e-14) break;
+    }
+    return (Math.exp(lnGama(a + b) - lnGama(a) - lnGama(b) + a * Math.log(x) + b * Math.log(1 - x)) * h) / a;
+  }
+  /* Área das duas caudas além de |t|: é o valor-p bilateral. */
+  const caudasT = (t, gl) => betaIncompleta(gl / 2, 0.5, gl / (gl + t * t));
+  function tCritico(confianca, gl) {
+    if (!(confianca > 0 && confianca < 1) || !(gl >= 1)) throw new Error("Confiança entre 0 e 1 e ao menos 1 grau de liberdade.");
+    let a = 0, b = 1e4;
+    for (let i = 0; i < 200; i++) { const m = (a + b) / 2; if (caudasT(m, gl) > 1 - confianca) a = m; else b = m; }
+    return (a + b) / 2;
+  }
+
+  /* Reta com incerteza: erro típico, erro-padrão da inclinação, intervalo e valor-p. */
+  function inferencia(x, y, confianca = 0.95) {
+    if (x.length < 3) throw new Error("São necessários ao menos 3 pares.");
+    const r = minimosQuadrados(x, y), { sxx, syy } = somas(x, y), gl = x.length - 2, se = Math.sqrt(r.sq / gl), ep = se / Math.sqrt(sxx), margem = tCritico(confianca, gl) * ep;
+    return { ...r, r2: syy === 0 ? null : 1 - r.sq / syy, se, ep, de: r.b1 - margem, ate: r.b1 + margem, p: ep === 0 ? null : caudasT(r.b1 / ep, gl) };
+  }
+
+  const sigmoide = (z) => 1 / (1 + Math.exp(-z));
+  function chance(p) {
+    if (!(p > 0 && p < 1)) throw new Error("A chance exige probabilidade entre 0 e 1, sem os extremos.");
+    return p / (1 - p);
+  }
+
   /* P(evento | condição) a partir de contagens. */
   function condicional(casos, base) {
     if (!(casos >= 0) || casos > base) throw new Error("Os casos devem estar entre zero e a base.");
@@ -173,7 +219,7 @@
     return x;
   }
 
-  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, modas, forma, classes, sturges, freedmanDiaconis, somas, correlacao, somaQuadrados, minimosQuadrados, condicional, bayes, confusao, medidas, ganho, distorcao, sorteador, br, pct, lerNumeros };
+  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, modas, forma, classes, sturges, freedmanDiaconis, somas, correlacao, somaQuadrados, minimosQuadrados, caudasT, tCritico, inferencia, sigmoide, chance, condicional, bayes, confusao, medidas, ganho, distorcao, sorteador, br, pct, lerNumeros };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.ADD = Object.assign(raiz.ADD || {}, api);
 })(typeof window !== "undefined" ? window : globalThis);

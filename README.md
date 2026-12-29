@@ -3,7 +3,7 @@
 Do dado bruto à decisão: preparar, descrever, relacionar e comunicar.
 Prof. Me. Júlio Peixoto da Silva Júnior. Curso de 72 h, em 36 encontros de 2 h.
 
-> **Fase 3 de 6 em andamento.** Notebooks, dados, listas, guias, aplicativos e o pacote Python estão completos. Há 14 de 21 laboratórios web e as notas das Unidades I e II. Faltam os demais, o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
+> **Fase 3 de 6 em andamento.** Notebooks, dados, listas, guias, aplicativos e o pacote Python estão completos. Há 17 de 21 laboratórios web e as notas das Unidades I a III. Faltam os demais, o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
 
 A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sintéticos**. Nenhum resultado vale como fato do mercado.
 
@@ -33,14 +33,14 @@ A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sinté
 | A10 | II | Quartis, Percentis e Boxplot | aguarda autorização | [nota](notas/aula_10.md) | [lab10_quantis](laboratorios/unidade_02/lab10_quantis.ipynb) | [boxplot](web/modulos/boxplot/index.html) |
 | A11 | II | Variância, Desvio-Padrão e Coeficiente de Variação | aguarda autorização | [nota](notas/aula_11.md) | [lab11_dispersao](laboratorios/unidade_02/lab11_dispersao.ipynb) | [dispersao](web/modulos/dispersao/index.html) |
 | A12 | II | Assimetria, Curtose e Parecer Descritivo | aguarda autorização | [nota](notas/aula_12.md) | [lab12_forma](laboratorios/unidade_02/lab12_forma.ipynb) | [forma](web/modulos/forma/index.html) |
-| A13 | III | Correlação: Associação não é Causa | aguarda autorização | em desenvolvimento | [lab13_correlacao](laboratorios/unidade_03/lab13_correlacao.ipynb) | [correlacao](web/modulos/correlacao/index.html) |
-| A14 | III | Regressão Linear Simples e Mínimos Quadrados | aguarda autorização | em desenvolvimento | [lab14_mqo](laboratorios/unidade_03/lab14_mqo.ipynb) | [minimos-quadrados](web/modulos/minimos-quadrados/index.html) |
-| A15 | III | Ajuste e Inferência na Regressão | aguarda autorização | em desenvolvimento | [lab15_inferencia](laboratorios/unidade_03/lab15_inferencia.ipynb) | em desenvolvimento |
-| A16 | III | Regressão Linear Múltipla | aguarda autorização | em desenvolvimento | [lab16_multipla](laboratorios/unidade_03/lab16_multipla.ipynb) | — |
-| A17 | III | Pressupostos, Resíduos e Diagnóstico | aguarda autorização | em desenvolvimento | [lab17_diagnostico](laboratorios/unidade_03/lab17_diagnostico.ipynb) | em desenvolvimento |
-| A18 | III | Multicolinearidade e Escolha do Modelo | aguarda autorização | em desenvolvimento | [lab18_multicolinearidade](laboratorios/unidade_03/lab18_multicolinearidade.ipynb) | — |
-| A19 | III | Regressão Logística: Sigmoide e Chances | aguarda autorização | em desenvolvimento | [lab19_logistica](laboratorios/unidade_03/lab19_logistica.ipynb) | em desenvolvimento |
-| A20 | III | Matriz de Confusão, Corte e Responsabilidade | aguarda autorização | em desenvolvimento | [lab20_matriz_confusao](laboratorios/unidade_03/lab20_matriz_confusao.ipynb) | [corte](web/modulos/corte/index.html) |
+| A13 | III | Correlação: Associação não é Causa | aguarda autorização | [nota](notas/aula_13.md) | [lab13_correlacao](laboratorios/unidade_03/lab13_correlacao.ipynb) | [correlacao](web/modulos/correlacao/index.html) |
+| A14 | III | Regressão Linear Simples e Mínimos Quadrados | aguarda autorização | [nota](notas/aula_14.md) | [lab14_mqo](laboratorios/unidade_03/lab14_mqo.ipynb) | [minimos-quadrados](web/modulos/minimos-quadrados/index.html) |
+| A15 | III | Ajuste e Inferência na Regressão | aguarda autorização | [nota](notas/aula_15.md) | [lab15_inferencia](laboratorios/unidade_03/lab15_inferencia.ipynb) | [cobertura](web/modulos/cobertura/index.html) |
+| A16 | III | Regressão Linear Múltipla | aguarda autorização | [nota](notas/aula_16.md) | [lab16_multipla](laboratorios/unidade_03/lab16_multipla.ipynb) | — |
+| A17 | III | Pressupostos, Resíduos e Diagnóstico | aguarda autorização | [nota](notas/aula_17.md) | [lab17_diagnostico](laboratorios/unidade_03/lab17_diagnostico.ipynb) | [residuos](web/modulos/residuos/index.html) |
+| A18 | III | Multicolinearidade e Escolha do Modelo | aguarda autorização | [nota](notas/aula_18.md) | [lab18_multicolinearidade](laboratorios/unidade_03/lab18_multicolinearidade.ipynb) | — |
+| A19 | III | Regressão Logística: Sigmoide e Chances | aguarda autorização | [nota](notas/aula_19.md) | [lab19_logistica](laboratorios/unidade_03/lab19_logistica.ipynb) | [logistica](web/modulos/logistica/index.html) |
+| A20 | III | Matriz de Confusão, Corte e Responsabilidade | aguarda autorização | [nota](notas/aula_20.md) | [lab20_matriz_confusao](laboratorios/unidade_03/lab20_matriz_confusao.ipynb) | [corte](web/modulos/corte/index.html) |
 | A21 | IV | Fundamentos da Visualização e Percepção | aguarda autorização | em desenvolvimento | [lab21_percepcao](laboratorios/unidade_04/lab21_percepcao.ipynb) | em desenvolvimento |
 | A22 | IV | Princípios de Design da Informação | aguarda autorização | em desenvolvimento | [lab22_redesenho](laboratorios/unidade_04/lab22_redesenho.ipynb) | — |
 | A23 | IV | A Escolha do Gráfico | aguarda autorização | em desenvolvimento | [lab23_seletor](laboratorios/unidade_04/lab23_seletor.ipynb) | — |

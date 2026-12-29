@@ -35,6 +35,14 @@ def modelo_cancelamento(cli):
     return {"p": m.predict(teste).round(6).tolist(), "y": teste["cancelou"].tolist()}
 
 
+def coeficientes(cli):
+    """Modelo da aula 19, ajustado aos 1.200 clientes."""
+    m = smf.logit("cancelou ~ satisfacao + reclamacoes + meses_relacionamento + app", cli.assign(app=(cli["canal_preferido"] == "Aplicativo").astype(int))).fit(
+        disp=0
+    )
+    return {k: round(float(v), 8) for k, v in m.params.items()}
+
+
 def dados():
     ped, cli = pd.read_csv(D / "pedidos.csv"), pd.read_csv(D / "clientes.csv")
     lojas = pd.read_csv(D / "lojas_mensal.csv")
@@ -48,6 +56,7 @@ def dados():
         "marketing": lojas["marketing_mil"].tolist(),
         "receita": lojas["receita_mil"].tolist(),
         "cancelamento": modelo_cancelamento(cli),
+        "logistica": coeficientes(cli),
     }
 
 

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que quer dizer 95% de confiança? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 15</p>
+<h1>O que quer dizer 95% de confiança?</h1>
+</div></header>
+<main>
+<p class="abre">Aqui sabemos a verdade: cada mil reais a mais de marketing vem com <strong>R$ 4 mil</strong> de receita. Os pesquisadores não sabem. Cada um coleta a sua amostra, ajusta a reta e publica um intervalo. Repita o estudo muitas vezes e conte quantos acertam.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><div class="linha-nome"><label for="n">Lojas em cada estudo</label><output for="n"></output></div><input data-lista="5;10;20;30;50;100;200" type="range" id="n" min="0" max="6" step="1" value="3" data-unidade=""></div><div><div class="linha-nome"><label for="conf">Confiança</label><output for="conf"></output></div><input data-lista="50;80;90;95;99" type="range" id="conf" min="0" max="4" step="1" value="3" data-unidade="%"></div><div><div class="linha-nome"><label for="ruido">Ruído da receita</label><output for="ruido"></output></div><input type="range" id="ruido" min="20" max="200" step="20" value="100" data-unidade=" mil" data-antes="R$ "></div><div class="botoes principal"><button type="button" id="um" class="leve">Mais um</button><button type="button" id="cem">Mais 100</button></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<h2 class="sub">Os últimos 40 estudos</h2><ul class="legenda"><li><span style="background:#132190;height:.25rem;vertical-align:.25rem"></span>Contém o valor verdadeiro</li><li><span style="background:#D70000;height:.25rem;vertical-align:.25rem"></span>✕ Não contém</li></ul><svg id="fig"></svg><h2 class="sub">O último estudo</h2><svg id="ultimo"></svg><dl class="numeros"><div><dt>Estudos</dt><dd id="n_est"></dd></div><div><dt>Acertaram</dt><dd id="n_ac"></dd></div><div><dt>Largura média</dt><dd id="n_larg"></dd></div><div><dt>Descartam o zero</dt><dd id="n_det"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>O valor de <em>t</em>* depende da confiança e do tamanho da amostra. Mais confiança dá intervalo mais largo. Para estreitá-lo sem perder confiança, é preciso mais dados, menos ruído ou verbas mais diferentes entre as lojas.</p>
+<h2>Onde está a confiança?</h2><p>Ela está no <strong>método</strong>, e não em um intervalo específico. Depois de publicado, cada intervalo acerta ou erra. O que sabemos é que, usando este método sempre, cerca de 95% dos intervalos acertam. A última medida conta outra coisa: quantos estudos conseguem afirmar que a relação existe.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Reduza para 10 lojas. A proporção de acertos cai? O que piora, então? Se só fossem publicados os estudos que descartam o zero, o que o leitor pensaria sobre o tamanho do efeito?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_03/lab15_inferencia.ipynb" download>Notebook da aula 15</a> · <a href="../../../notas/aula_15.md">Nota da aula 15</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

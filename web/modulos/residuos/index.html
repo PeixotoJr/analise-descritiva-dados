@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que defeito é este? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 17</p>
+<h1>Que defeito é este?</h1>
+</div></header>
+<main>
+<p class="abre">Resíduo é o que a reta não explicou. Se o modelo está bom, o gráfico de resíduos é <strong>sem graça</strong>: uma nuvem sem desenho. Cada defeito deixa uma marca. Aprenda a reconhecê-las e depois tente adivinhar.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<fieldset><legend>Modo</legend><label class="opcao"><input type="radio" name="modo" value="ver" checked><span>Veja cada defeito</span></label><label class="opcao"><input type="radio" name="modo" value="jogo"><span>Adivinhe o defeito</span></label></fieldset><fieldset id="c_ver"><div><label class="nome" for="tipo">Defeito</label><select id="tipo"><option value="curva" selected>Curva</option><option value="funil">Funil</option><option value="ondas">Dependência</option><option value="ponto">Ponto influente</option><option value="nenhum">Nenhum</option></select></div><div style="margin-top:.8rem"><div class="linha-nome"><label for="forca">Força</label><output for="forca"></output></div><input type="range" id="forca" min="0" max="5" step="0.5" value="3" data-unidade=""></div></fieldset><fieldset id="c_jogo" hidden><legend>Seu palpite</legend><label class="opcao"><input type="radio" name="palpite" value="nenhum"><span>Nenhum defeito</span></label><label class="opcao"><input type="radio" name="palpite" value="curva"><span>Curva</span></label><label class="opcao"><input type="radio" name="palpite" value="funil"><span>Funil</span></label><label class="opcao"><input type="radio" name="palpite" value="ondas"><span>Dependência</span></label><div class="botoes" style="margin-top:.6rem"><button type="button" id="outro">Outro gráfico</button></div><p class="dica" id="placar"></p></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<div id="g_dados"><h2 class="sub">Dados e reta</h2><svg id="fig"></svg></div><h2 class="sub">Resíduos</h2><svg id="res"></svg><dl class="numeros"><div><dt>R²</dt><dd id="n_r2"></dd></div><div><dt>Inclinação (certa: 2)</dt><dd id="n_b1"></dd></div><div><dt>Erro típico à esquerda</dt><dd id="n_esq"></dd></div><div><dt>Erro típico à direita</dt><dd id="n_dir"></dd></div><div><dt>Resíduos vizinhos, r</dt><dd id="n_vz"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><h2>O que cada defeito estraga</h2><div class="rolar"><table class="texto"><thead><tr><th scope="col">Desenho</th><th scope="col">Estraga</th><th scope="col">Tente</th></tr></thead><tbody>
+<tr><th scope="row">Curva</th><td>coeficientes e previsões</td><td>log, termo ao quadrado</td></tr><tr><th scope="row">Funil</th><td>margens e testes</td><td>log, erros robustos</td></tr><tr><th scope="row">Dependência</th><td>margens: falsa precisão</td><td>incluir o tempo, agrupar</td></tr><tr><th scope="row">Ponto influente</th><td>a reta inteira</td><td>conferir, mostrar com e sem</td></tr></tbody></table></div>
+<p>Falta um defeito nesta lista, e ele é o mais perigoso: a variável importante que ficou de fora. Nenhum gráfico de resíduos o denuncia. É preciso conhecer o negócio.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Escolha o funil e observe a inclinação e o R². Eles parecem bons? Que promessa ao cliente daria errado se você usasse a mesma margem de erro para todos?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_03/lab17_diagnostico.ipynb" download>Notebook da aula 17</a> · <a href="../../../notas/aula_17.md">Nota da aula 17</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>
