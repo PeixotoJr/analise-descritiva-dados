@@ -342,9 +342,13 @@ def notebooks():
         )
         linhas += f'<h2 id="unidade-{u}">Unidade {ROMANO[u - 1]} – {n}</h2><ul class="lista">{itens}</ul>'
     apps = "".join(f'<li><a href="{a}" download>{Path(a).name}</a>: {t}.</li>' for a, t in (("laboratorios/unidade_01/app_unidade_01.py", "do dado bruto à decisão"), ("laboratorios/unidade_04/app_painel_aroeira.py", "painel executivo, analítico e operacional")))
+    if config()["repositorio"]:
+        passos = "<p>Clique em <strong>Abrir no Colab</strong>, ao lado de cada notebook, e execute as células em ordem. É preciso ter uma conta Google. As bases são lidas direto do repositório.</p>"
+    else:
+        passos = '<ol><li>Baixe o notebook da aula.</li><li>Abra <a href="https://colab.research.google.com">colab.research.google.com</a>, com uma conta Google, e use <em>Arquivo &gt; Fazer upload de notebook</em>.</li><li>Execute as células em ordem. Quando pedir, envie o arquivo CSV, que está em <a href="dados.html">Dados</a>.</li></ol>'
     corpo = f"""<div class="prosa"><p class="abre">São 35 notebooks em Python, com controles para mexer nos dados. A aula 36 é a banca e não tem notebook.</p>
 <h2>No Google Colab, sem instalar nada</h2>
-<ol><li>Baixe o notebook da aula.</li><li>Abra <a href="https://colab.research.google.com">colab.research.google.com</a>, com uma conta Google, e use <em>Arquivo &gt; Fazer upload de notebook</em>.</li><li>Execute as células em ordem. Quando pedir, envie o arquivo CSV, que está em <a href="dados.html">Dados</a>.</li></ol>
+{passos}
 <h2>No seu computador</h2><p>Com Python 3.12 ou superior, instale as bibliotecas de <a href="requirements.txt" download>requirements.txt</a> e abra o notebook no Jupyter.</p>
 <h2>Aplicativos em Streamlit</h2><ul>{apps}</ul><p>Eles leem as bases em uma pasta chamada <code>datasets</code>, no mesmo lugar em que estão no repositório.</p></div>
 {linhas}"""

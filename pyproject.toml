@@ -1,6 +1,6 @@
 [project]
 name = "analise-descritiva-dados"
-version = "0.9.0"
+version = "0.9.1"
 description = "Material da disciplina Análise Descritiva de Dados: do dado bruto à decisão."
 readme = "README.md"
 # NumPy 2.5.3 e SciPy 1.18.1, as versões testadas, exigem Python 3.12 ou superior.

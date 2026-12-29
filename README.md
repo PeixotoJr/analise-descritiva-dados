@@ -70,7 +70,7 @@ python scripts/gerar_portal.py            # grava em build/portal; abra index.ht
 
 **Laboratórios web, no computador ou no celular:** baixe o repositório e abra `web/index.html` com dois cliques. Não precisa de instalação, conta nem internet. No GitHub, os links da tabela mostram o código; eles abrirão prontos quando o portal existir.
 
-**No Google Colab, sem instalar nada:** baixe o notebook da tabela, abra [colab.research.google.com](https://colab.research.google.com) e use *Arquivo > Fazer upload de notebook*. A primeira leitura de dados pede o CSV, que está em [datasets](datasets).
+**No Google Colab, sem instalar nada:** abra o notebook da tabela e clique em **Open in Colab**, no topo dele. É preciso ter uma conta Google. As bases são lidas direto deste repositório.
 
 **No computador**, com Python 3.12 ou superior, a partir desta pasta:
 

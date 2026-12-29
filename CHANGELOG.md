@@ -2,6 +2,11 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.9.1 – 29/12/2026 (primeiro envio ao GitHub)
+
+### Acrescentado
+- Botão para abrir cada notebook no Google Colab, com leitura das bases direto do repositório.
+
 ## 0.9.0 – 29/12/2026 (Fase 6, preparação para publicar)
 
 ### Acrescentado
