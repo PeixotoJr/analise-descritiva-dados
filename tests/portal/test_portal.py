@@ -3,33 +3,13 @@
 import json
 import re
 import subprocess
-from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote
 
 import gerar_portal as g
 import pytest
+import verificar_portal as v
 
 RAIZ = Path(__file__).resolve().parents[2]
-EXTERNOS = {"colab.research.google.com", "docs.cloud.google.com", "ai.google.dev"}
-
-
-class Leitor(HTMLParser):
-    def __init__(self, texto):
-        super().__init__()
-        self.links, self.ids, self.titulos, self.recursos = [], [], [], []
-        self.feed(texto)
-
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        if "id" in a:
-            self.ids.append(a["id"])
-        if tag == "a":
-            self.links.append(a["href"])
-        if tag in ("script", "link", "img") and (a.get("src") or a.get("href")):
-            self.recursos.append(a.get("src") or a["href"])
-        if re.fullmatch(r"h[1-6]", tag):
-            self.titulos.append(int(tag[1]))
 
 
 @pytest.fixture(scope="session")
@@ -39,7 +19,7 @@ def portal(tmp_path_factory):
 
 @pytest.fixture(scope="session")
 def lidas(portal):
-    return {f: Leitor(f.read_text(encoding="utf-8")) for f in portal.rglob("*.html")}
+    return v.ler(portal)
 
 
 def test_paginas_previstas(portal):
@@ -48,28 +28,25 @@ def test_paginas_previstas(portal):
     assert not list(portal.rglob("*.md"))
 
 
-def test_links_e_ancoras(portal, lidas):
-    quebrados = []
-    for f, p in lidas.items():
-        for alvo in p.links + p.recursos:
-            if alvo.startswith("data:"):
-                continue
-            if re.match(r"https?://", alvo):
-                if alvo.split("/")[2] not in EXTERNOS:
-                    quebrados.append(f"{f.name}: endereço externo não previsto: {alvo}")
-                continue
-            caminho, _, parte = unquote(alvo).partition("#")
-            destino = (f.parent / caminho).resolve() if caminho else f
-            if not destino.is_file() or portal.resolve() not in [*destino.resolve().parents]:
-                quebrados.append(f"{f.relative_to(portal)} -> {alvo}")
-            elif parte and parte not in lidas[portal / destino.relative_to(portal.resolve())].ids:
-                quebrados.append(f"{f.relative_to(portal)} -> {alvo} (âncora)")
-    assert quebrados == []
+def test_links_ancoras_e_nada_de_fora(portal):
+    """Sem link quebrado e sem rastreador, fonte ou script de terceiros carregado pela rede."""
+    assert v.verificar(portal) == []
 
 
-def test_nada_vem_de_fora(lidas):
-    """Sem rastreadores, fontes ou scripts de terceiros carregados pela rede."""
-    assert [r for p in lidas.values() for r in p.recursos if re.match(r"(https?:)?//", r)] == []
+@pytest.mark.parametrize(
+    "trecho, aviso",
+    [
+        ('<a href="nao_existe.html">x</a>', "link quebrado"),
+        ('<a href="aulas.html#nada">x</a>', "âncora inexistente"),
+        ('<a href="../fora.html">x</a>', "link quebrado"),
+        ('<a href="https://exemplo.com/">x</a>', "não previsto"),
+        ('<script src="https://exemplo.com/rastreador.js"></script>', "de fora"),
+    ],
+)
+def test_verificador_acusa(tmp_path, trecho, aviso):
+    (tmp_path / "aulas.html").write_text("<h1>a</h1>", encoding="utf-8")
+    (tmp_path / "index.html").write_text(trecho, encoding="utf-8")
+    assert aviso in " ".join(v.verificar(tmp_path))
 
 
 def test_estrutura_do_html(portal, lidas):
@@ -133,9 +110,9 @@ def test_todas_as_questoes_aparecem(portal):
 def test_numeros_do_inicio(portal):
     from calculos import valores
 
-    v, t = valores(), (portal / "index.html").read_text(encoding="utf-8")
+    ref, t = valores(), (portal / "index.html").read_text(encoding="utf-8")
     for nome in ("linhas_bruto", "pedidos", "taxa_aplicativo", "taxa_site", "taxa_loja"):
-        assert v[nome] in t, nome
+        assert ref[nome] in t, nome
     taxas = [float(x.replace(",", ".")) for x in re.findall(r"<strong>([\d,]+)%</strong>", t)]
     larguras = [float(x) for x in re.findall(r'class="barra" style="width:([\d.]+)%', t)]
     assert larguras == pytest.approx([100 * x / taxas[0] for x in taxas], abs=0.4)  # comprimento proporcional ao valor, a partir do zero
@@ -218,8 +195,8 @@ def test_no_navegador(abrir, nome):
         assert pg.locator(".tex").count() == pg.locator(".tex .katex").count()
         # O axe não lê MathML e acusa de vazio o cabeçalho que só tem fórmula. O vazio de verdade é visto em test_estrutura_do_html.
         regras = {"runOnly": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"], "rules": {"empty-table-header": {"enabled": False}}}
-        v = Axe().run(pg, options=regras).response["violations"]
-        assert [(x["id"], x["nodes"][0]["html"][:120]) for x in v] == []
+        achados = Axe().run(pg, options=regras).response["violations"]
+        assert [(x["id"], x["nodes"][0]["html"][:120]) for x in achados] == []
 
 
 def test_menu_no_celular(abrir):

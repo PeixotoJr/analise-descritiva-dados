@@ -3,7 +3,7 @@
 Do dado bruto à decisão: preparar, descrever, relacionar e comunicar.
 Prof. Me. Júlio Peixoto da Silva Júnior. Curso de 72 h, em 36 encontros de 2 h.
 
-> **Fase 4 de 6 concluída.** Notebooks, dados, listas, guias, aplicativos, o pacote Python, os 21 laboratórios web, as notas das 36 aulas e o portal estão completos. Faltam a automação e a publicação. Os slides aguardam a autorização da UNIFOR para publicar o template.
+> **Fase 5 de 6 concluída.** Notebooks, dados, listas, guias, aplicativos, o pacote Python, os 21 laboratórios web, as notas das 36 aulas, o portal e a automação estão completos. Falta a publicação. Os slides aguardam a autorização da UNIFOR para publicar o template.
 
 A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sintéticos**. Nenhum resultado vale como fato do mercado.
 
@@ -100,7 +100,7 @@ streamlit run laboratorios/unidade_04/app_painel_aroeira.py  # painel executivo,
 | [atividades](atividades) | listas de exercícios das quatro unidades |
 | [avaliacoes](avaliacoes) | projeto final e desafio de integridade gráfica |
 | [guias](guias) | [Data Studio](guias/guia_data_studio.md) (antigo Looker Studio) e [Google AI Studio](guias/guia_google_ai_studio.md) (maiores de 18 anos) |
-| [docs](docs) | [notação](docs/notacao.md), [convenções de cálculo](docs/convencoes-de-calculo.md) e dicionário |
+| [docs](docs) | [notação](docs/notacao.md), [convenções de cálculo](docs/convencoes-de-calculo.md), dicionário e [automação](docs/automacao.md) |
 | [planejamento](planejamento) | cronograma, objetivos e matriz de avaliação |
 | [python/analise](python/analise) | funções didáticas, conferidas contra pandas, statsmodels e scikit-learn |
 | [referencias](referencias) | bibliografia por unidade |

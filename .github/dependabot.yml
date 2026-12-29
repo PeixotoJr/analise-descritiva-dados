@@ -1,0 +1,10 @@
+# Avisa quando houver versão nova das ações usadas nos fluxos. As bibliotecas do Python ficam fixas durante o semestre.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acoes:
+        patterns: ["*"]

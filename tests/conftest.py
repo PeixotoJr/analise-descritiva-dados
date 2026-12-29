@@ -22,3 +22,12 @@ def navegador():
             pytest.skip("Sem navegador: rode 'playwright install chromium' ou informe a variável CHROME.")
         yield b
         b.close()
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_makereport(item, call):
+    """No GitHub, teste pulado conta como falha: um navegador ausente não pode parecer aprovação."""
+    r = yield
+    if r.skipped and os.environ.get("SEM_PULAR"):
+        r.outcome, r.longrepr = "failed", f"pulado com SEM_PULAR ligado: {r.longrepr}"
+    return r

@@ -1,0 +1,36 @@
+# Procura gabarito, solução, prova, dado pessoal e chave nos arquivos e em todo o histórico.
+# Sem este fluxo aprovado, o portal não é publicado.
+name: Segurança da publicação
+
+on:
+  push:
+    branches-ignore: [main] # na main, quem o chama é o fluxo do portal
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  vazamento:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SEM_PULAR: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # o histórico inteiro, de todos os ramos
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Instalar as dependências
+        run: python -m pip install -r requirements-dev.txt
+      - name: Arquivos e histórico
+        run: python scripts/verificar_publicacao.py
+      - name: A trava funciona
+        run: pytest tests/publicacao

@@ -1,0 +1,39 @@
+# Estilo, testes de cálculo, notebooks e aplicativos.
+name: Python
+
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call: # o fluxo do portal chama este a cada mudança na main
+
+permissions:
+  contents: read
+
+jobs:
+  testes:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      SEM_PULAR: "1" # teste pulado conta como falha
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - name: Instalar as dependências
+        run: python -m pip install -r requirements-dev.txt
+      - name: Estilo
+        run: ruff check .
+      - name: Cálculos, números das notas e estrutura
+        run: pytest tests/unitarios tests/reprodutibilidade tests/estrutura
+      - name: Notebooks e aplicativos
+        run: pytest tests/notebooks tests/aplicativos

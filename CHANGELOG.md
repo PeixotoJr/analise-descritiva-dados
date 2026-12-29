@@ -2,6 +2,14 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.8.0 – 29/12/2026 (Fase 5, automação; não publicada)
+
+### Acrescentado
+- Quatro fluxos do GitHub Actions: Python, laboratórios web, segurança e portal. A publicação começa desligada; veja `docs/automacao.md`.
+- `scripts/verificar_portal.py`, que confere os links do portal gerado.
+- No GitHub, teste pulado conta como falha (variável `SEM_PULAR`).
+- Dependabot mensal para as ações dos fluxos, presas ao código exato da versão.
+
 ## 0.7.0 – 29/12/2026 (Fase 4, portal; não publicada)
 
 ### Acrescentado
