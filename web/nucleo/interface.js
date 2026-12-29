@@ -36,6 +36,17 @@
   };
   ADD.num = (v, casas = 1) => ADD.br(v, casas).replace(",", "{,}").replace("−", "-"); // número dentro de equação
 
+  /* Tabela mais larga que a tela, comum com letras largas no celular: reduz letra e espaço até caber, no máximo a 70%. */
+  ADD.caber = function (caixa) {
+    const t = caixa.querySelector("table");
+    if (!t) return;
+    t.style.fontSize = ""; t.style.setProperty("--aperto", 1);
+    const normal = parseFloat(getComputedStyle(t).fontSize);
+    for (let k = 0.95; caixa.scrollWidth > caixa.clientWidth + 1 && k > 0.69; k -= 0.05) {
+      t.style.fontSize = `${normal * k}px`; t.style.setProperty("--aperto", k * k);
+    }
+  };
+
   /* Redesenha a cada mudança de controle, de largura da tela e ao reiniciar. */
   ADD.laboratorio = function (desenhar, aoReiniciar) {
     const f = ADD.el("controles");
@@ -49,6 +60,7 @@
       });
       ADD.erro("");
       try { desenhar(); } catch (e) { ADD.erro(e.message); }
+      document.querySelectorAll(".rolar").forEach(ADD.caber);
     };
     f.addEventListener("submit", (e) => e.preventDefault());
     f.addEventListener("input", atualizar);

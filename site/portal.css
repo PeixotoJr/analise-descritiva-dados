@@ -57,6 +57,7 @@ html { scroll-padding-top: 1rem; }
 .prosa h3 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
 .prosa > :first-child, article.prosa > :first-child { margin-top: 1.4rem; }
 .prosa li { margin: .3rem 0; }
+.prosa a { overflow-wrap: anywhere; }
 .prosa table { margin: .4rem 0 1rem; }
 .prosa th, .prosa td { text-align: left; vertical-align: top; }
 .prosa .n { text-align: right; }

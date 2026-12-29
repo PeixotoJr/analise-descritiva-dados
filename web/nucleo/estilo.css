@@ -83,10 +83,10 @@ footer { margin-top: 3rem; border-top: 1px solid var(--linha); padding: 1.2rem 0
   .figura { padding: 1rem .7rem; }
   .controles { gap: .8rem; }
   .controles .principal { order: 1; }
-  th, td { padding: .35rem .3rem; }
+  th, td { padding: .35rem calc(.3rem * var(--aperto, 1)); }
   .rolar table { font-size: .92rem; }
   #amostra { font-size: .76rem; }
-  #amostra th, #amostra td { padding: .35rem .14rem; }
+  #amostra th, #amostra td { padding: .35rem calc(.14rem * var(--aperto, 1)); }
   td input[type=number] { min-width: 3.6rem; padding: .35rem .3rem; }
   .numeros { gap: .4rem 1.4rem; }
 }

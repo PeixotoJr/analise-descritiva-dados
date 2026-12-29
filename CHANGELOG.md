@@ -2,6 +2,11 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.9.2 – 29/12/2026
+
+### Corrigido
+- No celular, com letras mais largas, uma tabela dos laboratórios `limpeza` e `corte` e um endereço das Referências passavam da tela.
+
 ## 0.9.1 – 29/12/2026 (primeiro envio ao GitHub)
 
 ### Acrescentado
