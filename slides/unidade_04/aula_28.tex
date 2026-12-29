@@ -1,0 +1,354 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 28 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{28}{Cor, Acessibilidade e Gráficos Enganosos}{Cor e integridade}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O slide que quase foi ao conselho}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.2cm, ybar, bar width=24pt, bar shift=0pt, ymin=4.8, ymax=8, xmin=0.4, xmax=4.6, xtick={1,2,3,4}, xticklabels={set/25,out/25,nov/25,dez/25}, ytick=\empty, title={\textbf{VENDAS EXPLODEM APÓS NOVO APLICATIVO!}}]
+          \addplot[fill=green_ufc!40, draw=green_ufc!40] coordinates {(1,4.90)}; \addplot[fill=green_ufc!60, draw=green_ufc!60] coordinates {(2,5.05)}; \addplot[fill=green_ufc!80, draw=green_ufc!80] coordinates {(3,7.01)}; \addplot[fill=green_ufc, draw=green_ufc] coordinates {(4,7.73)};
+          \draw[red, line width=2.5pt, -{Latex[length=4mm]}] (axis cs:0.8,5.4)--(axis cs:3.45,7.85);
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small Todos os números são da base. \textbf{Nenhum é falso.} \sint
+      \begin{itemize}
+        \item Quantos problemas você encontra em um minuto?
+        \item Qual é o mais grave?
+        \item Quem apresentou pode ter agido de boa-fé?
+      \end{itemize}
+      \begin{alertblock}{Ideia da aula}
+        Um gráfico pode mentir só com números verdadeiros.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Escolher} a paleta pela função da cor.
+    \item \textbf{Verificar} contraste e leitura por pessoas daltônicas.
+    \item \textbf{Reconhecer} os truques mais comuns em gráficos.
+    \item \textbf{Corrigir} um gráfico enganoso, com justificativa.
+    \item \textbf{Redigir} um laudo de integridade gráfica.
+  \end{enumerate}
+\end{frame}
+
+\section{Cor}
+\begin{frame}{Cor tem função}
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \foreach \x/\t/\d in {0/{Categórica}/{nomes sem ordem},3.5/{Sequencial}/{do pouco ao muito},7/{Divergente}/{abaixo e acima},10.5/{Destaque}/{uma coisa importa}} {\node[anchor=west] at (\x,0.85) {\textbf{\t}}; \node[anchor=west] at (\x,-0.3) {\d};}
+    \foreach \i/\c in {0/blue_theme,1/red,2/yellow,3/gray} \fill[\c] (0.1+\i*0.6,0) rectangle ++(0.6,0.5);
+    \foreach \i/\c in {0/20,1/45,2/70,3/100} \fill[blue_theme!\c] (3.6+\i*0.6,0) rectangle ++(0.6,0.5);
+    \fill[red] (7.1,0) rectangle ++(0.6,0.5); \fill[red!35] (7.7,0) rectangle ++(0.6,0.5); \fill[blue_theme!35] (8.3,0) rectangle ++(0.6,0.5); \fill[blue_theme] (8.9,0) rectangle ++(0.6,0.5);
+    \foreach \i/\c in {0/gray!45,1/gray!45,2/red,3/gray!45} \fill[\c] (10.6+\i*0.6,0) rectangle ++(0.6,0.5);
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Primeira pergunta:} preciso de cor? Se o eixo já identifica, não.
+    \item \textbf{Categórica:} até cinco ou seis cores. Acima disso, agrupe em ``outros'' ou divida em quadros.
+    \item \textbf{Significado:} vermelho já quer dizer ``ruim'' em finanças. Não o use para o melhor canal.
+    \item \textbf{Constância:} a mesma categoria, a mesma cor, em todo o relatório.
+    \item \textbf{Teste do cinza:} imprima em preto e branco. A mensagem sobrevive?
+  \end{itemize}
+  \gestor{reserve a cor da marca para o destaque.}
+\end{frame}
+
+\begin{frame}{Nem todos veem o mesmo gráfico}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering\begin{tikzpicture}[font=\scriptsize]
+        \definecolor{dr}{RGB}{137,121,0} \definecolor{dg}{RGB}{133,122,69}
+        \foreach \x/\a/\b/\t in {0/red/green_ufc/{visão típica},3.6/dr/dg/{deuteranopia (simulação)}} {\fill[\a] (\x,0) rectangle ++(0.7,1.4); \fill[\b] (\x+0.9,0) rectangle ++(0.7,1.1); \fill[\a] (\x+1.8,0) rectangle ++(0.7,0.8); \draw (\x-0.1,0)--(\x+2.6,0); \node at (\x+1.25,-0.3) {\t};}
+      \end{tikzpicture}
+      \par\vspace{0.3cm}\footnotesize
+      \begin{tabular}{ll}
+        \toprule Em vez de & Use\\\midrule vermelho e verde & azul e laranja ou vermelho\\ só cor & cor + rótulo ou símbolo\\ legenda distante & nome na própria linha\\ linhas iguais & contínua e tracejada\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item A dificuldade mais comum é separar vermelho e verde. Estima-se que atinja perto de \textbf{1 em cada 12 homens} e 1 em cada 200 mulheres, com variação entre populações.
+        \item Em uma reunião com 30 homens, espere dois ou três.
+      \end{itemize}
+      \begin{alertblock}{Autocrítica}
+        Estes slides usam o vermelho e o verde do modelo. Por isso, sempre com título, rótulo ou posição que digam o mesmo. Confira se falhamos em algum.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Contraste: dá para ler do fundo da sala?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small A razão de contraste vai de 1 (igual) a 21 (preto no branco). $L$ é a luminância relativa, de 0 a 1:
+      \[ C = \frac{L_{\text{claro}} + 0{,}05}{L_{\text{escuro}} + 0{,}05} \]
+      Mínimos da WCAG 2.1, nível AA \cite{wcag2018}:
+      \begin{itemize}
+        \item \textbf{4,5} para texto normal;
+        \item \textbf{3} para texto grande e elementos gráficos.
+      \end{itemize}
+      {\footnotesize Barras, linhas e ícones necessários à leitura contam como elementos gráficos.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrll}
+        \toprule Cor sobre branco & $C$ & Texto & Gráfico\\\midrule
+        \textcolor{blue_theme}{\textbf{azul-marinho}} & 12,7 & sim & sim\\ \textcolor{red}{\textbf{vermelho}} & 5,4 & sim & sim\\ \textcolor{green_ufc}{\textbf{verde}} & 4,1 & só grande & sim\\ \textcolor[RGB]{153,153,153}{\textbf{cinza \#999}} & 2,9 & não & não\\ \textcolor{yellow}{\textbf{azul-claro}} & 2,1 & não & não\\\bottomrule
+      \end{tabular}
+      \begin{block}{E as barras claras?}
+        Contexto pode ser discreto, desde que a \textbf{mensagem} não dependa dele. Contorno ou rótulo escuro resolvem.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{o projetor lava as cores. Teste na sala, não na sua tela.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: cor de aviso}
+  \small A equipe quer texto em azul-claro (luminância $L = 0{,}461$) sobre fundo branco ($L=1$).
+  \begin{enumerate}
+    \item<1-> \textbf{Contraste:} $C = (1+0{,}05)/(0{,}461+0{,}05) = 1{,}05/0{,}511 = 2{,}05$.
+    \item<2-> \textbf{Comparar:} abaixo de 4,5 e abaixo de 3. Reprovado para texto de qualquer tamanho.
+    \item<3-> \textbf{Inverter?} O texto branco sobre azul-claro tem a \textbf{mesma} razão, 2,05. Também reprovado.
+    \item<4-> \textbf{Resolver:} texto azul-marinho ($L=0{,}032$) sobre azul-claro: $0{,}511/0{,}082 = 6{,}2$. Aprovado.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    A cor não é boa ou ruim sozinha. O que se avalia é o \textbf{par}, texto e fundo.
+  \end{block}
+  \begin{exampleblock}{Acessibilidade vai além da cor}
+    Tamanho da letra, texto alternativo que diga a \textbf{mensagem} (``receita cresceu 3,9\%''), e a tabela disponível para quem usa leitor de tela.
+  \end{exampleblock}}
+\end{frame}
+
+\section{Integridade}
+\begin{frame}{Truque 1: eixo e recorte}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.6cm, ymin=4.5, ymax=8.2, xtick={21,22,23,24}, xticklabels={set,out,nov,dez}, title={``Disparou''}, enlarge x limits=0.1]
+          \addplot[red, very thick, mark=*] coordinates {(21,4.9)(22,5.05)(23,7.01)(24,7.73)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.6cm, ymin=0, ymax=9, xtick={1,12,24}, xticklabels={jan/24,dez/24,dez/25}, title={24 meses}]
+          \addplot[gray, thick] coordinates {(1,4.79)(2,4.78)(3,5.16)(4,4.75)(5,4.76)(6,4.89)(7,4.91)(8,5.15)(9,4.8)(10,4.66)(11,6.98)(12,7.02)(13,4.87)(14,5.09)(15,4.9)(16,4.69)(17,5.53)(18,5.12)(19,5.08)(20,5.11)(21,4.9)}; \addplot[red, very thick] coordinates {(21,4.9)(22,5.05)(23,7.01)(24,7.73)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item \textbf{Recorte seletivo:} começar no fundo do poço ou terminar no pico. Aqui, o Natal virou mérito do aplicativo.
+    \item \textbf{Comparação justa:} nov--dez de 2025 contra nov--dez de 2024: $14{,}74/14{,}00 = +5{,}3\%$.
+    \item \textbf{Eixo cortado} em barras (aula 24) e \textbf{eixo sem números}.
+  \end{itemize}
+  \gestor{peça sempre o período anterior equivalente.}
+\end{frame}
+
+\begin{frame}{Truque 2: dois eixos}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=0.86\linewidth, height=4cm, ymin=200, ymax=300, xtick={1,4,8,12}, xticklabels={jan,abr,ago,dez}, title={``Andam juntas''}, axis y line*=left, ytick={200,250,300}, yticklabel style={blue_theme}]
+          \addplot[blue_theme, very thick] coordinates {(1,239)(2,231)(3,258)(4,241)(5,264)(6,255)(7,229)(8,258)(9,253)(10,278)(11,225)(12,269)};
+        \end{axis}
+        \begin{axis}[width=0.86\linewidth, height=4cm, ymin=0, ymax=20, xtick=\empty, axis y line*=right, axis x line=none, ytick={0,10,20}, yticklabel style={red}]
+          \addplot[red, very thick, dashed] coordinates {(1,8.4)(2,13)(3,12.8)(4,13.3)(5,9.8)(6,8.6)(7,11.4)(8,9.3)(9,11.1)(10,10.1)(11,8)(12,12.3)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=0.86\linewidth, height=4cm, ymin=0, ymax=300, xtick={1,4,8,12}, xticklabels={jan,abr,ago,dez}, title={``Não têm nada a ver''}, axis y line*=left, ytick={0,150,300}, yticklabel style={blue_theme}]
+          \addplot[blue_theme, very thick] coordinates {(1,239)(2,231)(3,258)(4,241)(5,264)(6,255)(7,229)(8,258)(9,253)(10,278)(11,225)(12,269)};
+        \end{axis}
+        \begin{axis}[width=0.86\linewidth, height=4cm, ymin=7, ymax=30, xtick=\empty, axis y line*=right, axis x line=none, ytick={10,20,30}, yticklabel style={red}]
+          \addplot[red, very thick, dashed] coordinates {(1,8.4)(2,13)(3,12.8)(4,13.3)(5,9.8)(6,8.6)(7,11.4)(8,9.3)(9,11.1)(10,10.1)(11,8)(12,12.3)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \centering{\footnotesize \textcolor{blue_theme}{\textbf{contínua, à esquerda:}} pedidos por mês \qquad \textcolor{red}{\textbf{tracejada, à direita:}} taxa de atraso (\%)}
+  \par\raggedright\small
+  \begin{itemize}
+    \item Mesmos dados. Quem escolhe as duas escalas escolhe onde as linhas se cruzam e se ``andam juntas''.
+    \item \textbf{Alternativas:} dois gráficos alinhados, um embaixo do outro; índice de base 100; ou dispersão, se a pergunta é sobre relação.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Truque 3: 3D, área e acumulado}
+  \begin{columns}[T]
+    \begin{column}{0.36\textwidth}
+      \centering
+      \begin{tikzpicture}[yscale=0.5]
+        \foreach \a/\b/\c in {150/210/gray,-30/30/yellow} \fill[\c!75] (0,0)--(\a:1.7) arc (\a:\b:1.7)--cycle;
+        \fill[blue_theme!80] (0,0)--(30:1.7) arc (30:150:1.7)--cycle; \fill[red!80] (0,0)--(210:1.7) arc (210:330:1.7)--cycle;
+        \fill[red!60!black] (210:1.7) arc (210:330:1.7) -- ++(0,-1) arc (330:210:1.7) -- cycle; \fill[gray!70!black] (180:1.7) arc (180:210:1.7) -- ++(0,-1) arc (210:180:1.7) -- cycle; \fill[yellow!60!black] (330:1.7) arc (330:360:1.7) -- ++(0,-1) arc (360:330:1.7) -- cycle;
+        \node[text=white, font=\scriptsize] at (0,1) {33\%}; \node[text=white, font=\scriptsize] at (0,-1) {33\%};
+      \end{tikzpicture}
+
+      {\scriptsize Vermelho e azul: a mesma fatia.}
+    \end{column}
+    \begin{column}{0.64\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{3D:} o que está na frente ganha uma ``parede'' e parece maior. A terceira dimensão não representa nada.
+        \item \textbf{Área:} ícone que dobra na altura e na largura quadruplica (aula 21).
+        \item \textbf{Acumulado:} soma de vendas nunca cai. ``Clientes já atendidos'' sobe até em empresa falindo.
+        \item \textbf{Contagem no lugar de taxa:} a loja maior tem mais reclamações. E mais clientes.
+        \item \textbf{Causa sugerida:} ``após o novo aplicativo''.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \gestor{do acumulado, peça o mensal; do total, a taxa.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: laudo do slide}
+  \centering\footnotesize
+  \begin{tabular}{p{3.8cm}p{4.4cm}p{4.4cm}}
+    \toprule Problema & Efeito no leitor & Correção\\\midrule
+    \leavevmode\uncover<1->{Eixo começa em 4,8, sem números & dez parece 29 vezes set; é 1,6 & eixo no zero, com rótulos}\\[2pt]
+    \leavevmode\uncover<2->{Só quatro meses & Natal parece novidade & 24 meses, ou ano contra ano}\\[2pt]
+    \leavevmode\uncover<3->{``Explodem'' e seta & emoção no lugar do dado & ``$+5{,}3\%$ sobre nov--dez/24''}\\[2pt]
+    \leavevmode\uncover<4->{``Após novo aplicativo'' & sugere causa & retirar; comparar canais e datas}\\[2pt]
+    \leavevmode\uncover<5->{Sem fonte nem unidade & não dá para conferir & R\$ milhões, base e período}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.2cm}\raggedright\small
+  \uncover<5->{\textbf{Conta do eixo:} $(7{,}73-4{,}8)/(4{,}90-4{,}8) = 2{,}93/0{,}10 = 29$. Nos dados: $7{,}73/4{,}90 = 1{,}6$.
+  \begin{block}{Parecer}
+    \textbf{Reprovado.} O mais grave é sugerir causa: os outros exageram, este inventa.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Cor como única pista.
+      \item Cinza-claro em texto que precisa ser lido.
+      \item Vermelho e verde lado a lado, sem rótulo.
+      \item Acusar de má-fé: a maioria dos gráficos ruins é descuido.
+      \item Corrigir o eixo e manter o título exagerado.
+      \item Só auditar os gráficos dos outros.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Pergunta final:} se o leitor visse os dados completos, ele se sentiria enganado pelo meu gráfico?}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em grupo: caça aos erros (20 min)}
+  \small Cada grupo recebe três gráficos publicados, escolhidos pela turma ou pelo professor. Para cada um:
+  \begin{enumerate}
+    \item Preencham o laudo: problema, efeito no leitor, correção.
+    \item Classifiquem: \textbf{descuido}, \textbf{exagero} ou \textbf{engano}. O que sustenta a classificação?
+    \item Calculem ao menos uma distorção.
+    \item Redesenhem o pior dos três.
+  \end{enumerate}
+  \begin{block}{Desafio individual}
+    Laudo de integridade gráfica: enunciado e rubrica em \texttt{avaliacoes/}. Um gráfico público, com fonte, um laudo de uma página e o redesenho.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 28: cor e integridade}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+# luminância relativa e contraste (WCAG)
+def luminancia(hexa):
+    h = hexa.lstrip("#")
+    c = np.array([int(h[i:i+2], 16)
+                  for i in (0, 2, 4)]) / 255
+    c = np.where(c <= 0.03928, c / 12.92,
+                 ((c + 0.055) / 1.055) ** 2.4)
+    return c @ [0.2126, 0.7152, 0.0722]
+
+def contraste(a, b):
+    claro, escuro = sorted(
+        [luminancia(a), luminancia(b)])[::-1]
+    return (claro + 0.05) / (escuro + 0.05)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab28\_cor\_integridade}.
+          \item Teste o contraste das suas cores.
+          \item Simule o daltonismo na sua paleta.
+          \item Monte o gráfico mais enganoso possível.
+          \item Troque com um colega e corrija o dele.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Fundo com $L=0{,}85$ e texto com $L=0{,}13$. Qual o contraste? Serve para texto normal?
+    \item Dê duas formas de distinguir quatro linhas sem depender da cor.
+    \item ``Já são 50 mil downloads!'', com gráfico acumulado. Que gráfico você pediria?
+    \item Um jornal mostra a cidade com mais acidentes. O que falta para dizer que é a mais perigosa?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 19 a 21, e o desafio individual.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese: lista de verificação}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Leitura}
+        \begin{itemize}
+          \item A cor tem função?
+          \item Sobrevive em cinza?
+          \item Contraste de 4,5 no texto?
+          \item Há rótulo além da cor?
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Integridade}
+        \begin{itemize}
+          \item Eixo honesto e com números?
+          \item Período equivalente?
+          \item Taxa ou contagem?
+          \item O título cabe nos dados?
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} você já faz bons gráficos. Agora, como ordená-los em uma história que leve a uma decisão?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Seu chefe pede que você corte o eixo ``para dar mais impacto''. Escreva a resposta que você daria, com uma alternativa que tenha impacto e seja honesta.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    De quem é a responsabilidade por um gráfico enganoso: de quem faz, de quem pede ou de quem aprova?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{tufte2001,wcag2018,knaflic2015}.
+\end{frame}
+
+\encerramento
+\end{document}

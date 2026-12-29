@@ -1,17 +1,18 @@
 # Automação
 
-Quatro fluxos do GitHub Actions cuidam deste repositório. Eles estão em `.github/workflows/`. Só o do portal publica, e a publicação **começa desligada**.
+Cinco fluxos do GitHub Actions cuidam deste repositório. Eles estão em `.github/workflows/`. Só o do portal publica, e a publicação **começa desligada**.
 
 | Fluxo | Quando roda | O que faz |
 |---|---|---|
 | `python.yml` | a cada *pull request* e antes do portal | estilo, cálculos, números das notas, notebooks e aplicativos, no Python 3.12 e no 3.13 |
 | `web.yml` | a cada *pull request* e antes do portal | ESLint, contas em JavaScript iguais às do Python, laboratórios e portal no navegador |
 | `seguranca.yml` | a cada envio e a cada *pull request* | procura gabarito, solução, prova, dado pessoal e chave nos arquivos e em todo o histórico |
-| `portal.yml` | a cada mudança na `main` | chama os três anteriores, gera o portal, confere os links e, se estiver ligado, publica |
+| `slides.yml` | quando um *pull request* muda os slides, e antes do portal | compila as 36 aulas e acusa erro, citação indefinida e conteúdo que passa do slide; o que não mudou é reaproveitado |
+| `portal.yml` | a cada mudança na `main` | chama os quatro anteriores, gera o portal com os PDFs, confere os links e, se estiver ligado, publica |
 
 O portal só é publicado se todos os anteriores passarem. No GitHub, teste pulado conta como falha: um navegador ausente não pode parecer aprovação.
 
-A compilação dos slides e a comparação com os gabaritos ficam no repositório do professor, que tem os arquivos necessários.
+A comparação com os gabaritos fica no repositório do professor, que tem os arquivos necessários. Lá também ficam os quadros das aulas 12 e 20 com o enunciado da AV1 e da AV2; os slides daqui são compilados sem eles.
 
 ## Antes de ligar a publicação
 
@@ -23,9 +24,8 @@ python scripts/verificar_publicacao.py
 
 Antes da primeira publicação:
 
-1. Defina as licenças e corrija o aviso de direitos no rodapé do portal, em `scripts/gerar_portal.py`.
-2. Preencha `site/config.json` com o endereço do repositório e gere de novo os notebooks, no repositório do professor.
-3. Confira se os fluxos passaram na `main`.
+1. Preencha `site/config.json` com o endereço do repositório e gere de novo os notebooks, no repositório do professor.
+2. Confira se os fluxos passaram na `main`.
 
 ## Ligar
 

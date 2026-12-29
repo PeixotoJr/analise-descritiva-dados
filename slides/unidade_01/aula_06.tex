@@ -1,0 +1,458 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 06 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{06}{Outliers, Transformação e Preparação dos Dados}{Outliers e transformação}{Unidade I}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Doze pedidos mudaram o orçamento}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small Valor médio por pedido da Rede Aroeira:
+      \begin{center}\footnotesize
+        \begin{tabular}{@{}lrr@{}}
+          \toprule & Média (R\$) & Mediana (R\$)\\\midrule
+          Base bruta & \textcolor{red}{1.200,68} & 778,66\\
+          Base corrigida & 876,80 & 772,48\\\midrule
+          Diferença & $+36{,}9\%$ & $+0{,}8\%$\\\bottomrule
+        \end{tabular}
+      \end{center}
+      \begin{itemize}
+        \item Causa: 12 pedidos, 0,4\% da base, com a vírgula decimal perdida.
+        \item A mediana quase não percebeu.
+      \end{itemize}
+      \sint
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{A meta de 2026}
+        \small Com base na média bruta, a diretoria fixou valor médio de R\$ 1.250 por pedido. A equipe jamais chegaria lá.
+      \end{alertblock}
+      \begin{block}{A pergunta da aula}
+        \small Como achar os 12 erros \textbf{sem} apagar os clientes que de fato compraram R\$ 5.000?
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Detectar} outliers por cercas (IQR) e por escore $z$.
+    \item \textbf{Decidir} entre corrigir, manter, separar ou excluir, com justificativa.
+    \item \textbf{Aplicar} logaritmo, padronização e min-max, sabendo para que serve cada um.
+    \item \textbf{Codificar} categorias sem inventar ordem.
+    \item \textbf{Montar} um roteiro de preparação que outra pessoa consiga repetir.
+  \end{enumerate}
+\end{frame}
+
+\section{Detectar}
+\begin{frame}{O que é um outlier?}
+  \begin{block}{Definição de trabalho}
+    Observação \textbf{distante} das demais a ponto de merecer investigação. Não é sinônimo de erro.
+  \end{block}
+  \centering\footnotesize
+  \begin{tabular}{llll}
+    \toprule Origem & Exemplo & Como reconhecer & O que fazer\\\midrule
+    \textbf{Erro} & R\$ 122.117 em um pedido comum & viola regra entre campos & corrigir\\
+    \textbf{Outro processo} & compra de uma empresa & cliente ou canal diferente & analisar à parte\\
+    \textbf{Extremo legítimo} & cliente que mobiliou a casa & tudo confere & manter\\
+    \textbf{Descoberta} & fraude, tendência nova & padrão que se repete & investigar\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.35cm}\raggedright
+  \gestor{o ponto fora da curva pode ser o dado mais valioso da base. Apagar primeiro e perguntar depois sai caro.}
+\end{frame}
+
+\begin{frame}{Método 1: cercas de Tukey}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \small Proposto por Tukey \cite{tukey1977}, com $IQR = Q_3 - Q_1$:
+      \[ \text{inferior} = Q_1 - 1{,}5\,IQR \]
+      \[ \text{superior} = Q_3 + 1{,}5\,IQR \]
+      \begin{itemize}
+        \item $Q_1$ e $Q_3$ deixam 25\% dos dados abaixo e 25\% acima.
+        \item $IQR$: largura da metade central.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.068cm]
+        \draw[seta] (0,-1) -- (102,-1); \foreach \x in {0,20,...,100} {\draw (\x,-1.05)--(\x,-0.95); \node[font=\tiny] at (\x,-1.25) {\x};}
+        \draw[blue_theme, thick, fill=white] (15,-0.35) rectangle (24,0.35); \draw[red, very thick] (19,-0.35)--(19,0.35);
+        \draw[blue_theme, thick] (12,0)--(15,0) (24,0)--(25,0) (12,-0.15)--(12,0.15) (25,-0.15)--(25,0.15);
+        \draw[green_ufc, dashed, thick] (1.5,-0.9)--(1.5,0.8) (37.5,-0.9)--(37.5,0.8);
+        \node[font=\tiny, green_ufc] at (6,1) {cerca 1,5}; \node[font=\tiny, green_ufc] at (40,1) {cerca 37,5};
+        \fill[red] (90,0) circle (2pt); \node[font=\scriptsize, red] at (90,0.35) {90};
+        \node[font=\tiny] at (19,0.6) {mediana 19};
+      \end{tikzpicture}
+
+      {\scriptsize Boxplot do exemplo resolvido 1.}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item \textbf{Vantagem:} quartis não se abalam com poucos extremos.
+    \item \textbf{Limitação:} em dados assimétricos, marca muitos valores legítimos do lado longo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: cercas à mão}
+  \small Prazo de 11 entregas (horas): 12, 15, 15, 17, 18, \textbf{19}, 20, 22, 24, 25, 90.
+  \begin{enumerate}
+    \item<1-> \textbf{Mediana:} o 6º de 11 valores: 19.
+    \item<2-> \textbf{Quartis} (mediana de cada metade): $Q_1 = 15$; $Q_3 = 24$.
+    \item<3-> \textbf{Largura:} $IQR = 24-15 = 9$.
+    \item<4-> \textbf{Cercas:} $15-13{,}5 = 1{,}5$ e $24+13{,}5 = 37{,}5$.
+    \item<5-> \textbf{Fora das cercas:} 90.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Uma entrega levou 90 horas. Com ela, a média é 25,2; sem ela, 18,7. Antes de excluir: foi erro de digitação ou o caminhão quebrou?
+  \end{block}}
+  \uncover<6->{\alertbox{\small O pandas interpola: quartis 16 e 23, cercas 5,5 e 33,5. Mesma conclusão.}}
+\end{frame}
+
+\begin{frame}{Método 2: escore $z$}
+  \small\[ z = \frac{x-\bar x}{s} \qquad\text{regra usual: investigar se } |z|>3 \]
+  \small
+  \textbf{No exemplo anterior:} $\bar x = 25{,}2$ e $s = 21{,}9$. Para $x=90$:
+  \[ z = \frac{90-25{,}2}{21{,}9} = 2{,}96 \quad\Rightarrow\quad \text{\emph{não} é marcado!} \]
+  \begin{alertblock}{Mascaramento}
+    O valor extremo puxa a média para perto de si e infla o desvio-padrão. Ele \textbf{se esconde} na própria régua.
+  \end{alertblock}
+  \begin{itemize}
+    \item Com 11 valores, $|z|$ nunca passa de $(n-1)/\sqrt n = 3{,}02$.
+    \item \textbf{Use $z$} com muitos dados e forma quase normal; senão, use cercas.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Os métodos acharam os 12 erros?}
+  \small Base bruta, já sem duplicatas: 2.910 pedidos com valor preenchido.
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrr}
+      \toprule Método & Marcados & Erros achados & Legítimos marcados\\\midrule
+      Cerca superior (R\$ 2.429,76) & 103 & 12 & 91\\
+      Escore $z>3$ (acima de R\$ 17.315) & 12 & 12 & 0\\
+      Regra: total $\neq$ quantidade $\times$ preço & 12 & 12 & 0\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Quem excluísse tudo além da cerca perderia 91 vendas reais, as maiores.
+    \item O escore $z$ teve sorte: os erros eram \textbf{enormes}. Um pedido de R\$ 40 registrado como R\$ 4.000 passaria.
+    \item A regra de negócio não depende do tamanho do erro. Estatística \textbf{aponta} suspeitos; conhecimento do negócio \textbf{julga}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Extremo em relação a quê?}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering\small
+      \begin{tabular}{lrrr}
+        \toprule & Cerca & \multicolumn{2}{c}{Pedidos marcados}\\
+        Categoria & própria & geral & na categoria\\\midrule
+        Utilidades & 575 & \textbf{0} & 31\\
+        Eletro & 1.789 & 20 & 54\\
+        Móveis & 2.347 & 27 & 30\\
+        Informática & 2.804 & 52 & 24\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}{\scriptsize Base corrigida. Cerca geral: R\$ 2.421.}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{itemize}
+        \item Um pedido de R\$ 900 em utilidades é estranho; em informática, é comum.
+        \item A cerca geral não marca \textbf{nenhum} pedido de utilidades.
+        \item Outlier é sempre relativo a um \textbf{grupo de comparação}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{antes de tratar extremos, separe o que é naturalmente diferente: categoria, porte da loja, tipo de cliente.}
+\end{frame}
+
+\begin{frame}{Decidir: um roteiro}
+  \centering
+  \begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+    \node[cx, text width=2.7cm] (a) at (0,0) {Viola uma regra ou é impossível?};
+    \node[cx, text width=2.7cm] (b) at (4.4,0) {Dá para saber o valor certo?};
+    \node[cg, text width=2.4cm] (c) at (8.8,0.65) {\textbf{Corrigir}\\ e registrar};
+    \node[cx, text width=2.4cm] (d) at (8.8,-0.65) {\textbf{Tratar como ausente}};
+    \node[cx, text width=2.7cm] (e) at (0,-2) {Vem de outro processo?};
+    \node[cg, text width=2.4cm] (f) at (4.4,-2) {\textbf{Analisar à parte}};
+    \node[cg, text width=4.2cm] (g) at (0,-3.6) {\textbf{Manter} e usar medidas resistentes};
+    \draw[seta] (a)--node[above]{sim}(b); \draw[seta] (b)--node[above]{sim}(c.west); \draw[seta] (b)--node[below]{não}(d.west);
+    \draw[seta] (a)--node[left]{não}(e); \draw[seta] (e)--node[above]{sim}(f); \draw[seta] (e)--node[left]{não}(g);
+    \node[text width=5.6cm, anchor=north west] at (6.1,-1.9) {\small\textbf{Teste de sensibilidade:} faça a análise com e sem o ponto. Se a conclusão muda, mostre as duas versões.};
+  \end{tikzpicture}
+\end{frame}
+
+\section{Transformar}
+\begin{frame}{Por que transformar?}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Problema & Transformação & Resultado\\\midrule
+    Cauda longa à direita & logaritmo & distribuição mais simétrica\\
+    Comparar variáveis de unidades diferentes & padronização ($z$) & média 0, desvio-padrão 1\\
+    Índice entre 0 e 1 & min-max & mínimo 0, máximo 1\\
+    Categoria em conta ou modelo & indicadoras 0/1 & uma coluna por categoria\\
+    Público prefere faixas & agrupamento & classes legíveis\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Transformar \textbf{não corrige} dado errado. Limpe antes.
+    \item Guarde sempre a coluna original.
+    \item Apresente o resultado na unidade que o público entende.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Logaritmo: de somar para multiplicar}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.9cm, ybar interval, ymin=0, xtick={0,4,8,12,16}, x tick label as interval=false, grid=none, title={Renda (R\$ mil): assimetria 1,96}]
+          \addplot[fill=blue_theme!70, draw=blue_theme] coordinates {(0,13)(1,143)(2,280)(3,231)(4,185)(5,119)(6,76)(7,53)(8,36)(9,22)(10,17)(11,7)(12,4)(13,5)(14,2)(15,2)(16,1)(17,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.9cm, ybar interval, ymin=0, xtick={3,3.5,4}, xticklabels={1 mil,3{,}2 mil,10 mil}, x tick label as interval=false, grid=none, title={$\log_{10}$ da renda: assimetria 0,02}]
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(2.8,4)(2.9,9)(3.0,18)(3.1,38)(3.2,86)(3.3,144)(3.4,172)(3.5,192)(3.6,190)(3.7,148)(3.8,98)(3.9,59)(4.0,26)(4.1,10)(4.2,4)(4.3,2)(4.4,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item De R\$ 1 mil para 2 mil e de 5 mil para 10 mil: no log, a \textbf{mesma distância} (dobrar).
+    \item \textbf{Quando usar:} valores positivos com cauda longa, como renda, valor de pedido e faturamento.
+    \item \textbf{Limitação:} não existe log de zero nem de negativo. A média do log, ao voltar, dá a média \textbf{geométrica}, não a comum.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Padronização e min-max}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Padronização}
+        \[ z = \frac{x-\bar x}{s} \]
+        \small ``A quantos desvios-padrão da média?''\\
+        \textbf{Boa para} comparar variáveis diferentes.\\
+        \textbf{Não} torna os dados normais: a forma não muda.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Min-max}
+        \[ x' = \frac{x-\min}{\max-\min} \]
+        \small ``Em que ponto entre o menor e o maior?''\\
+        \textbf{Boa para} índices de 0 a 1.\\
+        \textbf{Frágil:} um único extremo espreme todos os outros.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{alertblock}{Efeito de um extremo no min-max}
+    \small Valores 12, 19, 25 e 90: o 25 vira $(25-12)/(90-12) = 0{,}17$. Sem o 90, viraria 1.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: o que é mais incomum?}
+  \small Uma cliente tem 54 anos e renda de R\$ 9.437. O que chama mais atenção?
+  \begin{center}
+    \begin{tabular}{lrrr}
+      \toprule Variável & Média & Desvio-padrão & Cliente\\\midrule
+      Idade (anos) & 41,2 & 12,6 & 54\\ Renda (R\$) & 4.307 & 2.565 & 9.437\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item<1-> \textbf{Idade:} $z = (54-41{,}2)/12{,}6 = 1{,}02$.
+    \item<2-> \textbf{Renda:} $z = (9.437-4.307)/2.565 = 2{,}00$.
+  \end{enumerate}
+  \uncover<3->{%
+  \begin{block}{Interpretação}
+    A renda está a 2 desvios-padrão da média; a idade, a 1. A renda é mais incomum. Sem padronizar, compararíamos 13 anos com R\$ 5.130, o que não faz sentido.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} a renda é assimétrica; $z=-2$ daria renda negativa.}}
+\end{frame}
+
+\begin{frame}{Codificar categorias}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{Número inventado}
+        \centering\small
+        \begin{tabular}{lr} Canal & Código\\\hline Loja & 1\\ Site & 2\\ Aplicativo & 3 \end{tabular}
+
+        \raggedright\vspace{0.1cm}
+        Afirma que Aplicativo $=$ 3 $\times$ Loja. É a armadilha da aula 2.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{exampleblock}{Variáveis indicadoras}
+        \centering\small
+        \begin{tabular}{lrrr} Canal & loja & site & app\\\hline Loja & 1 & 0 & 0\\ Site & 0 & 1 & 0\\ Aplicativo & 0 & 0 & 1 \end{tabular}
+
+        \raggedright\vspace{0.1cm}
+        Cada coluna responde sim ou não. A média da coluna é a \textbf{proporção}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item Na regressão (aula 16), uma das colunas sai: as outras já a determinam.
+    \item Ordinal pode receber 1, 2, 3 na ordem certa, com a ressalva sobre distâncias.
+  \end{itemize}
+\end{frame}
+
+\section{Organizar}
+\begin{frame}{Dados organizados}
+  \small Forma em que cada variável é uma coluna e cada observação, uma linha \cite{wickham2014}.
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering\footnotesize
+      \textbf{Formato largo} (de apresentar)\\[3pt]
+      \begin{tabular}{lrrr} \toprule loja & jan & fev & mar\\\midrule L01 & 310 & 295 & 330\\ L02 & 420 & 415 & 440\\\bottomrule \end{tabular}
+
+      \vspace{0.25cm}\raggedright O mês está no \textbf{nome} das colunas. Como filtrar por mês?
+    \end{column}
+    \begin{column}{0.08\textwidth}
+      \centering\begin{tikzpicture}\draw[seta, very thick] (0,0)--(0.8,0);\end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering\footnotesize
+      \textbf{Formato longo} (de analisar)\\[3pt]
+      \begin{tabular}{llr} \toprule loja & mes & receita\\\midrule L01 & jan & 310\\ L01 & fev & 295\\ L01 & mar & 330\\ L02 & jan & 420\\ \dots & \dots & \dots\\\bottomrule \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \gestor{ferramentas de \textit{dashboard}, como o Looker Studio, esperam o formato longo. Resolver isso agora poupa retrabalho na Unidade IV.}
+\end{frame}
+
+\begin{frame}{O roteiro completo de preparação}
+  \centering
+  \begin{tikzpicture}[node distance=0.35cm and 0.45cm]
+    \node[cr, text width=2.3cm] (a) {\textbf{Bruto}\\\scriptsize intocado, 3.060};
+    \node[cx, text width=2.3cm, right=of a] (b) {\textbf{Únicos}\\\scriptsize chave, 3.000};
+    \node[cx, text width=2.3cm, right=of b] (c) {\textbf{Padronizados}\\\scriptsize texto e datas};
+    \node[cx, text width=2.3cm, right=of c] (d) {\textbf{Válidos}\\\scriptsize regras: 8 e 12};
+    \node[cx, text width=2.3cm, below=0.7cm of d] (e) {\textbf{Completos}\\\scriptsize 90 recalculados, 255 estimados};
+    \node[cx, text width=2.3cm, left=of e] (f) {\textbf{Extremos}\\\scriptsize julgados};
+    \node[cx, text width=2.3cm, left=of f] (g) {\textbf{Transformados}\\\scriptsize colunas novas};
+    \node[cg, text width=2.3cm, left=of g] (h) {\textbf{Pronto}\\\scriptsize com registro};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d); \draw[seta] (d)--(e); \draw[seta] (e)--(f); \draw[seta] (f)--(g); \draw[seta] (g)--(h);
+  \end{tikzpicture}
+  \par\vspace{0.35cm}\raggedright\small
+  \begin{itemize}
+    \item A \textbf{ordem importa:} padronizar o canal antes de calcular a mediana por canal; corrigir o sinal antes de recalcular o total.
+    \item \textbf{Reprodutível:} rodar o código de novo, do arquivo bruto, dá a mesma base.
+    \item Quando chegarem os dados de janeiro, o mesmo roteiro serve.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \small
+    \begin{itemize}
+      \item Excluir todo ponto fora das cercas, por hábito.
+      \item Usar $|z|>3$ em amostra pequena ou assimétrica.
+      \item Achar que padronizar torna a distribuição normal.
+      \item Aplicar log em coluna com zeros sem perceber que os casos somem.
+      \item Apresentar gráfico em escala log sem avisar o público.
+      \item Dar números de 1 a $k$ para categorias sem ordem.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Se precisar excluir, diga \textbf{quantos}, \textbf{quais}, \textbf{por quê} e \textbf{o que muda} no resultado.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (10 min)}
+  \small Vendas diárias de um vendedor (unidades): 4, 5, 5, 6, 7, 7, 8, 9, 31.
+  \begin{enumerate}
+    \item Calcule mediana, quartis e cercas. O 31 está fora?
+    \item Calcule a média com e sem o 31.
+    \item Três explicações possíveis: digitou 31 em vez de 13; venda para uma escola; promoção-relâmpago. Que \textbf{evidência} separaria uma da outra?
+    \item Para cada explicação, qual seria a decisão?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    A decisão muda conforme a explicação. Se a sua resposta foi a mesma nos três casos, revise.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 6: cercas, log e roteiro completo}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+q1, q3 = df["valor_total"].quantile([.25, .75])
+cerca = q3 + 1.5 * (q3 - q1)
+suspeitos = df[df["valor_total"] > cerca]
+
+# a regra de negócio separa erro de extremo
+esperado = (df["quantidade"].abs()
+            * df["preco_unitario"])
+erro = (df["valor_total"]/esperado - 1).abs() > .01
+
+# corrige pela fórmula, sem apagar linha
+df.loc[erro, "valor_total"] = esperado[erro]
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab06\_outliers\_transformacao}.
+          \item Mova o multiplicador da cerca (1,5) e conte acertos e enganos.
+          \item Compare cerca geral e por categoria.
+          \item Alterne entre original, log, $z$ e min-max.
+          \item Rode a função \texttt{preparar()} e confira com a base correta.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Com $Q_1=20$ e $Q_3=32$, calcule as cercas. O valor 52 é suspeito?
+    \item Um vendedor tem $z=1{,}5$ em vendas e $z=-0{,}5$ em satisfação. Interprete.
+    \item Aplique min-max a 10, 20, 25 e 50.
+    \item Por que o log é inadequado para ``lucro mensal da loja''?
+    \item Escreva, em cinco linhas, o registro de decisões da atividade anterior.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade I, questões 24 a 28, e Estudo de caso 1, que compõe a AV1.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese da Unidade I}
+  \centering\footnotesize
+  \begin{tabular}{cll}
+    \toprule Aula & Ideia central & Pergunta que fica\\\midrule
+    1 & Número sem comparação não informa & Comparado a quê?\\
+    2 & O significado define a conta & Que escala é esta?\\
+    3 & Condicionar é segmentar & Qual é o denominador?\\
+    4 & Decidir antes de saber & Qual a taxa-base? Qual o custo do erro?\\
+    5 & Dado ruim não avisa & Quem está faltando?\\
+    6 & Outlier é pergunta, não sentença & Erro, outro processo ou extremo legítimo?\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item A base está confiável: 3.000 pedidos, valor médio de R\$ 876,80, e todas as decisões registradas.
+    \item \textbf{Próxima unidade:} descrever o negócio. Começamos por quem representa quem: população e amostra.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Os 99 pedidos acima da cerca geral são 3,3\% do total e respondem por 12,2\% da receita. Um analista sugere removê-los ``para a média ficar mais realista''. O que você responde?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Em que situação ser um ponto fora da curva beneficia ou prejudica uma pessoa avaliada por um sistema?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{levine2016,tukey1977,wickham2014}.
+\end{frame}
+
+\encerramento
+\end{document}

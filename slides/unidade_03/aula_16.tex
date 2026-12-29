@@ -1,0 +1,359 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 16 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{16}{Regressão Linear Múltipla}{Regressão múltipla}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{A loja L02 é mesmo ruim?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrr}
+        \toprule & L01 & L02\\\midrule
+        Marketing no mês (R\$ mil) & 30 & 30\\ Previsão da reta simples & 460 & 460\\ Receita de um mês comum & 580 & 320\\ \textbf{Resíduo} & \textcolor{green_ufc}{$+120$} & \textcolor{red}{$-140$}\\\midrule Área (m$^2$) & 1.771 & 497\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.1cm}{\scriptsize Receitas arredondadas, para fins didáticos.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small O diretor usou os resíduos da aula 14 para avaliar os gerentes:
+      \begin{alertblock}{``L01 brilha, L02 decepciona''}
+        Bônus para um, advertência para o outro.
+      \end{alertblock}
+      \begin{itemize}
+        \item L02 tem menos de um terço da área.
+        \item O modelo não sabia disso.
+        \item Quanto se esperaria de uma loja \textbf{daquele tamanho}?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Interpretar} coeficientes parciais: ``mantidas as demais''.
+    \item \textbf{Usar} variáveis indicadoras para categorias.
+    \item \textbf{Comparar} modelos com $R^2$ ajustado e erro típico.
+    \item \textbf{Prever} com vários fatores ao mesmo tempo.
+    \item \textbf{Explicar} o que muda quando uma variável entra.
+  \end{enumerate}
+  \begin{block}{O que retomamos}
+    Mínimos quadrados (aula 14), erro-padrão e intervalo (aula 15), indicadoras (aula 6).
+  \end{block}
+\end{frame}
+
+\section{Modelo}
+\begin{frame}{Várias explicações ao mesmo tempo}
+  \[ y = \beta_0+\beta_1x_1+\beta_2x_2+\dots+\beta_kx_k+\varepsilon \]
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[node distance=0.25cm]
+        \node[cg, minimum width=2cm] (y) at (4.3,0) {\textbf{Receita}};
+        \node[cx, minimum width=2.4cm] (a) at (0,1.4) {Marketing}; \node[cx, minimum width=2.4cm] (b) at (0,0.45) {Área}; \node[cx, minimum width=2.4cm] (c) at (0,-0.5) {Fim de ano}; \node[cr, minimum width=2.4cm] (e) at (0,-1.45) {Erro: o resto};
+        \foreach \n in {a,b,c,e} \draw[seta] (\n.east)--(y.west);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item O critério é o mesmo: menor soma dos quadrados dos resíduos.
+        \item Com dois $x$, a reta vira um \textbf{plano}. Com mais, não dá para desenhar, mas a conta é igual.
+        \item O computador calcula; \textbf{nós interpretamos}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{cada coeficiente tenta isolar um fator, como se os outros ficassem parados.}
+\end{frame}
+
+\begin{frame}{``Mantidas as demais''}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=5, xmax=47, ymin=150, ymax=700, xlabel={Marketing (R\$ mil)}, ylabel={Receita prevista (R\$ mil)}]
+          \addplot[blue_theme, very thick, domain=8:45] {79.3+4.49*x+0.2048*500}; \addplot[green_ufc, very thick, domain=8:45] {79.3+4.49*x+0.2048*1000}; \addplot[red, very thick, domain=8:45] {79.3+4.49*x+0.2048*1700};
+          \node[font=\scriptsize, blue_theme] at (axis cs:33,280) {500 m$^2$}; \node[font=\scriptsize, green_ufc] at (axis cs:33,475) {1.000 m$^2$}; \node[font=\scriptsize, red] at (axis cs:30,625) {1.700 m$^2$};
+          \draw[seta, dashed] (axis cs:12,236)--(axis cs:12,338); \draw[seta, dashed] (axis cs:12,338)--(axis cs:12,480);
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Andar ao longo da reta:} mais marketing, \textbf{mesma} área. Inclinação de 4,49.
+        \item \textbf{Pular de reta:} mais área, \textbf{mesmo} marketing. Cada m$^2$ soma 0,205.
+        \item As retas são paralelas: o modelo supõe que o efeito do marketing não depende da área.
+      \end{itemize}
+      \begin{block}{Coeficiente parcial}
+        Diferença média em $y$ por unidade de $x_j$, entre casos \textbf{iguais nas outras}.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Categoria entra como 0 ou 1}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \[ \texttt{fim} = \begin{cases}1 & \text{novembro ou dezembro}\\ 0 & \text{demais meses}\end{cases} \]
+      \small
+      \begin{itemize}
+        \item Em meses comuns, o termo some.
+        \item No fim de ano, soma-se $b_3=173{,}1$.
+        \item O coeficiente compara com a \textbf{categoria de referência}, a que ficou em zero.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Com três categorias}
+        Canal: loja, site, aplicativo. Crie \textbf{duas} indicadoras, site e app. A loja é a referência.
+      \end{exampleblock}
+      \begin{alertblock}{Por que não três?}
+        As três somam sempre 1. Uma já é determinada pelas outras, e a conta não tem solução única.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{trocar a referência muda os coeficientes, não as previsões. Escolha a referência que facilita a leitura.}
+\end{frame}
+
+\begin{frame}{O modelo da Rede Aroeira}
+  \centering\footnotesize
+  \begin{tabular}{lrrrl}
+    \toprule Variável & Coef. & Erro-padrão & IC de 95\% & Leitura\\\midrule
+    Intercepto & 79,3 & 7,3 & 65,0 a 93,7 & ponto de apoio\\
+    Marketing (R\$ mil) & 4,49 & 0,19 & 4,13 a 4,86 & R\$ 4,5 mil por R\$ 1 mil\\
+    Área (m$^2$) & 0,205 & 0,005 & 0,195 a 0,214 & R\$ 205 por m$^2$\\
+    Fim de ano & 173,1 & 5,3 & 162,6 a 183,5 & R\$ 173 mil a mais no mês\\\midrule
+    \multicolumn{5}{l}{$n=288$ \quad $R^2=0{,}929$ \quad $R^2$ ajustado $=0{,}928$ \quad $s_e=33{,}4$ (R\$ mil)}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Marketing:} entre lojas de mesma área e na mesma época, R\$ 1 mil a mais está associado a R\$ 4,5 mil a mais de receita.
+    \item O erro típico caiu de R\$ 112 mil para R\$ \textbf{33 mil}.
+    \item O coeficiente do marketing quase não mudou (era 5,21), mas o erro-padrão caiu de 0,62 para 0,19.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Por que o coeficiente quase não mudou?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Aqui: variáveis independentes}
+        Marketing e área têm $r=0{,}01$. Loja grande não anuncia mais que pequena.
+        \begin{itemize}
+          \item Omitir a área não \textbf{enviesava} o 5,21.
+          \item Só aumentava o ruído.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{O caso comum: confundimento}
+        Se lojas grandes anunciassem mais, o 5,21 traria escondido o efeito do tamanho.
+        \begin{itemize}
+          \item Incluir a área \textbf{mudaria} o coeficiente.
+          \item Às vezes, até o sinal (Simpson, aula 13).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Viés de variável omitida}
+    Ocorre quando a variável esquecida afeta $y$ \textbf{e} está ligada ao $x$ que ficou. Faltando uma das duas condições, não há viés.
+  \end{block}
+  \small A pequena queda, de 5,21 para 4,49, vem do fim de ano, quando se vende e se anuncia um pouco mais.
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: refazer a avaliação}
+  \small Mês comum (\texttt{fim} $=0$), marketing de R\$ 30 mil.
+  \begin{enumerate}
+    \item<1-> \textbf{L01:} $79{,}3+4{,}49\cdot30+0{,}205\cdot1.771 = 79{,}3+134{,}7+363{,}1 = 577{,}1$.
+    \item<2-> \textbf{L02:} $79{,}3+134{,}7+0{,}205\cdot497 = 214{,}0+101{,}9 = 315{,}9$.
+    \item<3-> \textbf{Resíduos novos:}
+  \end{enumerate}
+  \uncover<3->{\centering\footnotesize
+    \begin{tabular}{lrrr}\toprule & Observado & Previsto & Resíduo (antes)\\\midrule L01 & 580 & 577 & $+3$ \quad ($+120$)\\ L02 & 320 & 316 & $+4$ \quad ($-140$)\\\bottomrule\end{tabular}\par}
+  \uncover<4->{\raggedright\vspace{0.2cm}
+  \begin{block}{Interpretação}
+    As duas lojas vendem o que se espera do seu tamanho. O ``bom'' e o ``mau'' gerente eram, na verdade, uma loja grande e uma pequena.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} aluguel e margem continuam fora. Vender o esperado não quer dizer dar lucro.}}
+\end{frame}
+
+\section{Comparar}
+\begin{frame}{O $R^2$ nunca cai. Isso é um problema}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{itemize}
+        \item Acrescente \textbf{qualquer} variável, até o número da camisa do gerente: o $R^2$ sobe ou fica igual.
+        \item O $R^2$ ajustado cobra um preço por variável.
+      \end{itemize}
+      \[ \bar R^2 = 1-(1-R^2)\frac{n-1}{n-k-1} \]
+      \begin{itemize}
+        \item Só sobe se a nova variável ajudar mais do que custa.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.53\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrrr}
+        \toprule Modelo & $R^2$ & $\bar R^2$ & $s_e$\\\midrule
+        Marketing & 0,1992 & 0,1964 & 111,6\\ + fim de ano & 0,4650 & 0,4612 & 91,4\\ \rowcolor{green_ufc!20} + área & 0,9286 & \textbf{0,9278} & \textbf{33,4}\\ + temperatura & 0,9286 & 0,9276 & 33,5\\\bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{block}{Leitura}
+    A temperatura não ajudou: $\bar R^2$ menor, erro maior e IC de $-5{,}1$ a 3,8.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: vale a pena incluir?}
+  \small Com $n=20$, um modelo de 2 variáveis tem $R^2=0{,}70$. Um colega acrescenta outras 5 e chega a 0,76.
+  \begin{enumerate}
+    \item<1-> \textbf{Modelo A} ($k=2$): $1-0{,}30\cdot\frac{19}{17} = 1-0{,}335 = 0{,}665$.
+    \item<2-> \textbf{Modelo B} ($k=7$): $1-0{,}24\cdot\frac{19}{12} = 1-0{,}380 = 0{,}620$.
+    \item<3-> \textbf{Comparar:} o ajustado \textbf{caiu}.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    As cinco variáveis novas decoraram o ruído da amostra. O modelo B parece melhor nos dados que já viu e deve errar mais nos próximos.
+  \end{block}
+  \begin{alertblock}{Limitação}
+    O $\bar R^2$ é um freio fraco. Melhor: testar em dados que o modelo \textbf{não} viu (aula 20).
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Quando o efeito depende: interação}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, xmin=5, xmax=47, ymin=200, ymax=850, xlabel={Marketing (R\$ mil)}, ylabel={Receita prevista (R\$ mil)}]
+          \addplot[blue_theme, very thick, domain=8:45] {98.7+4.23*x+192.9}; \addplot[red, very thick, domain=8:45] {98.7+28.1+6.48*x+269.1};
+          \node[font=\scriptsize, red] at (axis cs:19,625) {fim de ano: 6,48}; \node[font=\scriptsize, blue_theme] at (axis cs:32,345) {meses comuns: 4,23};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\scriptsize Loja de 1.000 m$^2$.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item As retas \textbf{não} são paralelas: no fim de ano, o marketing rende mais.
+        \item No modelo, entra o produto \texttt{marketing} $\times$ \texttt{fim}.
+        \item Efeito do marketing: $4{,}23$ em mês comum; $4{,}23+2{,}25=6{,}48$ no fim de ano.
+      \end{itemize}
+      \begin{alertblock}{Use com motivo}
+        Interação se inclui porque o negócio a sugere, não porque sobrou espaço.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \gestor{se o padrão for causal, um real de mídia vale mais em novembro. Isso orienta o \textbf{calendário}, não só o total da verba.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Comparar o tamanho dos coeficientes para achar ``o mais importante'': 173 e 0,205 têm unidades diferentes.
+      \item Esquecer o ``mantidas as demais''.
+      \item Incluir como $x$ algo que é \textbf{consequência} de $y$, como comissão paga sobre a venda.
+      \item Incluir todas as indicadoras de uma categoria.
+      \item Jogar tudo no modelo e ver o que ``dá significante''.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Para comparar importância, use variações realistas: +R\$ 10 mil de marketing ($+45$) contra +100 m$^2$ ($+20$).}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Modelo para o salário mensal (R\$), com 150 funcionários:
+  \[ \widehat{\text{salário}} = 1.850 + 120\,\text{experiência} + 640\,\text{superior} - 210\,\text{meio período} \]
+  \begin{enumerate}
+    \item Preveja o salário de quem tem 5 anos de experiência, curso superior e jornada integral.
+    \item Interprete o 640, com ``mantidas as demais''.
+    \item Duas pessoas têm a mesma experiência e jornada, e uma ganha R\$ 640 a mais. O diploma \textbf{causou} a diferença? Que variável pode estar faltando?
+    \item O RH quer incluir ``valor do vale-refeição'', que é 10\% do salário. O que acontecerá com o $R^2$? É uma boa ideia?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 16: monte o seu modelo}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+lojas["fim"] = (lojas["mes"].dt.month >= 11).astype(int)
+
+m = smf.ols("receita_mil ~ marketing_mil"
+            " + area_m2 + fim", data=lojas).fit()
+m.params, m.rsquared_adj, m.mse_resid ** 0.5
+
+# C() cria as indicadoras de uma categoria
+smf.ols("receita_mil ~ C(loja)", lojas).fit()
+
+# * inclui as variáveis e a interação
+smf.ols("receita_mil ~ marketing_mil * fim",
+        lojas).fit()
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab16\_multipla}.
+          \item Ligue e desligue variáveis.
+          \item Acompanhe $R^2$, ajustado e $s_e$.
+          \item Acrescente variáveis de puro ruído.
+          \item Simule um cenário e reavalie as lojas.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Com o modelo da rede, preveja a receita de uma loja de 800 m$^2$, com R\$ 25 mil de marketing, em dezembro.
+    \item $R^2=0{,}55$, $n=30$, $k=4$. Calcule o ajustado.
+    \item Quantas indicadoras criar para ``dia da semana''? Escolha a referência e justifique.
+    \item Dê um exemplo de variável omitida que inflaria o efeito da propaganda sobre a venda de sorvete.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 13 a 16.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Coeficiente parcial}
+        Efeito associado a uma variável, entre casos iguais nas demais.
+      \end{block}
+      \begin{block}{Indicadoras}
+        Uma a menos que o número de categorias. Leem-se contra a referência.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Comparar modelos}
+        $R^2$ ajustado e erro em reais. E bom senso.
+      \end{block}
+      \begin{block}{Omitir}
+        Distorce se a variável afeta $y$ e está ligada a $x$.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} $R^2$ de 0,93 é ótimo. Mas o modelo erra igualmente em lojas pequenas e grandes? Os resíduos vão contar.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Em um modelo de preço de imóvel, o coeficiente de ``número de banheiros'' é positivo sozinho e negativo quando a área entra. Como isso é possível?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Que característica das pessoas avaliadas na sua organização o ``modelo'' informal do chefe não considera?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{doane2014,manly2019}.
+\end{frame}
+
+\encerramento
+\end{document}

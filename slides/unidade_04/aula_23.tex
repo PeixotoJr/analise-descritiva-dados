@@ -1,0 +1,371 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 23 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{23}{A Escolha do Gráfico}{Escolha do gráfico}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Os mesmos números, três gráficos}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \foreach \a/\b/\c in {90/-25.6/blue_theme,-25.6/-139.2/red,-139.2/-239.6/green_ufc,-239.6/-270/yellow} \fill[\c!75] (0,0)--(\a:1.35) arc (\a:\b:1.35)--cycle;
+        \node[font=\tiny, text=white] at (32:0.85) {Eletro}; \node[font=\tiny, text=white] at (-82:0.85) {Inform.}; \node[font=\tiny, text=white] at (-189:0.85) {Móveis}; \node[font=\tiny] at (105:1.55) {Utilid.};
+      \end{tikzpicture}
+
+      {\small\textbf{A}}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=5cm, height=4cm, xbar, bar width=7pt, xmin=0, xmax=1000, ytick={1,2,3,4}, yticklabels={Utilid.,Móveis,Inform.,Eletro}, yticklabel style={font=\tiny}, xtick={0,400,800}, enlarge y limits=0.2]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(222,1)(733,2)(830,3)(845,4)};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\small\textbf{B}}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=5cm, height=4cm, ymin=0, ymax=1000, xtick={1,2,3,4}, xticklabels={Eletro,Inform.,Móveis,Utilid.}, xticklabel style={font=\tiny}, ytick={0,400,800}, enlarge x limits=0.1]
+          \addplot[red, very thick, mark=*] coordinates {(1,845)(2,830)(3,733)(4,222)};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\small\textbf{C}}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}\small Receita por categoria em 2025, em R\$ mil. \sint
+  \begin{itemize}
+    \item Qual responde ``que categoria vende mais?''?
+    \item Qual responde ``utilidades é uma fatia pequena?''?
+    \item Qual está \textbf{errado}? Por quê?
+  \end{itemize}
+  \gestor{o melhor gráfico é o melhor para \textbf{uma pergunta}.}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Traduzir} uma pergunta de negócio em tarefa visual.
+    \item \textbf{Escolher} o gráfico pela tarefa e pelo tipo das variáveis.
+    \item \textbf{Eliminar} escolhas inadequadas, com motivo.
+    \item \textbf{Decidir} quando dividir um gráfico em vários.
+  \end{enumerate}
+  \begin{block}{O que retomamos}
+    Escalas de mensuração (aula 2) e canais visuais (aula 21).
+  \end{block}
+\end{frame}
+
+\section{Tarefas}
+\begin{frame}{Cinco tarefas}
+  \centering\footnotesize
+  \begin{tabular}{llll}
+    \toprule Tarefa & Palavras da pergunta & Dados & Primeira opção\\\midrule
+    \textbf{Comparar} & maior, menor, ranking & categoria + quantidade & barras ordenadas\\
+    \textbf{Evoluir} & cresceu, tendência, desde & tempo + quantidade & linha\\
+    \textbf{Distribuir} & costuma, varia, típico, extremo & uma quantidade & histograma, boxplot\\
+    \textbf{Relacionar} & depende, acompanha, quanto mais & duas quantidades & dispersão\\
+    \textbf{Compor} & fatia, parte, do total & partes de um todo & barra 100\%, pizza simples\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Uma pergunta pode ter duas tarefas: ``a fatia do aplicativo \textbf{cresceu}?'' é compor \textbf{e} evoluir. Escolha a principal.
+    \item Se o leitor precisa do valor exato, acrescente rótulo ou tabela.
+  \end{itemize}
+  \gestor{peça a \textbf{pergunta}, não ``um gráfico de vendas''. ``Vendas'' cabe nas cinco linhas acima.}
+\end{frame}
+
+\begin{frame}{Um caminho para decidir}
+  \centering
+  \begin{tikzpicture}[every node/.append style={font=\scriptsize}]
+    \node[cr, text width=2.6cm] (q) at (0,0) {\textbf{Qual é a pergunta?}};
+    \node[cx, text width=2.3cm] (t) at (3.9,1.85) {O tempo é o assunto?}; \node[cx, text width=2.3cm] (r) at (3.9,0.65) {Uma quantidade contra outra?}; \node[cx, text width=2.6cm] (d) at (3.9,-0.7) {Como os valores se espalham?}; \node[cx, text width=2.3cm] (c) at (3.9,-2.05) {Quem é maior, ou que fatia?};
+    \node[cg, text width=5.6cm] (t2) at (9.3,1.85) {\textbf{Linha.} Poucos períodos: barras.}; \node[cg, text width=5.6cm] (r2) at (9.3,0.65) {\textbf{Dispersão.} Muitos pontos: transparência ou calor.}; \node[cg, text width=5.6cm] (d2) at (9.3,-0.7) {\textbf{Um grupo:} histograma. \textbf{Vários:} boxplot ou pontos.}; \node[cg, text width=5.6cm] (c2) at (9.3,-2.05) {\textbf{Maior:} barras ordenadas. \textbf{Fatia:} barra 100\%.};
+    \foreach \n in {t,r,d,c} {\draw[seta] (q.east)--(\n.west); \draw[seta] (\n.east)--(\n2.west);}
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Na dúvida, \textbf{barras}: a opção mais fácil de ler.
+    \item Depois, volte à aula 22: apagar, ordenar, rotular, titular.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Por que o gráfico C está errado}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, ymin=0, ymax=1000, xtick={1,2,3,4}, xticklabels={Móveis,Eletro,Utilid.,Inform.}, ylabel={Receita (R\$ mil)}, enlarge x limits=0.1, title={Mesmos dados, outra ordem}]
+          \addplot[red, very thick, mark=*] coordinates {(1,733)(2,845)(3,222)(4,830)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Bastou trocar a ordem, e a ``queda'' virou um ``vale''.
+        \item A linha diz: entre um ponto e outro, o valor \textbf{passou} pelos intermediários.
+        \item O que existe entre Móveis e Eletro? Nada.
+        \item Linha exige eixo com \textbf{ordem e continuidade}: tempo, idade, distância, faixa de preço.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \simplebox{\small \textbf{Teste:} se eu puder embaralhar o eixo horizontal sem mentir, não é caso de linha.}
+\end{frame}
+
+\begin{frame}{Compor: a pizza tem lugar, mas pequeno}
+  \begin{columns}[T]
+    \begin{column}{0.4\textwidth}
+      \begin{exampleblock}{Aceitável}
+        \begin{itemize}
+          \item Duas ou três fatias.
+          \item Soma exata de 100\%.
+          \item Mensagem do tipo ``mais da metade''.
+          \item \textbf{Uma} pizza só.
+        \end{itemize}
+      \end{exampleblock}
+      \begin{alertblock}{Troque por barras se}
+        há muitas fatias, valores parecidos ou comparação entre anos.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.3cm, xbar stacked, bar width=10pt, xmin=0, xmax=100, ytick={1,2,3,4}, yticklabels={Informática,Móveis,Utilidades,Eletro}, yticklabel style={font=\scriptsize}, enlarge y limits=0.2, xlabel={\% dos pedidos da categoria}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=3}, area legend]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(53.9,1)(51.7,2)(52.7,3)(55.2,4)}; \addplot[fill=yellow, draw=yellow] coordinates {(30.5,1)(31.2,2)(29.8,3)(27,4)}; \addplot[fill=gray!60, draw=gray!60] coordinates {(15.6,1)(17.1,2)(17.5,3)(17.9,4)}; \legend{Loja, Site, Aplicativo}
+        \end{axis}
+      \end{tikzpicture}
+      \par\small\raggedright
+      \begin{itemize}
+        \item Só a \textbf{primeira} e a \textbf{última} parte têm linha de base comum. Ponha nelas o que importa.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Exemplos}
+\begin{frame}{Exemplo resolvido 1: as cinco perguntas do diretor}
+  \centering\footnotesize
+  \begin{tabular}{p{5.1cm}lll}
+    \toprule Pergunta & Tarefa & Gráfico & Por que não outro\\\midrule
+    \leavevmode\uncover<1->{1. Que loja mais cresceu em 2025? & comparar & barras ordenadas & 12 fatias confundem}\\[2pt]
+    \leavevmode\uncover<2->{2. A receita está subindo, fora o Natal? & evoluir & linha + média móvel & a tendência some}\\[2pt]
+    \leavevmode\uncover<3->{3. O prazo de entrega é previsível? & distribuir & histograma & a média esconde}\\[2pt]
+    \leavevmode\uncover<4->{4. Loja maior vende mais por m$^2$? & relacionar & dispersão & barras pedem dois eixos}\\[2pt]
+    \leavevmode\uncover<5->{5. Que parte dos atrasos é do aplicativo? & compor & barra dividida & 34\% é parte do todo}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Quem define o gráfico é o \textbf{verbo} da pergunta, não o assunto.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: um dado, três respostas}
+  \small Receita mensal da rede, 24 meses:
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \centering\begin{tikzpicture}
+        \begin{axis}[width=5.2cm, height=3.7cm, ymin=0, ymax=9, xtick={1,12,24}, xticklabels={jan/24,dez/24,dez/25}, xticklabel style={font=\tiny}, ytick={0,4,8}]
+          \addplot[blue_theme, thick] coordinates {(1,4.79)(2,4.78)(3,5.16)(4,4.75)(5,4.76)(6,4.89)(7,4.91)(8,5.15)(9,4.8)(10,4.66)(11,6.98)(12,7.02)(13,4.87)(14,5.09)(15,4.9)(16,4.69)(17,5.53)(18,5.12)(19,5.08)(20,5.11)(21,4.9)(22,5.05)(23,7.01)(24,7.73)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \textbf{Quando} há pico?
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering\begin{tikzpicture}
+        \begin{axis}[width=5.2cm, height=3.7cm, ybar, bar width=16pt, ymin=0, ymax=75, xtick={1,2}, xticklabels={2024,2025}, enlarge x limits=0.6, ytick={0,30,60}, nodes near coords, every node near coord/.append style={font=\tiny}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,62.7)(2,65.1)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \textbf{Quanto} cresceu?
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \centering\begin{tikzpicture}
+        \begin{axis}[width=5.2cm, height=3.7cm, ybar interval, ymin=0, xtick={4.5,5.5,6.5,7.5}, x tick label as interval=false, grid=none, ytick={0,5,10}]
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(4.5,12)(5,7)(5.5,1)(6,0)(6.5,1)(7,2)(7.5,1)(8,0)};
+        \end{axis}
+      \end{tikzpicture}
+
+      Que valor é \textbf{comum}?
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{itemize}
+    \item \textbf{Linha:} dois picos, em novembro e dezembro.
+    \item \textbf{Barras:} de 62,7 para 65,1 milhões, $+3{,}9\%$.
+    \item \textbf{Histograma:} 19 dos 24 meses entre 4,5 e 5,5 milhões; picos à parte.
+  \end{itemize}
+  \textbf{Lição:} cada gráfico \textbf{esconde} o que os outros mostram.
+\end{frame}
+
+\begin{frame}{Dividir para enxergar}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, ymin=150, ymax=950, xtick={1,12,24}, xticklabels={jan/24,dez/24,dez/25}, xticklabel style={font=\tiny}, title={Tudo junto}]
+          \addplot[blue_theme, thick] coordinates {(1,491)(2,639)(3,598)(4,542)(5,597)(6,518)(7,534)(8,578)(9,642)(10,594)(11,874)(12,656)(13,562)(14,554)(15,490)(16,510)(17,586)(18,510)(19,600)(20,642)(21,543)(22,540)(23,880)(24,874)};
+          \addplot[red, thick] coordinates {(1,345)(2,358)(3,316)(4,240)(5,232)(6,325)(7,332)(8,316)(9,282)(10,278)(11,452)(12,395)(13,328)(14,368)(15,402)(16,295)(17,294)(18,258)(19,361)(20,260)(21,344)(22,348)(23,474)(24,502)};
+          \addplot[green_ufc, thick] coordinates {(1,268)(2,351)(3,413)(4,235)(5,375)(6,389)(7,353)(8,274)(9,362)(10,267)(11,474)(12,526)(13,392)(14,208)(15,272)(16,372)(17,443)(18,302)(19,411)(20,412)(21,374)(22,383)(23,353)(24,522)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \pgfplotsset{pq/.style={width=4cm, height=3.4cm, ymin=150, ymax=950, xtick=\empty, ytick={200,500,800}, yticklabel style={font=\tiny}, title style={font=\scriptsize}}}
+        \begin{axis}[pq, name=a, title={L01}] \addplot[blue_theme, thick] coordinates {(1,491)(2,639)(3,598)(4,542)(5,597)(6,518)(7,534)(8,578)(9,642)(10,594)(11,874)(12,656)(13,562)(14,554)(15,490)(16,510)(17,586)(18,510)(19,600)(20,642)(21,543)(22,540)(23,880)(24,874)}; \end{axis}
+        \begin{axis}[pq, name=b, at={(a.south east)}, xshift=0.25cm, yticklabels={}, title={L02}] \addplot[blue_theme, thick] coordinates {(1,345)(2,358)(3,316)(4,240)(5,232)(6,325)(7,332)(8,316)(9,282)(10,278)(11,452)(12,395)(13,328)(14,368)(15,402)(16,295)(17,294)(18,258)(19,361)(20,260)(21,344)(22,348)(23,474)(24,502)}; \end{axis}
+        \begin{axis}[pq, at={(b.south east)}, xshift=0.25cm, yticklabels={}, title={L09}] \addplot[blue_theme, thick] coordinates {(1,268)(2,351)(3,413)(4,235)(5,375)(6,389)(7,353)(8,274)(9,362)(10,267)(11,474)(12,526)(13,392)(14,208)(15,272)(16,372)(17,443)(18,302)(19,411)(20,412)(21,374)(22,383)(23,353)(24,522)}; \end{axis}
+      \end{tikzpicture}
+
+      {\scriptsize Receita mensal, R\$ mil. Mesma escala nos três.}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item \textbf{Pequenos múltiplos:} o mesmo gráfico repetido, um por grupo, com a \textbf{mesma escala}.
+    \item Com 12 linhas juntas, vira espaguete. Com 12 quadrinhos, cada loja tem voz.
+    \item \textbf{Preço:} comparar valores exatos entre quadros fica mais difícil.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Gráficos que pedem cautela}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Gráfico & Problema & Em vez dele\\\midrule
+    Pizza com muitas fatias & ângulos parecidos & barras ordenadas\\
+    Rosca com várias séries & comprimentos em raios diferentes & barras 100\%\\
+    Radar & a área depende da ordem dos eixos & barras ou tabela\\
+    Velocímetro & muito espaço para um número & número grande + meta\\
+    Barras 3D & a perspectiva esconde e distorce & barras 2D\\
+    Dois eixos verticais & a relação visual é inventada (aula 28) & dois gráficos alinhados\\
+    Nuvem de palavras & tamanho da palavra, não da frequência & barras das dez mais citadas\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Nenhum é proibido. Mas quem os usa precisa saber o que está perdendo.
+  \end{itemize}
+  \gestor{o velocímetro imita o painel do carro. No carro, o número muda a cada segundo. A sua meta, a cada mês.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Escolher o gráfico antes da pergunta.
+      \item Ligar categorias com linha.
+      \item Usar histograma para categorias ou barras para quantidade contínua.
+      \item Pôr em um gráfico só duas perguntas que pedem dois.
+      \item Mudar a escala entre quadrinhos sem avisar.
+      \item Trocar de tipo de gráfico ``para variar''.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Escreva a pergunta no alto do rascunho. Se o gráfico não a responde em três segundos, troque-o.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade: baralho pergunta e gráfico (15 min)}
+  \small Em grupos de quatro. Para cada pergunta, escolham a tarefa, o gráfico e um gráfico que seria \textbf{ruim}, com o motivo.
+  \begin{enumerate}
+    \item Em que dia da semana a loja recebe mais gente?
+    \item O salário depende do tempo de casa?
+    \item Nossa participação no mercado mudou nos últimos cinco anos?
+    \item Quanto tempo o cliente \textbf{costuma} esperar na fila?
+    \item Quais são os dez produtos mais devolvidos?
+    \item O gasto com energia se comporta igual nas 12 lojas ao longo do ano?
+    \item Que parte da conta de luz é ar-condicionado?
+  \end{enumerate}
+  \begin{block}{Desafio}
+    A pergunta 1 tem uma armadilha: tempo ou categoria? Defendam as duas respostas.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 23: seletor de gráficos}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+# comparar
+px.bar(t.sort_values("receita"),
+       x="receita", y="loja", orientation="h")
+# evoluir
+px.line(rede, x="mes", y="receita")
+# distribuir
+px.histogram(ped, x="prazo_entrega_dias")
+# relacionar
+px.scatter(t, x="area", y="receita_m2",
+           text="loja")
+# dividir em quadros, com a mesma escala
+px.line(lojas, x="mes", y="receita_mil",
+        facet_col="loja", facet_col_wrap=4)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab23\_seletor}.
+          \item Para cada pergunta, teste quatro gráficos.
+          \item Dê nota: responde em três segundos?
+          \item Embaralhe o eixo e veja quem mente.
+          \item Compare espaguete e quadrinhos.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Diga a tarefa e o gráfico: ``os clientes do site gastam mais que os do aplicativo?''. Há mais de uma resposta possível.
+    \item Reescreva ``quero ver as vendas'' como três perguntas de tarefas diferentes.
+    \item Por que histograma tem barras coladas e gráfico de barras, não?
+    \item Uma pizza mostra cinco motivos de reclamação, e o cliente podia marcar vários. Qual o problema?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 7 a 9.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Primeiro}
+        A pergunta, com verbo.
+      \end{block}
+      \begin{block}{Depois}
+        A tarefa: comparar, evoluir, distribuir, relacionar ou compor.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Então}
+        O tipo do dado: categoria, quantidade, tempo.
+      \end{block}
+      \begin{block}{Por fim}
+        O gráfico mais simples que responde. Na dúvida, barras.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próximas aulas:} uma família por vez. Começamos por barras e linhas, as mais usadas e as mais fáceis de usar para enganar.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Você tem as notas de 300 alunos em duas turmas. Escreva duas perguntas diferentes sobre elas e o gráfico de cada uma.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Todo gráfico esconde algo. Você costuma dizer ao público o que o seu escondeu?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{levine2016,doane2014,knaflic2015}.
+\end{frame}
+
+\encerramento
+\end{document}

@@ -1,0 +1,346 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 27 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{27}{Dispersão e Mapas de Calor}{Dispersão e calor}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Quando reforçar a equipe?}
+  \begin{columns}[c]
+    \begin{column}{0.68\textwidth}
+      \centering
+      \begin{tikzpicture}[xscale=0.9] \input{slides/dados/calor_dia_mes.tex} \end{tikzpicture}
+
+      {\scriptsize Pedidos em 2025, por dia da semana e mês. Mais escuro: mais pedidos.}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \small
+      \begin{itemize}
+        \item ``Sábado de maio: 58 pedidos! E terça de junho, só 26. Vamos mudar a escala.''
+        \item São 84 células. Quantas chamariam a atenção por acaso?
+        \item Maio de 2025 teve cinco sábados.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{alertblock}{Guarde a dúvida}
+    O mapa de calor é ótimo para achar padrões. Inclusive os que não existem. \sint
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Construir} dispersões legíveis, mesmo com muitos pontos.
+    \item \textbf{Usar} o gráfico de bolhas com cuidado.
+    \item \textbf{Escolher} escala sequencial ou divergente.
+    \item \textbf{Normalizar} um mapa de calor conforme a pergunta.
+    \item \textbf{Distinguir} padrão e ruído em uma matriz de cores.
+  \end{enumerate}
+  \begin{block}{O que retomamos}
+    Correlação e reta (aulas 17 e 18), espúrias (aula 20) e canais visuais (aula 21).
+  \end{block}
+\end{frame}
+
+\section{Dispersão}
+\begin{frame}{Uma dispersão bem acabada}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.3cm, xlabel={Área da loja (m$^2$)}, ylabel={Energia (kWh/m$^2$ por mês)}, xmin=350, xmax=1950, ymin=12.5, ymax=20.5, title={\textbf{Lojas menores gastam mais energia por m$^2$}}]
+          \addplot[only marks, mark=*, mark size=2.2pt, blue_theme, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\tiny, anchor=south west, inner sep=1.5pt}] coordinates {(1771,13.5)[L01](497,19.5)[L02](1693,13.6)[L03](968,15.5)[L04](1209,14.7)[L06](525,19.0)[L07](1053,15.1)[L08](604,18.4)[L09](1369,14.2)[L10](665,17.4)[L12]};
+          \addplot[only marks, mark=*, mark size=2.2pt, blue_theme] coordinates {(953,15.6)(1258,14.4)}; \node[font=\tiny, blue_theme, anchor=north east] at (axis cs:953,15.6) {L05}; \node[font=\tiny, blue_theme, anchor=north] at (axis cs:1258,14.35) {L11};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{$x$:} o que explica ou vem antes. \textbf{$y$:} o que interessa.
+        \item Eixos não precisam começar no zero: o canal é a posição.
+        \item Rotule os pontos quando são poucos e têm nome.
+        \item Repare: a relação é \textbf{curva}. Uma reta erraria nas pontas.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{meta única de kWh/m$^2$ é injusta com a loja pequena.}
+\end{frame}
+
+\begin{frame}{Pontos demais, ou uns sobre os outros}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.5cm, xmin=0.5, xmax=5.5, ymin=-0.6, ymax=5.4, xlabel={Satisfação}, ylabel={Reclamações}, title={500 clientes, sem tratamento}]
+          \addplot[only marks, mark=*, mark size=1.6pt, blue_theme] table[x=x, y=y] {slides/dados/jitter.dat};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.5cm, xmin=0.5, xmax=5.5, ymin=-0.6, ymax=5.4, xlabel={Satisfação}, ylabel={Reclamações}, title={Com \textit{jitter} e transparência}]
+          \addplot[only marks, mark=*, mark size=1.1pt, blue_theme, opacity=0.3] table[x=xj, y=yj] {slides/dados/jitter.dat};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{center}\footnotesize
+    \begin{tabular}{ll}
+      \toprule Situação & Remédio\\\midrule valores inteiros, repetidos & \textit{jitter}, ou uma tabela com cores\\ centenas ou milhares de pontos & transparência e ponto menor\\ dezenas de milhares & mapa de calor de duas dimensões\\ vários grupos misturados & um quadro por grupo, mesma escala\\\bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Bolhas: a terceira variável}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.4cm, xlabel={Área (m$^2$)}, ylabel={Variação 2025/2024 (\%)}, xmin=250, xmax=2050, ymin=-5, ymax=16]
+          \addplot[only marks, mark=*, mark size=7.8pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(1771,0.4)};
+          \addplot[only marks, mark=*, mark size=5.8pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(497,9.3)};
+          \addplot[only marks, mark=*, mark size=7.7pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(1693,10.6)};
+          \addplot[only marks, mark=*, mark size=6.5pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(968,12.3)};
+          \addplot[only marks, mark=*, mark size=6.3pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(953,0.7)};
+          \addplot[only marks, mark=*, mark size=6.9pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(1209,-2)};
+          \addplot[only marks, mark=*, mark size=5.8pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(525,-0.6)};
+          \addplot[only marks, mark=*, mark size=6.6pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(1053,2.2)};
+          \addplot[only marks, mark=*, mark size=6.0pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(604,3.6)};
+          \addplot[only marks, mark=*, mark size=7.1pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(1369,3.6)};
+          \addplot[only marks, mark=*, mark size=6.8pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(1258,4.1)};
+          \addplot[only marks, mark=*, mark size=6.1pt, draw=blue_theme, fill=yellow, fill opacity=0.6] coordinates {(665,3.1)};
+          \draw[gray, dashed] (axis cs:250,0)--(axis cs:2050,0);
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Tamanho: receita média mensal, de R\$ 338 a 606 mil.
+        \item Você consegue ordenar as bolhas pela receita?
+        \item A receita acompanha a área: o tamanho \textbf{repete} o eixo $x$.
+      \end{itemize}
+      \begin{block}{Regras}
+        \begin{itemize}
+          \item Valor na \textbf{área} da bolha, não no raio.
+          \item Nunca para valor exato.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \gestor{se tirar o tamanho não muda a decisão, tire o tamanho.}
+\end{frame}
+
+\section{Calor}
+\begin{frame}{Mapa de calor: tabela com cor}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture} \input{slides/dados/calor_loja_bruto.tex} \end{tikzpicture}
+
+      {\scriptsize Receita média mensal (R\$ mil), por loja e trimestre.}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Serve para:} visão geral, blocos e exceções.
+        \item \textbf{Não serve para:} ler diferenças pequenas.
+        \item \textbf{Ordene} linhas e colunas.
+        \item Aqui se veem o \textbf{tamanho} (em cima, escuro) e o \textbf{Natal} (colunas 4T).
+      \end{itemize}
+      \begin{alertblock}{O problema}
+        O tamanho das lojas ocupa a cor. Quem foi bem? Não dá para ver.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: normalizar muda a pergunta}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture} \input{slides/dados/calor_loja_desvio.tex} \end{tikzpicture}
+
+      {\scriptsize Desvio (\%) da média da própria loja. Azul: acima.}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{enumerate}
+        \item<1-> \textbf{Pergunta nova:} quando a loja supera o \textbf{próprio} padrão?
+        \item<2-> \textbf{Conta, L01 no 4T25:} média da loja 606; trimestre 765. $(765-606)/606 = +26\%$.
+        \item<3-> \textbf{Leitura:} todas sobem no 4º trimestre.
+        \item<4-> \textbf{Exceções:} L12 no 2T24 ($+13\%$) e L09 no 3T25 ($+10\%$).
+      \end{enumerate}
+      \uncover<4->{%
+      \begin{block}{Limitação}
+        O tamanho sumiu: $26\%$ de L01 é mais que $31\%$ de L02.
+      \end{block}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Sequencial ou divergente?}
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \foreach \i in {0,...,10} \fill[blue_theme!\the\numexpr\i*10\relax!white] (\i*0.5,0) rectangle ++(0.5,0.5); \node[anchor=west] at (0,0.8) {\textbf{Sequencial:} do pouco ao muito}; \node at (0.1,-0.25) {0}; \node at (5.4,-0.25) {máximo};
+    \begin{scope}[xshift=7.2cm] \foreach \i in {0,...,4} \fill[red!\the\numexpr100-\i*20\relax!white] (\i*0.5,0) rectangle ++(0.5,0.5); \fill[gray!10] (2.5,0) rectangle ++(0.5,0.5); \foreach \i in {1,...,5} \fill[blue_theme!\the\numexpr\i*20\relax!white] (2.5+\i*0.5,0) rectangle ++(0.5,0.5); \node[anchor=west] at (0,0.8) {\textbf{Divergente:} abaixo e acima de um centro}; \node at (0.2,-0.25) {$-$}; \node at (2.75,-0.25) {centro}; \node at (5.3,-0.25) {$+$}; \end{scope}
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\footnotesize
+  \begin{tabular}{lll}
+    \toprule Dado & Escala & Centro\\\midrule Número de pedidos, receita & sequencial & não há\\ Variação em relação ao ano anterior & divergente & 0\\ Correlação & divergente & 0, de $-1$ a 1\\ Diferença para a meta & divergente & a meta\\ Temperatura, idade, prazo & sequencial & não há\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item O centro precisa \textbf{significar} algo. Se o programa o puser no meio dos dados, corrija.
+    \item \textbf{Evite o arco-íris:} não tem ordem natural e cria bordas falsas.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Matriz de correlação como mapa}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture} \input{slides/dados/calor_corr.tex} \end{tikzpicture}
+
+      {\scriptsize Correlações $\times 100$, 1.200 clientes. Cor satura em $\pm 60$.}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item Leia só \textbf{metade}: a matriz é simétrica. A diagonal é sempre 100.
+        \item Destacam-se satisfação e reclamações ($-32$) e as ligações com ``cancelou''.
+        \item Fixe a escala de $-100$ a 100. Escala automática pinta de forte uma correlação de 0,05.
+      \end{itemize}
+      \begin{alertblock}{Lembrete}
+        A cor mostra $r$: só relação linear, e nunca causa (aula 20).
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: padrão ou ruído?}
+  \small De volta às 84 células: de 21 a 58 pedidos, média de 35,7. Há dias melhores?
+  \begin{enumerate}
+    \item<1-> \textbf{Corrigir a exposição:} maio teve cinco sábados. $58/5 = 11{,}6$ por sábado, contra a média geral de $3.000/365 = 8{,}2$ por dia.
+    \item<2-> \textbf{Simular o acaso:} sorteamos 5.000 anos em que todo dia tem a mesma média de 8,2.
+    \item<3-> \textbf{Comparar:} nos anos sorteados, a \textbf{maior} célula ficou tipicamente entre 50 e 61, e a \textbf{menor}, entre 17 e 24.
+    \item<4-> \textbf{Concluir:} 58 e 21 estão dentro do que o acaso produz.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    Entre 84 células, alguma \textbf{sempre} será a maior. O dado não sustenta mudar a escala de sábado em maio.
+  \end{block}
+  \gestor{procure o que se repete, não a célula isolada.}}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Ordem alfabética em linhas e colunas do mapa de calor.
+      \item Paleta arco-íris, ou divergente sem centro com significado.
+      \item Mapa de calor sem legenda de cores nem números.
+      \item Comparar contagens quando a exposição difere.
+      \item Contar uma história sobre a célula mais escura.
+      \item Bolha com o valor no raio.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Bruto responde ``onde está o volume?''. Normalizado responde ``o que foge do habitual?''. Escolha antes.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla: ler um mapa (15 min)}
+  \small Usem o mapa dos desvios por loja e trimestre (Exemplo resolvido 1).
+  \begin{enumerate}
+    \item Escrevam um padrão de \textbf{coluna}, um de \textbf{linha} e uma \textbf{exceção}.
+    \item Para a exceção, listem duas explicações possíveis e o dado que testaria cada uma.
+    \item Calculem o desvio de L02 no 4T25: média da loja 338, trimestre 441. Confere com a célula, a menos de arredondamento?
+    \item Que normalização mostraria o \textbf{crescimento} de 2024 para 2025?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    As frases dizem o que se vê, com número, antes de dizer o que se supõe.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 27: relações e calor}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+# tabela loja x trimestre
+t = lojas.pivot_table(index="loja", columns="tri",
+                      values="receita_mil")
+
+# desvio em relação à média da própria loja
+m = t.mean(axis=1)
+desvio = (t.div(m, axis=0) - 1) * 100
+
+# divergente, com o centro no zero
+px.imshow(desvio, text_auto=".0f",
+          color_continuous_scale="RdBu",
+          color_continuous_midpoint=0)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab27\_relacoes}.
+          \item Ajuste transparência e \textit{jitter}.
+          \item Troque a normalização e anote o que aparece.
+          \item Troque a paleta e o centro.
+          \item Sorteie mapas só de acaso. Você ``vê'' padrões?
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Escolha a escala: (a) diferença para a meta; (b) número de visitas; (c) variação do preço em \%.
+    \item Uma loja abre 26 dias e vende 520 pedidos; outra abre 30 e vende 540. Qual vende mais por dia aberto?
+    \item Duas bolhas têm raios 1 e 3. Se o valor está na área, qual a razão entre os valores?
+    \item Por que normalizar pela média da linha esconde qual loja é a maior?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 17 e 18.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Dispersão}
+        Duas quantidades. Transparência e rótulo resolvem quase tudo.
+      \end{block}
+      \begin{block}{Bolhas}
+        Só para ``grande ou pequeno''.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Mapa de calor}
+        Visão geral. Ordem, escala e normalização são escolhas.
+      \end{block}
+      \begin{block}{Ruído}
+        Muitas células, algum extremo. Procure repetição.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} cor, acessibilidade e os gráficos que enganam, de propósito ou não.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Um mapa de calor mostra acidentes por hora e dia da semana, e sexta às 18h é a célula mais escura. Dirigir nessa hora é mais arriscado? Que dado falta?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Nosso olho procura padrões. Quando isso ajuda e quando atrapalha a gestão?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{munzner2014,levine2016}.
+\end{frame}
+
+\encerramento
+\end{document}

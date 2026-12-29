@@ -1,0 +1,281 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 36 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\input{comum/painel.tex}
+\dadosaula{36}{Apresentação dos Projetos e Síntese}{Projetos e síntese}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Banca}
+\begin{frame}{Hoje vocês estão diante da diretoria}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \small A diretoria da Rede Aroeira (ou da empresa do seu tema) reservou alguns minutos para cada equipe. Ela quer saber:
+      \begin{enumerate}
+        \item O que devo decidir?
+        \item Por que devo acreditar?
+        \item O que pode dar errado?
+      \end{enumerate}
+      \begin{block}{AV3}
+        Projeto aplicado de dashboard em grupo, com defesa oral, e prova escrita individual, em data definida pelo professor.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{rl}
+        \toprule Minutos & Por grupo\\\midrule 1 & Pedido e contexto\\ 4 & Painel ao vivo, com uma tarefa real\\ 1 & Limites e próximo passo\\ 4 & Perguntas da banca\\ 1 & Troca de grupo\\\midrule \textbf{11} & \textbf{total}\\\bottomrule
+      \end{tabular}
+      \par\vspace{0.2cm}{\scriptsize Com até 7 grupos: 77 min. Restam cerca de 40 para a síntese.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Defender} decisões analíticas diante de perguntas difíceis.
+    \item \textbf{Avaliar} o trabalho de outros com critérios.
+    \item \textbf{Integrar} o percurso, do dado bruto à decisão.
+    \item \textbf{Identificar} o que ainda precisa aprender.
+  \end{enumerate}
+  \begin{block}{Papel de quem assiste}
+    Cada grupo prepara \textbf{uma} pergunta para o grupo seguinte. Pergunta boa também conta na avaliação.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Rubrica do projeto}
+  \centering\footnotesize
+  \begin{tabular}{lrl}
+    \toprule Critério & Peso & O que a banca procura\\\midrule
+    Problema e público & 1,5 & decisão clara, de alguém real\\
+    Dados e cálculos & 2,0 & granularidade, taxas certas, verificação\\
+    Indicadores & 1,5 & fichas completas, metas justificadas\\
+    Design e integridade & 1,5 & hierarquia, acessibilidade, eixo honesto\\
+    Interatividade & 1,0 & filtros úteis, aviso de grupo pequeno\\
+    Conclusão e limites & 1,5 & achado, evidência, limite, ação\\
+    Defesa e responsabilidade & 1,0 & respostas, privacidade, uso de IA declarado\\\midrule
+    \textbf{Total} & \textbf{10,0} & \\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Níveis de cada critério em \texttt{avaliacoes/projeto\_dashboard.md}.
+    \item Painel simples e certo vale mais que painel vistoso e errado.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Perguntas que a banca pode fazer}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Sobre os dados}
+        \begin{itemize}
+          \item O que é uma linha desta base?
+          \item Por cento de quê?
+          \item Quantos casos sustentam este número?
+          \item Quem não aparece aqui?
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Sobre a decisão}
+        \begin{itemize}
+          \item E se eu não fizer nada?
+          \item Como sabemos que é a causa?
+          \item Que resultado faria vocês mudarem de ideia?
+          \item Como alguém burlaria este indicador?
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{exampleblock}{Quando não souber}
+    ``Não temos esse dado. Para responder, precisaríamos de X, que se obtém com Y.'' É uma resposta \textbf{completa}. Inventar é a única resposta errada.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: uma defesa}
+  \small Pergunta da banca: ``Por que não trocar logo o sistema do aplicativo?''
+  \begin{enumerate}
+    \item<1-> \textbf{Reconhecer:} ``É uma opção, e a taxa de 21,4\% justifica a pressa.''
+    \item<2-> \textbf{Evidência:} ``O prazo praticado é igual ao do site. O que difere pode ser a promessa, e não o sistema.''
+    \item<3-> \textbf{Limite:} ``Não temos o prazo prometido. Trocar agora seria apostar em uma causa que não verificamos.''
+    \item<4-> \textbf{Proposta:} ``O teste leva 60 dias. Se a taxa não cair, voltamos com a proposta do sistema.''
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Por que funciona}
+    Não discute com quem pergunta, não promete o que não sabe e diz \textbf{o que mudaria a conclusão}.
+  \end{block}
+  \gestor{desconfie da equipe que tem resposta para tudo.}}
+\end{frame}
+
+\begin{frame}{Apresentações}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Enquanto assiste, anote}
+        \begin{enumerate}
+          \item A mensagem, em uma frase.
+          \item O melhor uso de um gráfico.
+          \item A afirmação menos sustentada.
+          \item Sua pergunta.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[blue_theme, very thick] (0,0) circle (1.5); \foreach \a in {0,30,...,330} \draw[blue_theme] (\a:1.35)--(\a:1.5);
+        \fill[red!25] (0,0)--(90:1.25) arc (90:-120:1.25)--cycle; \draw[red, very thick] (0,0)--(90:1.2); \draw[red, very thick] (0,0)--(-120:1.2);
+        \node[font=\small] at (0,-2) {\textbf{6 min de fala e 4 de perguntas}};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \simplebox{\small Este slide fica na tela durante a troca de grupos.}
+\end{frame}
+
+\section{Percurso}
+\begin{frame}{O caminho que fizemos}
+  \centering
+  \begin{tikzpicture}[every node/.append style={align=center}]
+    \node[cx, text width=2.35cm, minimum height=2.3cm] (a) at (0,0) {\textbf{Unidade I}\\\textbf{Preparar}\\[2pt]\scriptsize tipos, vazios, atípicos, junções}; \node[cx, text width=2.35cm, minimum height=2.3cm] (b) at (3.4,0) {\textbf{Unidade II}\\\textbf{Descrever}\\[2pt]\scriptsize centro, dispersão, forma}; \node[cx, text width=2.35cm, minimum height=2.3cm] (c) at (6.8,0) {\textbf{Unidade III}\\\textbf{Relacionar}\\[2pt]\scriptsize regressão, diagnóstico, classificação}; \node[cg, text width=2.35cm, minimum height=2.3cm] (d) at (10.2,0) {\textbf{Unidade IV}\\\textbf{Comunicar}\\[2pt]\scriptsize gráficos, painéis, história};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+    \draw[seta, red, thick] (10.2,-1.25) -- (10.2,-1.75) -- (0,-1.75) node[midway, below, font=\scriptsize] {a decisão gera novas perguntas e novos dados} -- (0,-1.25);
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Uma base com 60 linhas repetidas mudava os totais antes de qualquer gráfico.
+    \item O caminho \textbf{não} é uma linha reta: o gráfico revela um erro de preparo, e voltamos ao início.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: um caso, quatro unidades}
+  \small Pergunta que nos acompanhou: \textbf{o que fazer com os atrasos?}
+  \begin{enumerate}
+    \item<1-> \textbf{Preparar:} padronizar ``app'' e ``Aplicativo'', tirar repetidos, tratar prazos vazios.
+    \item<2-> \textbf{Descrever:} mediana de 6 dias no site e no aplicativo; 2 na loja.
+    \item<3-> \textbf{Relacionar:} atraso associado ao canal, e quase nada ao cancelamento. Associação, não causa.
+    \item<4-> \textbf{Comunicar:} 21,4\% contra a meta de 8\%, com 515 pedidos à vista, e um pedido de teste.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    Cada etapa \textbf{descartou} uma explicação: erro de digitação, prazo mais longo, perda de clientes. O que sobrou é uma boa pergunta para um experimento.
+  \end{block}
+  {\footnotesize\textbf{Limite do curso:} análise descritiva diz o que há e onde olhar. Para o \textbf{efeito} de uma ação, é preciso teste ou desenho causal.}}
+\end{frame}
+
+\begin{frame}{Dez perguntas para levar}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{enumerate}
+        \item Que decisão isso apoia?
+        \item O que é uma linha?
+        \item De onde vieram os dados, e quem falta?
+        \item Por cento de quê?
+        \item Média ou mediana? E a variação?
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{enumerate}
+        \setcounter{enumi}{5}
+        \item Comparado a quê?
+        \item Quantos casos?
+        \item Pode ser acaso ou outra variável?
+        \item O gráfico é honesto e legível para todos?
+        \item O que me faria mudar de ideia?
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vspace{0.4cm}
+  \gestor{estas dez perguntas valem para qualquer ferramenta, inclusive para a resposta de uma IA.}
+\end{frame}
+
+\begin{frame}{Erros que não queremos mais ver}
+  \begin{alertblock}{Você já sabe por quê}
+    \begin{itemize}
+      \item Média de porcentagens.
+      \item Barra com eixo cortado.
+      \item ``Correlação, logo causa.''
+      \item Ranking sem o tamanho dos grupos.
+      \item R\textsuperscript{2} ou acurácia como único argumento.
+      \item Número sem unidade, período e fonte.
+      \item Texto de IA publicado sem conferência.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Se vir um deles na próxima reunião, pergunte com gentileza. Quase sempre é descuido.}
+\end{frame}
+
+\begin{frame}{Para onde ir depois}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Se você gostou de & Estude & Primeiro passo\\\midrule
+    preparar dados & SQL, engenharia de dados & refazer a Unidade I em SQL\\
+    explicar relações & econometria, inferência causal & desenhar o teste do aplicativo\\
+    prever & aprendizado de máquina & retomar as aulas 19 e 20\\
+    comunicar & design de informação & redesenhar um gráfico por semana\\
+    painéis & Data Studio, Power BI, Streamlit & manter vivo o painel do grupo\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Portfólio:} publique o projeto com dados sintéticos ou públicos, o problema, o painel, a verificação e os limites. Limite declarado impressiona mais que efeito visual.
+  \end{itemize}
+\end{frame}
+
+\section{Fechamento}
+\begin{frame}{Autoavaliação (10 min)}
+  \small Individual. Para cada linha: \textbf{sozinho}, \textbf{com ajuda} ou \textbf{ainda não}.
+  \begin{enumerate}
+    \item Encontro e trato problemas em uma base que nunca vi.
+    \item Escolho e explico medidas de centro e dispersão.
+    \item Leio uma regressão sem confundi-la com causa.
+    \item Escolho, construo e critico um gráfico.
+    \item Monto um painel cujos números batem.
+    \item Uso IA, confiro o que ela devolve e declaro o uso.
+  \end{enumerate}
+  \begin{block}{Depois}
+    Volte à questão de saída da \textbf{aula 1}. O que você responderia diferente hoje?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Entrega final}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{O grupo entrega}
+        \begin{itemize}
+          \item Link do painel e PDF.
+          \item Base usada e dicionário.
+          \item Fichas dos indicadores.
+          \item Registro de validação.
+          \item Relatório de até três páginas.
+          \item Declaração de autoria e de uso de IA.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Prova escrita (AV3)}
+        \begin{itemize}
+          \item Individual, com calculadora.
+          \item Unidades I a IV.
+          \item Mais interpretação que conta.
+          \item Estude pelas quatro listas.
+        \end{itemize}
+      \end{exampleblock}
+      \begin{alertblock}{Datas e pesos}
+        Conforme o calendário e as normas informadas pelo professor.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Última questão de saída}
+  \begin{block}{Responda em até quatro linhas}
+    Que número você aceitava sem perguntar antes deste curso, e que pergunta fará a ele agora?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Dados não decidem. Pessoas decidem, com dados melhores ou piores, e respondem por isso. Que tipo de analista, ou de gestor, você quer ser?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{anderson2020,doane2014,few2006}.
+\end{frame}
+
+\encerramento
+\end{document}

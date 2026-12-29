@@ -1,0 +1,347 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 15 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{15}{Ajuste e Inferência na Regressão}{Ajuste e inferência}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{E se fossem outros dados?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=5, xmax=47, ymin=150, ymax=950, xlabel={Marketing (R\$ mil)}, ylabel={Receita (R\$ mil)}]
+          \addplot[only marks, mark=*, mark size=0.8pt, blue_theme, opacity=0.25] table[x=mkt, y=rec] {slides/dados/lojas.dat};
+          \addplot[red, very thick, , domain=8:45] {398.59+2.01*x};
+          \addplot[green_ufc, very thick, dashed, domain=8:45] {268.29+7.04*x};
+          \addplot[black, very thick, dotted, domain=8:45] {285.44+6.0*x};
+          \addplot[blue_theme, very thick, dashdotted, domain=8:45] {439.66+0.69*x};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small Quatro analistas sortearam 20 registros cada um, da mesma base:
+      \begin{center}\footnotesize
+        \begin{tabular}{lr}\toprule Analista & Inclinação\\\midrule Ana & 2,0\\ Bruno & 7,0\\ Carla & 6,0\\ Davi & 0,7\\ \bottomrule\end{tabular}
+      \end{center}
+      \begin{itemize}
+        \item Nenhum errou a conta.
+        \item E a nossa, com 288 registros, também oscilaria?
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Decompor} a variação de $y$ e interpretar o $R^2$.
+    \item \textbf{Explicar} o erro-padrão da inclinação.
+    \item \textbf{Testar} se a inclinação se distingue de zero.
+    \item \textbf{Construir} e ler um intervalo de confiança.
+    \item \textbf{Separar} significância estatística de relevância prática.
+  \end{enumerate}
+\end{frame}
+
+\section{Ajuste}
+\begin{frame}{Decompor a variação}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=1.5, xmax=5.6, ymin=6, ymax=10.6, xtick={2,3,4,5}, xlabel={$x$}, ylabel={$y$}]
+          \addplot[blue_theme, very thick, domain=2.4:5.5] {2.8+1.4*x}; \draw[dashed, green_ufc, thick] (axis cs:1.5,7)--(axis cs:5.6,7);
+          \draw[seta, green_ufc, very thick] (axis cs:4,7)--(axis cs:4,8.4); \draw[seta, red, very thick] (axis cs:4,8.4)--(axis cs:4,9);
+          \addplot[only marks, mark=*, blue_theme] coordinates {(4,9)};
+          \node[font=\scriptsize, green_ufc, anchor=west] at (axis cs:4.05,7.6) {explicado: 1,4}; \node[font=\scriptsize, red, anchor=east] at (axis cs:3.95,8.8) {resíduo: 0,6}; \node[font=\scriptsize, green_ufc] at (axis cs:2.2,7.25) {média $\bar y=7$};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Sem modelo, prevemos sempre a média: 7.
+        \item Com a reta, esta loja sai de 7 para 8,4.
+        \item Falta 0,6 até o valor real, 9.
+      \end{itemize}
+      \[ \underbrace{SQT}_{\text{total}} = \underbrace{SQReg}_{\text{explicada}} + \underbrace{SQRes}_{\text{residual}} \]
+      \begin{block}{A pergunta do $R^2$}
+        Quanto melhor é prever com a reta do que com a média?
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Coeficiente de determinação}
+  \[ R^2 = \frac{SQReg}{SQT} = 1-\frac{SQRes}{SQT} \qquad 0\le R^2\le 1 \]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Como ler}
+        ``O marketing explica 19,9\% da \textbf{variação} da receita entre os registros.''
+      \end{block}
+      \small Na regressão simples, $R^2=r^2$: $0{,}446^2 = 0{,}199$.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Como \underline{não} ler}
+        \begin{itemize}
+          \item ``O modelo acerta 19,9\% das vezes.''
+          \item ``19,9\% da receita vem do marketing.''
+          \item ``$R^2$ alto prova causa.''
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item $R^2$ baixo não anula a relação: diz que há \textbf{muito mais} em jogo além do marketing.
+    \item Um $R^2$ de 0,99 deve despertar suspeita: $y$ entrou disfarçado em $x$?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: ajuste das cinco lojas}
+  \small Da aula 14: $S_{yy}=22$ e $\sum e^2 = 2{,}40$, com $n=5$.
+  \begin{enumerate}
+    \item<1-> \textbf{Total:} $SQT = 22$. \quad \textbf{Residual:} $SQRes = 2{,}40$. \quad \textbf{Explicada:} $22-2{,}40 = 19{,}60$.
+    \item<2-> \textbf{$R^2$:} $19{,}60/22 = 0{,}891$. Confere com $0{,}944^2$.
+    \item<3-> \textbf{Erro-padrão da regressão:}
+      \[ s_e = \sqrt{\frac{SQRes}{n-2}} = \sqrt{\frac{2{,}40}{3}} = 0{,}894 \]
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    A reta explica 89\% da variação entre as cinco lojas. O erro típico de previsão é de 0,894, ou R\$ 8,9 mil.
+  \end{block}
+  {\footnotesize Divide-se por $n-2$: $b_0$ e $b_1$ já saíram dos dados.}}
+\end{frame}
+
+\begin{frame}{$R^2$ e erro típico contam coisas diferentes}
+  \centering\small
+  \begin{tabular}{lrrl}
+    \toprule Modelo da receita (R\$ mil) & $R^2$ & $s_e$ & Leitura\\\midrule
+    Só a média & 0 & 124,5 & ponto de partida\\
+    Marketing & 0,199 & 111,6 & erra só 10\% menos que a média\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item O $R^2$ é \textbf{relativo}: compara com a média.
+    \item O $s_e$ está em \textbf{reais}: diz se a previsão serve para a decisão.
+    \item Para orçar compras, um erro de R\$ 112 mil por loja talvez seja inaceitável.
+  \end{itemize}
+  \gestor{peça sempre o erro em reais. ``$R^2$ de 0,20'' não diz se dá para usar; ``erramos R\$ 112 mil'' diz.}
+\end{frame}
+
+\section{Incerteza}
+\begin{frame}{Quanto a inclinação oscila?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ybar interval, ymin=0, xtick={-4,0,4,8,12}, x tick label as interval=false, grid=none, xlabel={Inclinação em 4.000 amostras de 20 registros}, ylabel={Amostras}]
+          \addplot[fill=blue_theme!60, draw=blue_theme] coordinates {(-4,2)(-3,1)(-2,15)(-1,37)(0,92)(1,209)(2,363)(3,535)(4,653)(5,655)(6,570)(7,397)(8,241)(9,131)(10,60)(11,27)(12,8)(13,2)(14,0)};
+          \draw[red, very thick] (axis cs:5.21,0) -- (axis cs:5.21,700);
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item Com $n=20$, a inclinação vai de 0,6 a 10,0 em 95\% das amostras.
+        \item O centro é a inclinação da base completa: 5,21.
+        \item O desvio-padrão deste histograma é o \textbf{erro-padrão}.
+      \end{itemize}
+      \[ s_{b_1} = \frac{s_e}{\sqrt{S_{xx}}} \]
+      Cai com menos ruído, mais dados e $x$ mais espalhado.
+    \end{column}
+  \end{columns}
+  \gestor{quer medir o efeito do marketing? Teste verbas \textbf{bem diferentes} entre lojas. Verbas quase iguais não ensinam nada.}
+\end{frame}
+
+\begin{frame}{Teste $t$: e se não houvesse relação?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{As hipóteses}
+        $H_0$: $\beta_1=0$ (nenhuma relação linear)\\
+        $H_1$: $\beta_1\neq0$
+      \end{block}
+      \[ t = \frac{b_1-0}{s_{b_1}} \]
+      \small A quantos erros-padrão de zero está a nossa inclinação?
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{exampleblock}{Rede Aroeira}
+        $b_1=5{,}21$ e $s_{b_1}=0{,}618$
+        \[ t = \frac{5{,}21}{0{,}618} = 8{,}4 \]
+        Valor-p menor que 0,001.
+      \end{exampleblock}
+      \small Embaralhamos a receita 5.000 vezes: o acaso nunca passou de 2,6.
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{block}{Valor-p}
+    Se $H_0$ fosse verdadeira, a chance de uma inclinação tão distante de zero, ou mais. \textbf{Não} é a chance de $H_0$ ser verdadeira.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Intervalo de confiança: melhor que sim ou não}
+  \[ b_1 \pm t^{*}\, s_{b_1} = 5{,}21\pm1{,}97\cdot0{,}618 \;\Rightarrow\; [\,4{,}00;\; 6{,}43\,] \]
+  \centering
+  \begin{tikzpicture}[x=1.35cm]
+    \draw[seta] (-0.3,0)--(8.2,0); \foreach \x in {0,1,...,8} {\draw (\x,-0.07)--(\x,0.07); \node[font=\tiny, below] at (\x,-0.07) {\x};}
+    \draw[red, dashed, thick] (0,-0.1)--(0,1.7); \node[font=\scriptsize, red, anchor=west] at (0.05,1.6) {sem relação};
+    \draw[blue_theme, line width=2.5pt] (4,0.5)--(6.43,0.5); \fill[blue_theme] (5.21,0.5) circle (3pt); \node[font=\scriptsize, blue_theme, anchor=west] at (6.6,0.5) {288 registros};
+    \draw[yellow, line width=2.5pt] (0.6,1.1)--(8,1.1); \fill[yellow] (5.21,1.1) circle (3pt); \node[font=\scriptsize] at (5.3,1.4) {20 registros: passa de 8};
+  \end{tikzpicture}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Leitura prática:} inclinações entre 4,0 e 6,4 são compatíveis com os dados.
+    \item \textbf{Leitura técnica:} se repetíssemos o estudo muitas vezes, 95\% dos intervalos conteriam o valor verdadeiro.
+  \end{itemize}
+  \gestor{decida pelo pior caso do intervalo. A verba ainda se paga se cada mil trouxer só 4 mil de receita?}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: inferência com cinco lojas}
+  \small $b_1=1{,}4$; $s_e=0{,}894$; $S_{xx}=10$; $n-2=3$ graus de liberdade; na tabela, $t^*=3{,}182$.
+  \begin{enumerate}
+    \item<1-> \textbf{Erro-padrão:} $0{,}894/\sqrt{10} = 0{,}283$.
+    \item<2-> \textbf{Estatística:} $t = 1{,}4/0{,}283 = 4{,}95$.
+    \item<3-> \textbf{Comparar:} $4{,}95 > 3{,}182$. Rejeita-se $H_0$ a 5\% (valor-p de 0,016).
+    \item<4-> \textbf{Intervalo:} $1{,}4\pm3{,}182\cdot0{,}283 = 1{,}4\pm0{,}90$, ou seja, de 0,50 a 2,30.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    A relação é detectável, mas o tamanho é incerto: cada R\$ 10 mil pode vir com R\$ 5 mil ou com R\$ 23 mil de receita.
+  \end{block}
+  \begin{alertblock}{Repare no contraste}
+    $R^2$ de 0,89 e, ainda assim, um intervalo enorme. Ajuste alto não compensa amostra pequena.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Significante não quer dizer importante}
+  \centering\footnotesize
+  \begin{tabular}{llll}
+    \toprule Efeito estimado & Intervalo de 95\% & Significante? & O que fazer\\\midrule
+    R\$ 0,02 por R\$ 1 & [0,01; 0,03] & sim & real, porém inútil: ignore\\
+    R\$ 5,00 por R\$ 1 & [4,00; 6,00] & sim & real e relevante: aja\\
+    R\$ 5,00 por R\$ 1 & [$-1$; 11] & não & promissor: colete mais dados\\
+    R\$ 0,00 por R\$ 1 & [$-0{,}05$; 0,05] & não & ausência de efeito relevante\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item As linhas 3 e 4 são ``não significantes'' por motivos \textbf{opostos}.
+    \item Com milhões de registros, quase tudo é significante. Olhe o tamanho.
+    \item 5\% é convenção. Valor-p de 0,049 e de 0,051 contam a mesma história.
+  \end{itemize}
+  \alertbox{\small ``Não significante'' quer dizer ``não detectamos'', e não ``não existe''.}
+\end{frame}
+
+\begin{frame}{As letras miúdas do nosso teste}
+  \small
+  \begin{itemize}
+    \item \textbf{Os 288 registros não são 288 lojas.} São 12 lojas, repetidas 24 vezes. Registros da mesma loja se parecem, e o erro-padrão pode estar otimista (aula 17).
+    \item \textbf{Uma amostra de quê?} Generalizar para uma loja em outro estado é suposição, não estatística.
+    \item \textbf{O teste não vê o confundidor.} Valor-p minúsculo com variável esquecida continua enganando.
+    \item \textbf{Prever a média é mais fácil que prever um caso.} O intervalo para \textbf{uma} loja é muito mais largo que o da reta.
+  \end{itemize}
+  \begin{block}{Confissão de quem fez os dados}
+    Nesta base sintética, o efeito verdadeiro é de R\$ 4,2 mil em meses comuns, e maior no fim de ano. O intervalo o contém. Na vida real, ninguém nos conta.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Dizer que o valor-p é a chance de o resultado ser obra do acaso.
+      \item Dizer ``há 95\% de chance de o valor estar neste intervalo'' como leitura técnica.
+      \item Escolher o modelo só pelo maior $R^2$.
+      \item Omitir o intervalo e mostrar só asteriscos.
+      \item Testar vinte variáveis e relatar a que passou.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Relate assim:} ``Cada R\$ 1 mil está associado a R\$ 5,2 mil de receita (IC 95\%: 4,0 a 6,4; $n=288$; $R^2=0{,}20$).''}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Um programa devolveu, para salário (R\$) por anos de experiência, em 32 funcionários:
+  \begin{center}\ttfamily\footnotesize
+    \begin{tabular}{lrrrr}\toprule & coef & std err & t & P>|t|\\\midrule Intercept & 2100 & 310 & 6.77 & 0.000\\ experiencia & 145 & 58 & ? & 0.018\\\bottomrule\end{tabular}\\[2pt]
+    R-squared: 0.172
+  \end{center}
+  \begin{enumerate}
+    \item Calcule o $t$ que falta e o intervalo de 95\% ($t^*=2{,}04$).
+    \item Escreva a interpretação do 145 e do $R^2$.
+    \item O diretor diz: ``com 17\%, o modelo não presta''. Responda.
+    \item A empresa pode dizer que paga ``pelo menos R\$ 145 por ano de casa''? Por quê?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 15: a reta que treme}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+m = smf.ols("receita_mil ~ marketing_mil",
+            data=lojas).fit()
+m.rsquared           # R2
+m.mse_resid ** 0.5   # erro-padrão da regressão
+m.bse                # erros-padrão dos coeficientes
+m.tvalues, m.pvalues
+m.conf_int()         # intervalos de 95%
+
+# reamostragem: sorteia registros com reposição
+am = lojas.sample(frac=1, replace=True)
+smf.ols("receita_mil ~ marketing_mil", am).fit()
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab15\_inferencia}.
+          \item Reamostre e veja a nuvem de retas.
+          \item Mude $n$, ruído e espalhamento de $x$.
+          \item Embaralhe $y$: o que o acaso produz?
+          \item Compare fórmula e reamostragem.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item $SQT=500$ e $SQRes=125$, com $n=22$. Calcule $R^2$ e $s_e$.
+    \item $b_1=-3{,}2$ e $s_{b_1}=1{,}1$, com $t^*=2{,}0$. Monte o intervalo. O zero está dentro?
+    \item Dois estudos estimam o mesmo efeito, 10. Os intervalos são [9; 11] e [$-5$; 25]. O que cada um permite decidir?
+    \item Como mudar o plano de coleta para reduzir o erro-padrão, sem aumentar $n$?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 9 a 12.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Medida & Responde & Não responde\\\midrule
+    $R^2$ & quanto o modelo ganha da média & se o erro é aceitável\\
+    $s_e$ & erro típico, em reais & se há relação\\
+    Valor-p & o acaso produziria isto? & o tamanho do efeito\\
+    Intervalo & que tamanhos são plausíveis & se é causa\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Prefira o intervalo: ele contém a resposta do teste e mais.
+    \item \textbf{Próxima aula:} 80\% da variação ainda está sem explicação. O tamanho da loja e o fim de ano vão entrar no modelo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Uma consultoria afirma: ``nosso treinamento aumenta vendas, com significância estatística ($p=0{,}03$)''. Que duas perguntas você faria antes de contratar?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Por que resultados ``não significantes'' raramente são publicados? O que isso faz com o que lemos?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{anderson2020,belfiore2015}.
+\end{frame}
+
+\encerramento
+\end{document}

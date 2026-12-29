@@ -1,0 +1,321 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 22 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{22}{Princípios de Design da Informação}{Design da informação}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O relatório que ninguém lê}
+  \begin{columns}[c]
+    \begin{column}{0.57\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.6cm, ybar, bar width=9pt, bar shift=0pt, ymin=0, ymax=30, axis lines=box, axis background/.style={fill=yellow!40}, grid=both, minor tick num=4, major grid style={black!60, thick}, minor grid style={black!35}, title={\textbf{GRÁFICO 7 -- TX ATRASO X CANAL X CATEG.}}, xtick={1,2,3,5,6,7,9,10,11,13,14,15}, xticklabels={Ele-App,Ele-Site,Ele-Loja,Inf-App,Inf-Site,Inf-Loja,Móv-App,Móv-Site,Móv-Loja,Uti-App,Uti-Site,Uti-Loja}, xticklabel style={rotate=90, font=\tiny}, nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=3]{\pgfplotspointmeta}}, every node near coord/.append style={font=\tiny, rotate=90, anchor=west}, xmin=0, xmax=16]
+          \addplot[fill=red, draw=black, very thick] coordinates {(1,19.632)(5,19.101)(9,21.359)(13,24.375)}; \addplot[fill=green_ufc, draw=black, very thick] coordinates {(2,12.602)(6,12.069)(10,17.553)(14,13.553)}; \addplot[fill=blue_theme, draw=black, very thick] coordinates {(3,4.970)(7,5.212)(11,5.466)(15,6.211)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small Este gráfico vai, todo mês, para 40 gestores.
+      \begin{itemize}
+        \item Qual é a mensagem?
+        \item O que você precisa ler para descobri-la?
+        \item O que poderia sumir sem fazer falta?
+      \end{itemize}
+      \begin{alertblock}{Os dados estão certos}
+        O problema não é o que há no gráfico. É tudo o que há \textbf{junto}.
+      \end{alertblock}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Identificar} ruído visual e removê-lo.
+    \item \textbf{Criar} hierarquia: o que se lê primeiro, depois e por último.
+    \item \textbf{Escrever} títulos que afirmam a mensagem.
+    \item \textbf{Rotular} diretamente e formatar números para o leitor.
+    \item \textbf{Redesenhar} um gráfico em passos justificados.
+  \end{enumerate}
+\end{frame}
+
+\section{Princípios}
+\begin{frame}{Dado e ruído}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Proporção dado-tinta}
+        \[ \frac{\text{tinta que mostra dados}}{\text{tinta total do gráfico}} \]
+        Ideia de Tufte \cite{tufte2001}: cada elemento precisa merecer o lugar que ocupa.
+      \end{block}
+      \begin{alertblock}{Suspeitos de sempre}
+        Moldura, fundo colorido, grade forte, sombra, 3D, contorno, rótulo repetido, casas decimais demais.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Pergunta-teste:} se eu apagar isto, o leitor perde informação?
+        \item Não perde: apague.
+        \item Perde pouco: deixe claro e fino.
+        \item Perde muito: destaque.
+      \end{itemize}
+      \begin{exampleblock}{Sem fanatismo}
+        O objetivo é facilitar a leitura, não economizar tinta. Uma grade \textbf{leve} ajuda. Um gráfico sem eixo nem unidade é limpo e inútil.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Hierarquia: três níveis de leitura}
+  \centering
+  \begin{tikzpicture}
+    \node[cr, minimum width=11.5cm, minimum height=0.7cm] at (0,1.75) {\normalsize\textbf{1º A mensagem:} título, série em destaque};
+    \node[cx, minimum width=9cm, minimum height=0.6cm] at (0,0.9) {\textbf{2º A evidência:} rótulos diretos, eixo, comparação};
+    \node[cx, draw=gray, text=gray, minimum width=6.5cm, minimum height=0.55cm] at (0,0.1) {\textbf{3º O contexto:} fonte, período, $n$, notas};
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Ferramentas:} tamanho, peso, cor, posição e espaço em branco.
+    \item O olhar costuma começar em cima, à esquerda. É lugar de \textbf{título}, não de logotipo.
+    \item Alinhar à esquerda cria uma borda invisível que organiza. Centralizar tudo cria um zigue-zague.
+  \end{itemize}
+  \gestor{se tudo está em negrito, nada está.}
+\end{frame}
+
+\begin{frame}{Título que afirma}
+  \centering\footnotesize
+  \begin{tabular}{ll}
+    \toprule Título que descreve & Título que afirma\\\midrule
+    Taxa de atraso por canal & No aplicativo, o atraso é quase quatro vezes o da loja\\
+    Receita mensal 2024--2025 & A receita cresceu 3,9\% em 2025, puxada por L02, L03 e L04\\
+    Evolução do NPS & A satisfação parou de cair em agosto\\
+    Resultados da pesquisa & Só um em cada cinco clientes respondeu\\\bottomrule
+    \multicolumn{2}{r}{\scriptsize As duas últimas linhas são exemplos ilustrativos.}
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item O título que afirma diz \textbf{o que ver}, e o gráfico comprova.
+    \item Unidade e período vão no \textbf{subtítulo}: ``Pedidos atrasados, \% do canal, 2025''.
+    \item \textbf{Teste:} os títulos, lidos em sequência, contam a história?
+  \end{itemize}
+  \begin{alertblock}{O risco}
+    Título que afirma mais do que o gráfico mostra é propaganda. ``Atrasa mais'' sim; ``por culpa da transportadora'', não.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Números para gente}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{rr}
+        \toprule No sistema & No gráfico\\\midrule 21,359223\% & 21\%\\ R\$ 5.053.812,40 & R\$ 5,05 mi\\ 0,038696 & 3,9\%\\ 2025-11-01 & nov/25\\ TX\_ATR\_APP & Atraso, aplicativo\\ 1.604 de 3.000 & mais da metade\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item Mostre a precisão que \textbf{muda a decisão}. 21,4\% e 21\% levam à mesma ação.
+        \item Unidade uma vez, no eixo ou no título. Não em cada rótulo.
+        \item Rótulo em todas as barras \textbf{ou} grade no eixo. Os dois juntos são repetição.
+        \item Nomes por extenso, na língua do leitor.
+        \item Texto na horizontal. Se não cabe, vire o \textbf{gráfico}, não a cabeça do leitor.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \gestor{três casas decimais não mostram rigor. Mostram que ninguém pensou em quem vai ler.}
+\end{frame}
+
+\section{Redesenho}
+\begin{frame}{Exemplo resolvido 1: redesenho em seis passos}
+  \centering
+  \begin{tikzpicture}
+    \only<1>{\begin{axis}[width=12.5cm, height=4.6cm, ybar, bar width=9pt, bar shift=0pt, ymin=0, ymax=30, xtick={1,2,3,5,6,7,9,10,11,13,14,15}, xticklabels={Ele-App,Ele-Site,Ele-Loja,Inf-App,Inf-Site,Inf-Loja,Móv-App,Móv-Site,Móv-Loja,Uti-App,Uti-Site,Uti-Loja}, xticklabel style={rotate=90, font=\tiny}, xmin=0, xmax=16] \addplot[fill=red, draw=red] coordinates {(1,19.6)(5,19.1)(9,21.4)(13,24.4)}; \addplot[fill=green_ufc, draw=green_ufc] coordinates {(2,12.6)(6,12.1)(10,17.6)(14,13.6)}; \addplot[fill=blue_theme, draw=blue_theme] coordinates {(3,5)(7,5.2)(11,5.5)(15,6.2)}; \end{axis}}
+    \only<2>{\begin{axis}[width=12.5cm, height=4.6cm, ybar, bar width=9pt, bar shift=0pt, ymin=0, ymax=30, xtick={1.5,6.5,11.5}, xticklabels={Aplicativo,Site,Loja}, xmin=-1, xmax=14] \addplot[fill=red, draw=red] coordinates {(0,19.6)(1,19.1)(2,21.4)(3,24.4)}; \addplot[fill=green_ufc, draw=green_ufc] coordinates {(5,12.6)(6,12.1)(7,17.6)(8,13.6)}; \addplot[fill=blue_theme, draw=blue_theme] coordinates {(10,5)(11,5.2)(12,5.5)(13,6.2)}; \end{axis}}
+    \only<3->{\begin{axis}[width=10.5cm, height=3.9cm, xbar, bar width=15pt, bar shift=0pt, xmin=0, xmax=27, ytick={1,2,3}, yticklabels={Loja,Site,Aplicativo}, ymin=0.4, ymax=3.6, axis x line=none, axis y line*=left, ytick style={draw=none}, yticklabel style={font=\small}] \addplot[fill=gray!55, draw=gray!55] coordinates {(5.5,1)(13.8,2)}; \addplot[fill=red, draw=red] coordinates {(21.4,3)}; \node[font=\small, anchor=west] at (axis cs:5.6,1) {5\%}; \node[font=\small, anchor=west] at (axis cs:13.9,2) {14\%}; \node[font=\small, anchor=west, red] at (axis cs:21.5,3) {\textbf{21\%}}; \end{axis}}
+  \end{tikzpicture}
+  \par\vspace{0.1cm}\raggedright\small
+  \begin{enumerate}
+    \item<1-> \textbf{Apagar} fundo, grade, moldura, contorno e três casas decimais.
+    \item<2-> \textbf{Reagrupar} pela comparação que importa: o canal. As categorias pouco mudam.
+    \item<3-> \textbf{Resumir:} três barras, na horizontal, ordenadas. \textbf{Rotular} direto e tirar o eixo.
+    \item<4-> \textbf{Destacar} o aplicativo. \textbf{Titular:} \example{``No aplicativo, o atraso é quase quatro vezes o da loja''}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{O que se perdeu no caminho?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrrr}
+        \toprule \% de atrasos & App & Site & Loja\\\midrule Eletro & 20 & 13 & 5\\ Informática & 19 & 12 & 5\\ Móveis & 21 & \cellcolor{yellow!50}18 & 5\\ Utilidades & \cellcolor{yellow!50}24 & 14 & 6\\\midrule \textbf{Total} & \textbf{21} & \textbf{14} & \textbf{5}\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.1cm}{\scriptsize 3.000 pedidos, 2025.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Móveis no site (18\%) e utilidades no app (24\%) destoam um pouco.
+        \item São 188 e 160 pedidos: pode ser acaso.
+        \item A escolha de omitir foi \textbf{editorial}. Alguém precisa assumi-la.
+      \end{itemize}
+      \begin{exampleblock}{Solução comum}
+        Gráfico simples na página, tabela completa no anexo. Quem precisa do detalhe sabe onde achar.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \gestor{simplificar é escolher. Diga o que ficou fora.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: tabela também se desenha}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Antes}
+        \centering\scriptsize
+        \begin{tabular}{|c|c|c|c|}\hline \textbf{LOJA} & \textbf{REC24} & \textbf{REC25} & \textbf{VAR}\\\hline L01 & 7262,71 & 7290,94 & 0,39\\\hline L02 & 3873,04 & 4233,58 & 9,31\\\hline L03 & 6805,80 & 7527,12 & 10,60\\\hline L04 & 4715,59 & 5295,76 & 12,30\\\hline L06 & 5796,18 & 5682,31 & $-1{,}96$\\\hline\end{tabular}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Depois}
+        \centering\scriptsize
+        \begin{tabular}{lrrr}\multicolumn{4}{l}{\textbf{L04 liderou o crescimento em 2025}}\\ Receita, R\$ mi & 2024 & 2025 & Variação\\\midrule L04 & 4,7 & 5,3 & \textbf{$+12\%$}\\ L03 & 6,8 & 7,5 & $+11\%$\\ L02 & 3,9 & 4,2 & $+9\%$\\ L01 & 7,3 & 7,3 & 0\%\\ L06 & 5,8 & 5,7 & \textcolor{red}{$-2\%$}\\\bottomrule\end{tabular}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}\small
+  \begin{enumerate}
+    \item \textbf{Linhas} só onde separam blocos. \textbf{Números} à direita, com as mesmas casas.
+    \item \textbf{Ordem} pela coluna da mensagem, e não pelo código.
+    \item \textbf{Unidade} no cabeçalho, arredondada. \textbf{Título} que afirma.
+  \end{enumerate}
+  {\scriptsize Cinco das 12 lojas. Dados sintéticos.}
+\end{frame}
+
+\begin{frame}{Consistência: a gramática do relatório}
+  \small Em um conjunto de gráficos, o leitor aprende regras. Não as mude no meio.
+  \begin{center}\footnotesize
+    \begin{tabular}{ll}
+      \toprule Mantenha igual & Porque\\\midrule
+      A cor de cada canal ou loja & o leitor já decorou\\
+      A escala de gráficos lado a lado & a comparação é visual\\
+      A ordem das categorias & o olho procura no mesmo lugar\\
+      A posição de título, legenda e fonte & menos esforço\\
+      O formato dos números & ``5,05 mi'' e ``5.053'' parecem coisas diferentes\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Variedade não é virtude: seis barras bem feitas vencem uma pizza, um radar e um velocímetro.
+    \item Crie um modelo no Excel, no Looker Studio ou em Python e reaproveite.
+  \end{itemize}
+  \gestor{padronizar poupa tempo de quem faz e de quem lê.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Aceitar o padrão do programa como versão final.
+      \item Enfeitar para ``ficar mais bonito''.
+      \item Título que só repete os eixos.
+      \item Texto na vertical ou menor que o do corpo do relatório.
+      \item Sigla interna em relatório externo.
+      \item Limpar tanto que some a unidade, a fonte ou o período.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Mínimo obrigatório:} título, unidade, período, fonte. Sem eles, o gráfico não circula.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (20 min)}
+  \small Cada dupla recebe um gráfico impresso, de jornal, relatório ou rede social, trazido pela turma.
+  \begin{enumerate}
+    \item Escrevam em uma frase a mensagem que ele \textbf{deveria} passar.
+    \item Marquem com X tudo o que pode sair sem perda.
+    \item Circulem o que deveria vir em primeiro lugar.
+    \item Redesenhem à mão, com título que afirma, unidade, período e fonte.
+    \item Troquem com outra dupla: ela diz a mensagem em três segundos?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    Cada mudança tem um motivo que cita o leitor, e não o gosto de vocês.
+  \end{block}
+  {\footnotesize Sem gráfico em mãos? Usem o ``Gráfico 7'' do início da aula.}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 22: ligar e desligar o ruído}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+fig = px.bar(t, x="taxa", y="canal", orientation="h",
+             text_auto=".0f")
+fig.update_traces(marker_color=cores)
+
+fig.update_layout(
+    template="plotly_white",
+    showlegend=False,
+    title="No aplicativo, o atraso é quase "
+          "quatro vezes o da loja"
+          "<br><sup>Pedidos atrasados, % do canal, "
+          "2025</sup>")
+fig.update_xaxes(visible=False)   # há rótulo direto
+fig.update_yaxes(title=None)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab22\_redesenho}.
+          \item Desligue os elementos, um a um.
+          \item Escreva três títulos e escolha um.
+          \item Mude o destaque: muda a mensagem?
+          \item Crie a sua função de estilo.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Reescreva como título que afirma: ``Distribuição da satisfação dos clientes'' (59\% deram nota 4 ou 5).
+    \item Um gráfico tem grade forte, rótulo em todas as barras e eixo numerado. O que você tiraria?
+    \item Formate para uma diretora: 0,1249817; 65082,4 (R\$ mil); TKT\_MED\_SITE.
+    \item Quando uma grade é bem-vinda?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 4 a 6.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering
+  \begin{tikzpicture}[node distance=0.3cm]
+    \node[cx, text width=1.85cm] (a) {\textbf{Apagar}\\\scriptsize o ruído}; \node[cx, text width=1.85cm, right=of a] (b) {\textbf{Reagrupar}\\\scriptsize a comparação}; \node[cx, text width=1.85cm, right=of b] (c) {\textbf{Resumir}\\\scriptsize e ordenar}; \node[cx, text width=1.85cm, right=of c] (d) {\textbf{Rotular}\\\scriptsize direto}; \node[cr, text width=1.85cm, right=of d] (e) {\textbf{Destacar}\\\scriptsize uma coisa}; \node[cg, text width=1.85cm, right=of e] (f) {\textbf{Titular}\\\scriptsize com verbo};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[seta] (\x)--(\y);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Cada elemento justifica sua presença.
+    \item Hierarquia: mensagem, evidência, contexto.
+    \item Simplificar é escolha editorial. Assuma-a.
+    \item \textbf{Próxima aula:} limpar um gráfico errado dá um gráfico errado limpo. Como escolher o \textbf{certo}?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    O chefe pede ``um gráfico mais bonito, com mais cor''. O que ele talvez esteja sentindo falta? Como você atenderia ao pedido sem acrescentar ruído?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    O título que afirma guia o leitor. Quando guiar vira manipular?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{tufte2001,knaflic2015}.
+\end{frame}
+
+\encerramento
+\end{document}

@@ -1,0 +1,378 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 34 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\input{comum/painel.tex}
+\dadosaula{34}{Painéis por Público e Google AI Studio}{Públicos e IA}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Duas pessoas, um painel, zero satisfação}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Diretora}
+        ``Tenho dois minutos antes do conselho. Estamos bem ou mal? O que você quer que eu faça?''
+      \end{block}
+      \begin{exampleblock}{Analista}
+        ``Preciso ver por canal, categoria e mês, e baixar os casos para investigar.''
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small A equipe pediu ajuda a uma IA generativa, que respondeu em segundos:
+      \begin{alertblock}{Texto gerado (fictício, criado para a aula)}
+        ``Em média, os canais atrasam 13,6\%. O atraso do aplicativo se deve a falhas na integração logística e elevou o cancelamento em 8\%.''
+      \end{alertblock}
+      Soa profissional. Há \textbf{três} erros graves. Você os acha?
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Perguntas da aula}
+    Como adaptar o painel a cada público? E como usar a IA sem publicar o que ela inventa?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Diferenciar} painel executivo, analítico e operacional.
+    \item \textbf{Converter} um painel analítico em executivo, com números iguais.
+    \item \textbf{Escrever} um comando estruturado no Google AI Studio.
+    \item \textbf{Auditar} a resposta da IA contra os dados.
+    \item \textbf{Decidir} que dados podem ser enviados e \textbf{declarar} o uso.
+  \end{enumerate}
+\end{frame}
+
+\section{Públicos}
+\begin{frame}{Três painéis, três ritmos}
+  \centering\footnotesize
+  \begin{tabular}{llll}
+    \toprule & Executivo & Analítico & Operacional\\\midrule
+    \textbf{Quem} & diretoria & analista, gerente & equipe da ponta\\
+    \textbf{Pergunta} & estamos bem? & por quê? onde? & o que faço agora?\\
+    \textbf{Uso} & mensal, 2 minutos & semanal, 1 hora & diário, o dia todo\\
+    \textbf{Conteúdo} & 3 a 5 KPIs com meta & cortes, filtros, tabelas & fila, alertas, prazos\\
+    \textbf{Filtros} & quase nenhum & vários & pela própria equipe\\
+    \textbf{Atualização} & mensal & diária ou semanal & a mais rápida possível\\
+    \textbf{Texto} & uma frase de síntese & definições e notas & instrução curta\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item A mesma pessoa pode usar os três, em momentos diferentes.
+    \item ``Tempo real'' custa caro. Se a decisão é mensal, o dado pode ser mensal.
+  \end{itemize}
+  \gestor{peça a versão executiva \textbf{com} link para a analítica.}
+\end{frame}
+
+\begin{frame}{O alerta que funciona}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Alerta ruim}
+        ``Atraso acima de 8\%!'', todo dia, para todos.
+        \begin{itemize}
+          \item Dispara com 1 atraso em 9 pedidos.
+          \item Em duas semanas, ninguém lê.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Alerta bom}
+        ``Aplicativo acima de 20\% em quatro semanas, com ao menos 30 pedidos. Responsável: Ana.''
+        \begin{itemize}
+          \item Persistência, amostra mínima e dono.
+          \item Diz o que fazer.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item Todo alerta erra de dois modos: falso alarme e omissão. É a matriz de confusão da aula 20.
+    \item O limite depende do \textbf{custo} de cada erro, e não de um número redondo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: do analítico ao executivo}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[gray] (-0.1,-0.1) rectangle (6.7,4);
+        \uncover<1->{\bloco{0}{3.5}{6.6}{0.4}{\textbf{Entregas, 2025: precisamos agir no aplicativo}}}
+        \uncover<2->{\cartao{0}{2.3}{2.1}{Taxa de atraso}{10,7\%}{meta 8\%}{red} \cartao{2.25}{2.3}{2.1}{Até 7 dias}{89,3\%}{meta 90\%}{gray} \cartao{4.5}{2.3}{2.1}{Aplicativo}{21,4\%}{110 de 515}{red}}
+        \uncover<3->{\bloco{0}{0.95}{6.6}{1.2}{um gráfico: taxa por canal, aplicativo em destaque}}
+        \uncover<4->{\bloco{0}{0}{6.6}{0.8}{\textbf{Decisão:} testar nova promessa de prazo por 60 dias.\\Detalhes no painel analítico}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{enumerate}
+        \item<1-> \textbf{Síntese datada:} a versão mensal é um retrato fixo, então pode afirmar.
+        \item<2-> \textbf{Cartões:} só o que tem meta ou explica a decisão.
+        \item<3-> \textbf{Um gráfico:} o que sustenta a síntese.
+        \item<4-> \textbf{Pedido} e caminho para o detalhe.
+      \end{enumerate}
+      \uncover<4->{%
+      \begin{alertblock}{Regra de ouro}
+        Mesma fonte, mesmas fórmulas. Se a diretora vê 10,7\% e o analista 10,2\%, a reunião será sobre isso.
+      \end{alertblock}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{AI Studio}
+\begin{frame}{O que é o Google AI Studio}
+  \small Ambiente do Google, no navegador, para testar os modelos Gemini e criar aplicativos com eles \cite{aistudio2026}. Endereço: \texttt{aistudio.google.com}.
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{\textit{Playground}: conversar e ajustar}
+        \begin{itemize}
+          \item Instruções de sistema: regras fixas.
+          \item Modelo, temperatura e ferramentas.
+          \item Execução de código, para o modelo \textbf{calcular} em vez de estimar.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{\textit{Build}: criar um aplicativo}
+        \begin{itemize}
+          \item Você descreve, ele escreve o código.
+          \item Prévia ao lado, ajuste por conversa.
+          \item Dá para ver, baixar e compartilhar.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{itemize}
+    \item Tem uso gratuito, com limites que mudam. Alguns modelos exigem pagamento.
+    \item \textbf{Data Studio e AI Studio são produtos diferentes.} Um mostra dados; o outro gera texto e código.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Antes de colar qualquer dado}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{alertblock}{O que dizem os termos \cite{geminitermos2026}}
+        \begin{itemize}
+          \item Uso só para \textbf{maiores de 18 anos}.
+          \item No serviço \textbf{gratuito}, o que você envia e o que recebe pode ser usado para melhorar produtos do Google.
+          \item \textbf{Revisores humanos} podem ler.
+          \item Não enviar dado sensível, confidencial ou pessoal ao serviço gratuito.
+        \end{itemize}
+      \end{alertblock}
+      {\footnotesize Versão de março de 2026. Confira a atual.}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{ll}
+        \toprule Pode enviar & Não pode\\\midrule
+        dados sintéticos & base de clientes\\
+        tabela pública & nome, CPF, e-mail\\
+        fórmula, código & dado sigiloso\\
+        roteiro sem segredo & senha ou chave\\\bottomrule
+      \end{tabular}
+      \par\vspace{0.3cm}\small\raggedright
+      Aqui usamos a Rede Aroeira, que é \textbf{sintética}. No estágio ou no trabalho, pergunte antes.
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{tenha uma regra escrita sobre IA. A equipe já usa.}
+\end{frame}
+
+\begin{frame}{Um comando que se pode conferir}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{block}{Comando}
+        \footnotesize\textbf{Papel:} você é analista de dados e escreve para uma diretora.\\
+        \textbf{Contexto:} rede de varejo fictícia, pedidos de 2025.\\
+        \textbf{Dados:} Loja: 1604 pedidos, 88 atrasos. Site: 881 e 122. Aplicativo: 515 e 110.\\
+        \textbf{Tarefa:} escreva três frases sobre os atrasos.\\
+        \textbf{Regras:} use só estes números. Mostre a conta de cada porcentagem. A taxa da rede é a soma dos atrasos dividida pela soma dos pedidos. Não atribua causas. Se faltar dado, escreva ``não há dado''.\\
+        \textbf{Formato:} tabela com frase, conta e linha usada.
+      \end{block}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Regras} valem mais que elogios ao modelo.
+        \item Pedir a \textbf{conta} torna a resposta verificável.
+        \item Autorizar o ``não há dado'' reduz a invenção, mas não a elimina.
+        \item Execute duas vezes: as respostas podem ser diferentes.
+        \item Ligue a execução de código quando houver conta.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: auditar a resposta}
+  \small O texto fictício do início da aula, frase a frase:
+  \begin{center}\footnotesize
+    \begin{tabular}{lll}
+      \toprule Afirmação & Conferência & Veredito\\\midrule
+      \uncover<1->{``os canais atrasam 13,6\%'' & média das taxas; o certo é $320/3.000$ & \textcolor{red}{\textbf{errado:} 10,7\%}}\\
+      \uncover<2->{``se deve à integração logística'' & nenhuma coluna trata disso & \textcolor{red}{\textbf{causa inventada}}}\\
+      \uncover<3->{``elevou o cancelamento em 8\%'' & 22,8\% contra 21,3\%, dentro do acaso & \textcolor{red}{\textbf{sem base}}}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \uncover<3->{%
+  \begin{block}{Método: numere, localize, recalcule, corte}
+    Cada número precisa de uma \textbf{linha} na tabela. Cada ``porque'' precisa de uma \textbf{evidência}. O que não tiver, sai.
+  \end{block}
+  \begin{alertblock}{O perigo é a fluência}
+    O modelo escreve o provável, não o verificado. Texto bem escrito não é sinal de conta certa. Quem assina responde.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{\textit{Build}: protótipo de painel}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{block}{Comando de criação}
+        \footnotesize Crie um aplicativo web de uma página, em português, \textbf{sem usar IA dentro do app} e sem login. O usuário envia um CSV com as colunas: data, canal, categoria, valor\_total, prazo\_entrega\_dias, atrasou (0 ou 1).\\
+        Mostre: (1) cartões de pedidos, taxa de atraso = soma de atrasou / número de linhas, com a meta de 8\%; (2) barras da taxa por canal; (3) linha da taxa por mês; (4) filtro de canal.\\
+        Com menos de 30 pedidos no filtro, troque a taxa por ``grupo pequeno: k de n''. Processe o arquivo só no navegador.
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item O comando é a \textbf{soma do curso}: fórmula, meta, filtro, aviso.
+        \item Teste com o que já conhece: 3.000; 10,7\%; 21,4\%.
+        \item Bateu? Teste o filtro vazio e o grupo pequeno.
+        \item Quem recebe o app vê o código. Publicar pode ter custo.
+      \end{itemize}
+      \begin{exampleblock}{Bom para}
+        protótipo. O painel oficial fica na ferramenta que a equipe mantém.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Qual ferramenta, quando?}
+  \centering\footnotesize
+  \begin{tabular}{llll}
+    \toprule & Data Studio & Google AI Studio & Python e Streamlit\\\midrule
+    \textbf{Serve para} & painel vivo da equipe & rascunho, crítica, protótipo & análise e painel sob medida\\
+    \textbf{Exige} & conta Google & conta Google, 18 anos & saber programar\\
+    \textbf{Resultado} & repetível & pode variar & repetível\\
+    \textbf{Conferência} & agregações e filtros & \textbf{tudo} & o código\\
+    \textbf{Quem mantém} & analista & ninguém, por padrão & programador\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Combinação boa: Python prepara e confere, Data Studio publica, AI Studio critica e prototipa.
+    \item \textbf{Declare o uso:} ferramenta, data, para quê, o que foi conferido e por quem.
+  \end{itemize}
+  \begin{block}{Exemplo de declaração}
+    ``Usamos o Google AI Studio em 10/11 para criticar o roteiro. Os números foram calculados por nós em Python e conferidos no painel.''
+  \end{block}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Reduzir o painel analítico e chamá-lo de executivo.
+      \item Fórmulas diferentes em cada versão.
+      \item Alerta sem dono e sem amostra mínima.
+      \item Colar dados de clientes em ferramenta gratuita.
+      \item Copiar o texto da IA sem recalcular.
+      \item Perguntar à IA se a resposta dela está certa e parar aí.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small A IA pode escrever o rascunho. Não pode assinar o parecer.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade: converter e auditar (25 min)}
+  \small Em grupos. Metade faz A, metade faz B; depois trocam.
+  \begin{enumerate}
+    \item \textbf{A. Converter:} desenhem a versão executiva do painel do grupo: uma frase, três cartões, um gráfico, um pedido.
+    \item \textbf{B. Auditar:} usem o comando estruturado no AI Studio, com a tabela dos três canais. Preencham: afirmação, linha da tabela, conta refeita, veredito.
+    \item Troquem. O outro time confere se os números de A batem com o painel e se B deixou passar algo.
+  \end{enumerate}
+  \begin{block}{Sem acesso ou menor de 18 anos?}
+    Auditem a resposta fictícia que está no laboratório. O aprendizado é o mesmo: o que vale é a conferência.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 34: dois painéis e um auditor}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+import re
+
+def numeros(texto):
+    """Extrai os números escritos em português."""
+    achados = re.findall(r"\d[\d.]*(?:,\d+)?", texto)
+    return [float(a.rstrip(".").replace(".", "")
+                   .replace(",", ".")) for a in achados]
+
+def auditar(texto, verdade, tol=0.06):
+    """verdade: dicionário {descrição: valor}."""
+    for v in numeros(texto):
+        ok = [k for k, r in verdade.items()
+              if abs(r - v) <= tol]
+        print(v, "->", ok or "SEM ORIGEM: confira")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (40 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab34\_paineis\_ia}.
+          \item Alterne entre as versões executiva e analítica.
+          \item Cole um texto e rode o auditor.
+          \item Descubra o que ele \textbf{não} pega.
+          \item Crie o protótipo no \textit{Build} com o guia.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Executivo, analítico ou operacional: (a) fila de chamados com cronômetro; (b) receita, margem e meta do mês; (c) tabela dinâmica de devoluções?
+    \item Reescreva o comando ``analise estas vendas'' com papel, dados, regras e formato.
+    \item Um modelo respondeu ``a taxa é 10,7\%'' e a conta dele dizia $320/2.000$. O que fazer?
+    \item Você pode colar a planilha de notas da turma no AI Studio para achar padrões? Por quê?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 29 e 30.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Público define a tela}
+        Executivo decide, analítico investiga, operacional executa.
+      \end{block}
+      \begin{block}{Uma só verdade}
+        Mesma fonte e mesma fórmula em todas as versões.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{IA com regras}
+        Dados mínimos, conta à mostra, causa proibida.
+      \end{block}
+      \begin{block}{Auditoria}
+        Todo número tem uma linha. Todo ``porque'' tem evidência.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} oficina. O painel do grupo vai para a mão de um usuário de verdade.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Em que etapa do seu projeto a IA ajudaria mais? E em qual você não a usaria? Justifique.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Se a IA escreve a análise e outra IA a resume para o diretor, quem pensou?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{few2006,aistudio2026,geminitermos2026}.
+\end{frame}
+
+\encerramento
+\end{document}

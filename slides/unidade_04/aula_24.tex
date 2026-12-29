@@ -1,0 +1,354 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 24 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\newcommand{\rec}{(1,4.79)(2,4.78)(3,5.16)(4,4.75)(5,4.76)(6,4.89)(7,4.91)(8,5.15)(9,4.8)(10,4.66)(11,6.98)(12,7.02)(13,4.87)(14,5.09)(15,4.9)(16,4.69)(17,5.53)(18,5.12)(19,5.08)(20,5.11)(21,4.9)(22,5.05)(23,7.01)(24,7.73)}
+\dadosaula{24}{Barras e Linhas}{Barras e linhas}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Crescimento espetacular?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, ybar, bar width=30pt, ymin=62, ymax=65.6, xtick={1,2}, xticklabels={2024,2025}, enlarge x limits=0.7, ytick={62,63,64,65}, title={Slide do comercial}, ylabel={R\$ milhões}]
+          \addplot[fill=red, draw=red] coordinates {(1,62.66)(2,65.08)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \uncover<2->{\centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, ybar, bar width=30pt, ymin=0, ymax=75, xtick={1,2}, xticklabels={2024,2025}, enlarge x limits=0.7, ytick={0,20,40,60}, title={Mesmos dados}, nodes near coords, every node near coord/.append style={font=\scriptsize}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,62.7)(2,65.1)};
+        \end{axis}
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item<1-> Quantas vezes a barra de 2025 é maior que a de 2024?
+    \item<2-> O crescimento real foi de \textbf{3,9\%}. À esquerda, o eixo começa em 62. \sint
+    \item<3-> E mais: a pergunta certa é sobre o ano ou sobre os 24 meses?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Construir} barras simples, agrupadas e empilhadas.
+    \item \textbf{Calcular} a distorção de um eixo truncado.
+    \item \textbf{Construir} linhas que mostrem tendência e sazonalidade.
+    \item \textbf{Aplicar} média móvel e índice de base 100.
+    \item \textbf{Comparar} períodos equivalentes.
+  \end{enumerate}
+\end{frame}
+
+\section{Barras}
+\begin{frame}{Barras simples: ordenar é metade do trabalho}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.9cm, xbar, bar width=6pt, bar shift=0pt, xmin=0, xmax=700, ytick={1,...,12}, yticklabels={L12,L11,L10,L09,L08,L07,L06,L05,L04,L03,L02,L01}, yticklabel style={font=\tiny}, enlarge y limits=0.05, title={Pelo código}]
+          \addplot[fill=gray!55, draw=gray!55] coordinates {(377,1)(464,2)(500,3)(364,4)(436,5)(342,6)(478,7)(403,8)(417,9)(597,10)(338,11)(606,12)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.9cm, xbar, bar width=6pt, bar shift=0pt, xmin=0, xmax=700, ytick={1,...,12}, yticklabels={L02,L07,L09,L12,L05,L04,L08,L11,L06,L10,L03,L01}, yticklabel style={font=\tiny}, enlarge y limits=0.05, title={Pelo valor}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(338,1)(342,2)(364,3)(377,4)(403,5)(417,6)(436,7)(464,8)(478,9)(500,10)(597,11)(606,12)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item Receita média mensal, R\$ mil. À direita, a posição aparece sem esforço.
+    \item \textbf{Exceção:} categorias com ordem própria (faixa etária, meses) a mantêm.
+    \item Nomes longos ou muitas categorias: barras \textbf{horizontais}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{O zero é obrigatório nas barras}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small A barra codifica o valor no \textbf{comprimento}. Cortar o eixo corta a informação. Tufte propõe medir a mentira \cite{tufte2001}:
+      \begin{block}{Fator de distorção}
+        \[ F = \frac{\text{variação mostrada no gráfico}}{\text{variação nos dados}} \]
+        $F=1$: honesto. $F>1$: exagera. $F<1$: esconde.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Em que gráficos o eixo pode não começar no zero?}
+        \begin{itemize}
+          \item \textbf{Linhas e pontos:} codificam por posição. Pode, com o eixo visível.
+          \item \textbf{Barras e áreas:} nunca.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{alertblock}{E se a diferença sumir com o zero?}
+    Então ela \textbf{é} pequena perto do total. Se ainda assim importa, mostre a própria diferença: variação em \% ou em R\$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: medir a distorção}
+  \small Receita: 62,66 em 2024 e 65,08 em 2025 (R\$ milhões). O eixo do slide começa em 62.
+  \begin{enumerate}
+    \item<1-> \textbf{Variação nos dados:} $(65{,}08 - 62{,}66)/62{,}66 = 2{,}42/62{,}66 = 3{,}9\%$.
+    \item<2-> \textbf{Alturas desenhadas:} $62{,}66-62 = 0{,}66$ e $65{,}08-62 = 3{,}08$.
+    \item<3-> \textbf{Variação mostrada:} $(3{,}08-0{,}66)/0{,}66 = 2{,}42/0{,}66 = 367\%$.
+    \item<4-> \textbf{Fator:} $367 / 3{,}9 \approx 95$.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    A segunda barra tem 4,7 vezes a altura da primeira, para um crescimento de 3,9\%. O gráfico exagera a variação cerca de 95 vezes.
+  \end{block}
+  \gestor{a receita cresceu. A distorção tira a credibilidade de uma notícia boa.}}
+  \vspace{0.1cm}{\footnotesize\textbf{Atalho:} $F = v_1/(v_1 - \text{início do eixo}) = 62{,}66/0{,}66 = 94{,}9$.}
+\end{frame}
+
+\begin{frame}{Agrupadas e empilhadas}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.2cm, ybar, bar width=8pt, ymin=0, ymax=9.9, xtick={1,2,3,4}, xticklabels={1º tri,2º tri,3º tri,4º tri}, enlarge x limits=0.2, legend style={at={(0.02,0.98)}, anchor=north west, legend columns=2}, area legend, title={Agrupadas: comparar pares}]
+          \addplot[fill=gray!55, draw=gray!55] coordinates {(1,4.91)(2,4.80)(3,4.96)(4,6.22)}; \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,4.95)(2,5.11)(3,5.03)(4,6.60)}; \legend{2024,2025}
+        \end{axis}
+      \end{tikzpicture}
+      \par\small\raggedright
+      \begin{itemize}
+        \item Até três séries. Barras do mesmo par coladas; entre pares, espaço.
+        \item Fica junto o que se quer comparar.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.2cm, ybar stacked, bar width=16pt, ymin=0, ymax=1250, xtick={1,2,3,4}, xticklabels={Eletro,Inform.,Móveis,Utilid.}, enlarge x limits=0.2, legend style={at={(0.5,0.98)}, anchor=north, legend columns=3}, area legend, title={Empilhadas: total e partes}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,503)(2,307)(3,311)(4,483)}; \addplot[fill=yellow, draw=yellow] coordinates {(1,246)(2,174)(3,188)(4,273)}; \addplot[fill=gray!55, draw=gray!55] coordinates {(1,163)(2,89)(3,103)(4,160)}; \legend{Loja,Site,App}
+        \end{axis}
+      \end{tikzpicture}
+      \par\small\raggedright
+      \begin{itemize}
+        \item Lê-se bem o total e a parte de \textbf{baixo}. As do meio flutuam.
+        \item Para fatias, use a versão 100\%.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  {\scriptsize Esquerda: receita média mensal, R\$ milhões. Direita: número de pedidos em 2025.}
+\end{frame}
+
+\section{Linhas}
+\begin{frame}{Linhas: tendência e sazonalidade}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=14cm, height=4.8cm, ymin=0, ymax=9, xmin=0.5, xmax=26.5, xtick={1,6,12,18,24}, xticklabels={jan/24,jun/24,dez/24,jun/25,dez/25}, ylabel={R\$ milhões}, clip=false]
+      \fill[yellow!30] (axis cs:10.6,0) rectangle (axis cs:12.4,9); \fill[yellow!30] (axis cs:22.6,0) rectangle (axis cs:24.4,9);
+      \addplot[gray, thick] coordinates {\rec};
+      \addplot[blue_theme, very thick] coordinates {(12,5.222)(13,5.228)(14,5.254)(15,5.233)(16,5.227)(17,5.292)(18,5.311)(19,5.325)(20,5.321)(21,5.329)(22,5.362)(23,5.364)(24,5.424)};
+      \node[font=\scriptsize, blue_theme, anchor=south] at (axis cs:18,5.7) {\textbf{média móvel de 12 meses}}; \node[font=\scriptsize, gray, anchor=north] at (axis cs:7,4.4) {receita mensal}; \node[font=\scriptsize] at (axis cs:11.5,8.4) {nov--dez};
+    \end{axis}
+  \end{tikzpicture}
+  \par\raggedright\small
+  \begin{itemize}
+    \item \textbf{Sazonalidade:} o que se repete. Novembro e dezembro ficam uns 45\% acima dos outros meses.
+    \item \textbf{Tendência:} o que sobra. A média de 12 meses, que contém sempre um Natal, sobe devagar: de 5,22 para 5,42.
+    \item Linha: rótulo na ponta, em vez de legenda. Até quatro ou cinco séries.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Média móvel: suavizar tem preço}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, ymin=4, ymax=8.2, xtick={1,12,24}, xticklabels={jan/24,dez/24,dez/25}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=3}]
+          \addplot[gray, thick] coordinates {\rec};
+          \addplot[red, very thick] coordinates {(3,4.91)(4,4.9)(5,4.89)(6,4.8)(7,4.85)(8,4.98)(9,4.96)(10,4.87)(11,5.48)(12,6.22)(13,6.29)(14,5.66)(15,4.95)(16,4.89)(17,5.04)(18,5.11)(19,5.24)(20,5.1)(21,5.03)(22,5.02)(23,5.65)(24,6.6)};
+          \addplot[blue_theme, very thick] coordinates {(12,5.222)(13,5.228)(14,5.254)(15,5.233)(16,5.227)(17,5.292)(18,5.311)(19,5.325)(20,5.321)(21,5.329)(22,5.362)(23,5.364)(24,5.424)};
+          \legend{mensal, 3 meses, 12 meses}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{block}{Média móvel de $k$ períodos}
+        \[ MM_t = \frac{y_t + y_{t-1} + \dots + y_{t-k+1}}{k} \]
+      \end{block}
+      \begin{itemize}
+        \item \textbf{Atraso:} a de 3 meses tem o pico em \textbf{janeiro}, quando a venda já caiu.
+        \item \textbf{Perda:} os $k-1$ primeiros pontos somem.
+        \item Sazonalidade anual: $k=12$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \gestor{mostre a série original em cinza. Suavizar sem avisar é esconder.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: índice de base 100}
+  \small L01 vende quase o dobro de L02. Qual cresceu mais no 4º trimestre, em relação ao do ano anterior?
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrr}
+        \toprule Média mensal (R\$ mil) & L01 & L02\\\midrule 4º tri/24 & 708 & 375\\ 4º tri/25 & 765 & 441\\ Diferença & $+57$ & $+66$\\ \textbf{Índice} (4T24 = 100) & \textbf{108} & \textbf{118}\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{enumerate}
+        \item<1-> \textbf{Fórmula:} $I_t = 100\times y_t/y_{\text{base}}$.
+        \item<2-> \textbf{L01:} $100\times 765/708 = 108$.
+        \item<3-> \textbf{L02:} $100\times 441/375 = 118$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \uncover<4->{%
+  \simplebox{\small L02 cresceu 18\% e L01, 8\%. O índice põe séries de tamanhos diferentes no mesmo ponto de partida.}
+  \begin{alertblock}{Limitação: a base decide a história}
+    Com base em jan/24, um mês fraco de L01, dez/25 vale 178 para L01 e 145 para L02. A conclusão se \textbf{inverte}. Use um período típico e declare-o.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Compare o comparável}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, ymin=0, ymax=9, xtick={1,...,12}, xticklabels={j,f,m,a,m,j,j,a,s,o,n,d}, ylabel={R\$ milhões}, xmin=0.7, xmax=14.6, clip=false, title={Um ano sobre o outro}]
+          \addplot[gray, thick, mark=*, mark size=1.2pt] coordinates {(1,4.79)(2,4.78)(3,5.16)(4,4.75)(5,4.76)(6,4.89)(7,4.91)(8,5.15)(9,4.8)(10,4.66)(11,6.98)(12,7.02)} node[right, font=\scriptsize] {2024};
+          \addplot[blue_theme, very thick, mark=*, mark size=1.4pt] coordinates {(1,4.87)(2,5.09)(3,4.9)(4,4.69)(5,5.53)(6,5.12)(7,5.08)(8,5.11)(9,4.9)(10,5.05)(11,7.01)(12,7.73)} node[right, font=\scriptsize] {\textbf{2025}};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item ``Janeiro caiu 31\% sobre dezembro'' é verdade e não é notícia: cai todo ano.
+        \item O justo é \textbf{janeiro contra janeiro}: alta de $1{,}6\%$.
+        \item Fevereiro tem menos dias. Meses têm números diferentes de sábados.
+        \item Há \textbf{inflação}: parte dos 3,9\% pode ser preço.
+      \end{itemize}
+      \begin{alertblock}{Mês incompleto}
+        Não ponha no gráfico o mês corrente pela metade: a linha despenca sem motivo.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Barra com eixo que não começa no zero.
+      \item Barras em ordem alfabética por preguiça.
+      \item Meio de barra empilhada como mensagem principal.
+      \item Dez linhas coloridas com legenda.
+      \item Base 100 em um mês atípico, sem dizer qual.
+      \item Espaçar por igual datas que não são igualmente espaçadas.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Antes de chamar de queda ou de alta: comparado a quê?}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla: o caso do eixo (15 min)}
+  \small Um cartaz mostra a satisfação média: 4,1 em 2024 e 4,3 em 2025. O eixo vai de 4,0 a 4,4.
+  \begin{enumerate}
+    \item Calculem a variação nos dados e a variação mostrada.
+    \item Calculem o fator de distorção.
+    \item Redesenhem o gráfico de forma honesta. Vocês usariam barras? A escala da nota começa em 1, e não em 0: isso muda algo?
+    \item Escrevam o título certo para a diretoria.
+  \end{enumerate}
+  \begin{block}{Para discutir}
+    Um aumento de 0,2 ponto é pequeno. Pode ser importante? O que você precisaria saber?
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 24: eixo, suavização e base}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+# fator de distorção de um eixo cortado
+def distorcao(v1, v2, inicio):
+    real = (v2 - v1) / v1
+    visto = (v2 - v1) / (v1 - inicio)
+    return visto / real
+
+# média móvel de 12 meses
+rede["mm12"] = rede["receita"].rolling(12).mean()
+
+# índice: média de out a dez/24 = 100
+base = s["2024-10":"2024-12"].mean()
+indice = 100 * s / base
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab24\_barras\_linhas}.
+          \item Mova o início do eixo e veja o fator.
+          \item Mude $k$ na média móvel.
+          \item Troque a base do índice até inverter a conclusão.
+          \item Compare os dois anos, mês a mês.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Vendas de 80 e 88, eixo começando em 72. Qual é o fator de distorção?
+    \item Série 10, 12, 11, 15, 14. Calcule a média móvel de 3 períodos.
+    \item Preço de R\$ 40 em 2023 e R\$ 46 em 2025. Qual o índice de 2025, com base em 2023?
+    \item Por que a média móvel de 12 meses elimina a sazonalidade anual e a de 3 não?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 10 a 12.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Barras}
+        Comparam categorias. Zero no eixo, ordem pelo valor.
+      \end{block}
+      \begin{block}{Linhas}
+        Mostram evolução. Eixo com ordem e continuidade.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Média móvel}
+        Revela a tendência, com atraso e perda.
+      \end{block}
+      \begin{block}{Base 100}
+        Compara ritmos, não tamanhos. A base precisa ser típica.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} a barra resume um grupo em um número. E a variação que havia dentro dele?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    O gerente de L02 mostra um gráfico que começa em junho de 2025 (R\$ 258 mil) e termina em dezembro (R\$ 502 mil): ``quase dobramos''. O que você responderia?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem monta o gráfico costuma ter interesse no resultado. Como criar regras que valham para todos?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{tufte2001,anderson2020,levine2016}.
+\end{frame}
+
+\encerramento
+\end{document}

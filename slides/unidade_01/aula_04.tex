@@ -1,0 +1,363 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 04 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{04}{Probabilidade II: Bayes, Valor Esperado e Distribuições}{Probabilidade II}{Unidade I}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O alerta de fraude disparou. E agora?}
+  \small A Rede Aroeira contratou um sistema antifraude para o site. O fornecedor informa:
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item 2\% dos pedidos \textbf{são} fraudes.
+        \item O sistema acusa 90\% das fraudes.
+        \item Ele também acusa, por engano, 5\% dos pedidos legítimos.
+      \end{itemize}
+      \begin{alertblock}{Votação}
+        Um pedido foi acusado. Qual a chance de ser fraude?
+        \begin{center} (a) 90\% \quad (b) 85\% \quad (c) 45\% \quad (d) 27\% \end{center}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{O que está em jogo}
+        \small Cancelar o pedido de um cliente honesto custa a venda e, talvez, o cliente.
+
+        \vspace{0.15cm}Aprovar uma fraude custa a mercadoria.
+      \end{block}
+      {\scriptsize Valores hipotéticos, para fins didáticos.}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  Guarde seu voto. Vamos contar pedidos.
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Atualizar} uma probabilidade com informação nova, pelo teorema de Bayes.
+    \item \textbf{Calcular} o valor esperado e usá-lo para comparar decisões.
+    \item \textbf{Reconhecer} problemas binomiais e normais.
+    \item \textbf{Definir} um estoque a partir de um nível de serviço.
+    \item \textbf{Explicar} o que é uma simulação de Monte Carlo.
+  \end{enumerate}
+\end{frame}
+
+\section{Bayes}
+\begin{frame}{Conte 1.000 pedidos}
+  \centering
+  \begin{tikzpicture}[level distance=1.35cm, level 1/.style={sibling distance=6.4cm}, level 2/.style={sibling distance=3.1cm}, edge from parent/.style={draw=blue_theme, thick}]
+    \node[cx] {\textbf{1.000 pedidos}}
+      child {node[cr] {\textbf{20} fraudes}
+        child {node[cr] {\textbf{18} acusadas}}
+        child {node[cx] {2 passam}}}
+      child {node[cx] {\textbf{980} legítimos}
+        child {node[cr] {\textbf{49} acusados}}
+        child {node[cx] {931 passam}}};
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Pedidos acusados: $18+49 = 67$. Destes, só 18 são fraude.
+  \end{itemize}
+  \[ P(\text{fraude}\mid\text{alerta}) = \frac{18}{18+49} = \frac{18}{67} = 0{,}269 \]
+  \begin{itemize}
+    \item Resposta (d). Os 5\% de engano recaem sobre um grupo 49 vezes maior.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema de Bayes}
+  \small\[ P(F\mid E) = \frac{P(F)\,P(E\mid F)}{P(F)\,P(E\mid F)+P(\bar F)\,P(E\mid \bar F)} = \frac{0{,}018}{0{,}018+0{,}049} = 0{,}269 \]
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Parte & Nome & No problema\\\midrule
+    $P(F)$ & taxa-base (\textit{a priori}) & 2\% dos pedidos são fraude\\
+    $P(E\mid F)$ & sensibilidade & 90\% das fraudes são acusadas\\
+    $P(E\mid\bar F)$ & taxa de falso alarme & 5\% dos legítimos são acusados\\
+    $P(F\mid E)$ & \textit{a posteriori} & 26,9\% dos acusados são fraude\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright
+  \begin{itemize}
+    \item \textbf{Por que existe:} conhecemos $P(E\mid F)$, mas a decisão pede $P(F\mid E)$.
+    \item \textbf{Limitação:} o resultado é tão bom quanto a taxa-base informada.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A taxa-base manda}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=0, xmax=30, ymin=0, ymax=100, xlabel={Taxa-base de fraude (\%)}, ylabel={$P(\text{fraude}\mid\text{alerta})$ (\%)}, domain=0:30, samples=80]
+          \addplot[blue_theme, very thick] {100*0.9*x/(0.9*x+0.05*(100-x))};
+          \addplot[only marks, mark=*, red] coordinates {(2,26.9)(10,66.7)};
+          \node[font=\scriptsize, anchor=west] at (axis cs:2.4,25) {2\% $\to$ 27\%};
+          \node[font=\scriptsize, anchor=west] at (axis cs:10.4,64) {10\% $\to$ 67\%};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item O mesmo sistema, com a mesma qualidade, vale muito mais onde a fraude é comum.
+        \item Aplique-o só a pedidos já suspeitos (valor alto, endereço novo) e o alerta passa a merecer confiança.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{alerta não é sentença. Com 27\%, o passo certo é \textbf{verificar}, não cancelar.}
+\end{frame}
+
+\section{Valor esperado}
+\begin{frame}{Variável aleatória e valor esperado}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Variável aleatória ($X$)}
+        \small Atribui um número a cada resultado incerto: lucro de um pedido, unidades vendidas no dia.
+      \end{block}
+      \begin{block}{Valor esperado}
+        \[ E(X) = \sum_i x_i\,P(X=x_i) \]
+        \small Média de longo prazo, com peso na probabilidade.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Quando usar:} decisões repetidas muitas vezes, com perdas suportáveis.
+        \item \textbf{Como interpretar:} ganho médio por decisão, não o resultado da próxima.
+        \item \textbf{Limitação:} ignora o risco. Ganhar R\$ 10 sempre e apostar R\$ 1 milhão podem ter o mesmo $E(X)$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \alertbox{\small $E(X)$ pode ser um valor que nunca acontece: em média, 1,5 item por pedido.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: verificar ou aprovar?}
+  \small Pedido acusado, $P(\text{fraude}\mid\text{alerta}) = 0{,}269$. Margem se legítimo: R\$ 200. Prejuízo se fraude: R\$ 800. Verificar por telefone custa R\$ 15 e, por hipótese, sempre acerta.
+  \begin{enumerate}
+    \item<1-> \textbf{Aprovar direto:} $0{,}731\cdot200 - 0{,}269\cdot800 = 146{,}2-215{,}2 = -69{,}0$
+    \item<2-> \textbf{Cancelar direto:} $0$
+    \item<3-> \textbf{Verificar:} $0{,}731\cdot200 + 0{,}269\cdot0 - 15 = 131{,}2$
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    Verificar rende, em média, R\$ 131 por pedido acusado. Aprovar perde R\$ 69. Cancelar não perde nada no papel, mas joga fora a margem dos honestos.
+  \end{block}
+  \begin{alertblock}{O que ficou de fora}
+    Cliente ofendido, fila do telefone, verificação que falha. Se falhar muito, refaça a conta.
+  \end{alertblock}}
+\end{frame}
+
+\section{Distribuições}
+\begin{frame}{Binomial: quantos ``sins'' em $n$ tentativas}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small
+      \textbf{Condições:} $n$ fixo; dois resultados; mesma $p$; tentativas independentes.
+      \[ P(X=k) = \binom{n}{k}p^k(1-p)^{n-k} \]
+      \begin{itemize}
+        \item Primeiro fator: quantas formas de distribuir os $k$ sins.
+        \item O resto: chance de \textbf{uma} dessas formas.
+        \item $E(X) = np$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.1cm, ybar, bar width=9pt, ymin=0, xmin=-0.6, xmax=7.6, xtick={0,...,7}, xlabel={Atrasos em 10 pedidos}, ylabel={Probabilidade}, title={$n=10$, $p=0{,}2$}, yticklabel style={/pgf/number format/.cd, use comma, fixed}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(0,.107)(1,.268)(2,.302)(3,.201)(4,.088)(5,.026)(6,.006)(7,.001)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \gestor{serve para conversão de campanha e defeitos por lote. Não serve se um caso puxa o outro, como atrasos em dia de chuva.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: três atrasos em dez é anormal?}
+  \small A taxa usual é de 20\%. Hoje atrasaram 3 de 10. O supervisor quer punir a equipe.
+  \begin{enumerate}
+    \item<1-> \textbf{Nenhum atraso:} $\binom{10}{0}0{,}2^0\,0{,}8^{10} = 0{,}107$
+    \item<2-> \textbf{Um atraso:} $10\cdot0{,}2\cdot0{,}8^{9} = 0{,}268$
+    \item<3-> \textbf{Dois atrasos:} $45\cdot0{,}04\cdot0{,}8^{8} = 0{,}302$
+    \item<4-> \textbf{Três ou mais:} $1-(0{,}107+0{,}268+0{,}302) = 0{,}323$
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Sem nada ter piorado, um dia com três ou mais atrasos ocorre em \textbf{um a cada três} dias. Isso é rotina, não sinal de falha nova.
+  \end{block}
+  \begin{alertblock}{Atenção}
+    Rotina não quer dizer aceitável. Se 20\% é muito, mude o \textbf{processo}.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Normal: muitas pequenas causas somadas}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ymin=0, ymax=1.12, xmin=-3.6, xmax=3.6, domain=-3.6:3.6, samples=100, ytick=\empty, axis y line=none, xtick={-3,...,3}, xticklabels={75,90,105,120,135,150,165}, xlabel={Demanda diária (unidades)}]
+          \addplot[draw=none, fill=yellow!35, domain=-2:2] {exp(-x^2/2)} \closedcycle;
+          \addplot[draw=none, fill=yellow, domain=-1:1] {exp(-x^2/2)} \closedcycle;
+          \addplot[blue_theme, very thick] {exp(-x^2/2)};
+          \node[font=\scriptsize] at (axis cs:0,0.35) {68\%};
+          \draw[<->, thick] (axis cs:-2,0.08) -- (axis cs:2,0.08) node[midway, above, font=\scriptsize, inner sep=1pt] {95\%};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      Média $\mu=120$ e desvio-padrão $\sigma=15$.
+      \[ z = \frac{x-\mu}{\sigma} \]
+      \begin{itemize}
+        \item $z$: a quantos desvios-padrão $x$ está da média.
+        \item Traduz qualquer normal para uma só tabela.
+        \item É a ``régua'' da aula 1.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \alertbox{\small Nem tudo é normal. Renda, valor de pedido e tempo de espera costumam ter cauda longa à direita. Veja o histograma antes.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 3: quanto estocar?}
+  \small Demanda diária de um ventilador: aproximadamente normal, $\mu=120$, $\sigma=15$. Estoque atual: 140.
+  \begin{enumerate}
+    \item<1-> \textbf{Risco de faltar hoje:} $z = (140-120)/15 = 1{,}33$. Na tabela, $P(Z>1{,}33) = 0{,}092$.
+    \item<2-> \textbf{Meta:} atender toda a demanda em 95\% dos dias. A tabela dá $z = 1{,}645$.
+    \item<3-> \textbf{Voltar às unidades:} $x = \mu + z\sigma = 120 + 1{,}645\cdot15 = 144{,}7$. Estoque de \textbf{145}.
+    \item<4-> \textbf{Subir para 99\%:} $z = 2{,}326$, logo $x = 154{,}9$: estoque de \textbf{155}.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    De 95\% para 99\% são mais 10 unidades paradas todo dia. Compare esse custo com o das vendas perdidas em 4\% dos dias.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{Monte Carlo: quando a conta fica difícil}
+  \centering
+  \begin{tikzpicture}[node distance=0.45cm]
+    \node[cx, text width=2.55cm] (a) {\textbf{1. Modelar}\\\scriptsize regras e probabilidades};
+    \node[cx, text width=2.55cm, right=of a] (b) {\textbf{2. Sortear}\\\scriptsize um dia fictício};
+    \node[cx, text width=2.55cm, right=of b] (c) {\textbf{3. Repetir}\\\scriptsize milhares de vezes};
+    \node[cg, text width=2.55cm, right=of c] (d) {\textbf{4. Contar}\\\scriptsize a proporção que interessa};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+    \draw[seta, dashed] (c.south) -- ++(0,-0.35) -| (b.south);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Por que funciona:} é a Lei dos Grandes Números trabalhando para você.
+    \item \textbf{Quando usar:} várias incertezas ao mesmo tempo, como demanda, atraso do fornecedor e preço.
+    \item \textbf{Quanto erra:} para uma proporção, o erro típico é $\sqrt{p(1-p)/n}$. Quadruplicar $n$ corta o erro pela metade.
+  \end{itemize}
+  \begin{alertblock}{Limitação}
+    A simulação repete suas hipóteses. Hipótese errada continua errada.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \small
+    \begin{itemize}
+      \item Ignorar a taxa-base: ``acerta 90\%, então é 90\% fraude''.
+      \item Tratar valor esperado como previsão do próximo caso.
+      \item Usar binomial quando os casos se influenciam.
+      \item Supor normalidade sem olhar os dados.
+      \item Apresentar resultado de simulação sem dizer as hipóteses.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Hábito útil:} troque porcentagens por contagens. ``De 1.000 pedidos\dots'' evita a maioria dos erros de Bayes.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (10 min)}
+  \small Um modelo aponta clientes com risco de cancelar. Na base, 21\% cancelam. O modelo aponta 70\% dos que cancelam e 20\% dos que ficam.
+  \begin{enumerate}
+    \item Monte a árvore com 1.000 clientes.
+    \item Entre os apontados, que fração realmente cancelaria?
+    \item O cupom de retenção custa R\$ 30, evita metade dos cancelamentos e cada cliente mantido vale R\$ 150. Vale enviar a todos os apontados?
+    \item E enviar a \textbf{todos} os clientes?
+  \end{enumerate}
+  \begin{block}{Dica}
+    Para cada cliente, o ganho esperado do cupom é $0{,}5 \cdot P(\text{cancelar}) \cdot 150 - 30$.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 4: Monte Carlo no estoque}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+import numpy as np
+rng = np.random.default_rng(42)  # reprodutível
+
+demanda = rng.normal(120, 15, size=10_000)
+estoque = 145
+
+falta = demanda > estoque   # True ou False
+print(falta.mean())         # proporção de dias
+
+vendido = np.minimum(demanda, estoque)
+sobra = estoque - vendido
+lucro = 40 * vendido - 5 * sobra
+print(lucro.mean())
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab04\_monte\_carlo}.
+          \item Compare a falta simulada com a conta à mão.
+          \item Mova o estoque: onde o lucro médio é máximo?
+          \item Troque a demanda por uma de cauda longa.
+          \item No painel de Bayes, ache a taxa-base em que o alerta passa de 50\%.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Um teste de qualidade acusa 95\% das peças ruins e 10\% das boas. São ruins 4\% das peças. Qual a chance de uma peça acusada ser ruim?
+    \item Uma campanha custa R\$ 2 por contato, converte 3\% e cada venda rende R\$ 80. Calcule o valor esperado por contato.
+    \item Com $p=0{,}2$ e $n=5$, calcule a chance de nenhum atraso.
+    \item O prazo de um fornecedor é normal, com $\mu=8$ e $\sigma=2$ dias. Que prazo prometer para cumprir 95\% das vezes?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade I, questões 15 a 19.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Bayes}
+        \small Informação nova ajusta a taxa-base; não a substitui.
+      \end{block}
+      \begin{block}{Valor esperado}
+        \small Média ponderada pela chance. Bom para decisões repetidas.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Binomial e normal}
+        \small Contagem de sins; soma de muitas causas. Confira as condições.
+      \end{block}
+      \begin{block}{Monte Carlo}
+        \small Sorteie, repita, conte. Declare as hipóteses.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} todas essas contas supõem dados corretos. Os nossos têm 60 pedidos repetidos e um canal escrito de seis formas.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda com contagens}
+    Uma triagem de currículos aprova 80\% dos bons candidatos e 30\% dos fracos. São bons 10\% dos inscritos. De 1.000 inscritos, quantos aprovados são bons? Que fração dos aprovados isso representa?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem paga pelos falsos alarmes de um sistema automático? Quem deveria poder contestá-los?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{doane2014,oliveira2017}.
+\end{frame}
+
+\encerramento
+\end{document}

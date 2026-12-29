@@ -1,0 +1,49 @@
+%% Configuração comum às 36 aulas. O template (libs/) não é alterado.
+%% Compilar SEMPRE a partir da raiz do repositório (ver README).
+\input{libs/preamble.tex}
+\addbibresource{referencias/referencias.bib}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{statistics}
+\pgfkeys{/pgf/number format/.cd, use comma}
+\pgfplotsset{compat=1.16, every axis/.append style={
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  title style={font=\footnotesize}, axis lines=left, legend style={font=\scriptsize, draw=none, fill=none}}}
+\usepackage{booktabs}
+\AtBeginBibliography{\footnotesize\renewcommand{\emph}[1]{\textit{#1}}}
+\tikzset{
+  cx/.style={draw=blue_theme, thick, rounded corners=2pt, fill=white, align=center, font=\footnotesize, inner sep=4pt},
+  cg/.style={cx, draw=green_ufc, fill=green_ufc!15},
+  cr/.style={cx, draw=red, fill=red!10},
+  seta/.style={-{Stealth[length=2mm]}, thick, draw=blue_theme}}
+% \dadosaula{numero}{titulo}{titulo curto}{unidade}
+\newcommand{\dadosaula}[4]{%
+  \title[ADD -- Aula #1: #3]{\huge\textbf{#2}}
+  \subtitle{Análise Descritiva de Dados -- Aula #1 -- #4}
+  \author{Professor: Me. JÚLIO PEIXOTO }
+  \institute[UNIFOR]{\normalsize{\email{julio.peixoto@unifor.br}}\newline
+    \department{CCG - Centro de Gestão e Comunicação}\newline \unifor}
+  \date{\today}}
+\makeatletter
+\newcommand{\semtitulocodigo}{\let\lst@title\@empty\let\lst@caption\@empty\let\lst@@caption\@empty} % sem legenda vazia sob o código
+\makeatother
+\newcommand{\abertura}{%
+  \input{libs/code_style}\semtitulocodigo
+  \lstset{language=Python, basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+    literate={â}{{\^a}}1 {à}{{\`a}}1 {ô}{{\^o}}1 {á}{{\'a}}1 {ã}{{\~a}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1 {ç}{{\c c}}1}
+  \begin{frame}{}\maketitle\end{frame}
+  \begin{frame}{Sumário}\small\begin{multicols}{2}\tableofcontents[hideallsubsections]\end{multicols}\end{frame}}
+\newcommand{\encerramento}{%
+  \section[Ref.]{Referências}
+  \begin{frame}[allowframebreaks]{Referências}\printbibliography[heading=none]\end{frame}
+  \begin{frame}{}\centering\huge{\textbf{\example{Obrigado(a) pela Atenção!}}}\par
+    \vspace{1cm}\Large{\textbf{Contato:}}\par\vspace{0.4cm}\large{\email{julio.peixoto@unifor.br}}\end{frame}}
+% Menos espaço vertical entre blocos (não muda cor nem forma)
+\addtobeamertemplate{block end}{}{\vspace{-0.12cm}}
+\addtobeamertemplate{block alerted end}{}{\vspace{-0.12cm}}
+\addtobeamertemplate{block example end}{}{\vspace{-0.12cm}}
+\setbeamerfont{block body}{size=\small}\setbeamerfont{block body alerted}{size=\small}\setbeamerfont{block body example}{size=\small}
+% Marca de dado sintético e quadro "para o gestor"
+\newcommand{\sint}{{\scriptsize\textcolor{blue_theme}{Rede Aroeira: empresa fictícia, dados sintéticos.}}}
+\newcommand{\gestor}[1]{\simplebox{\small\textbf{Para o gestor:} #1}}

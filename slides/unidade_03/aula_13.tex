@@ -1,0 +1,397 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 13 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{13}{Correlação: Associação não é Causa}{Correlação}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O marketing funciona?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=5, xmax=47, ymin=150, ymax=950, xlabel={Marketing no mês (R\$ mil)}, ylabel={Receita no mês (R\$ mil)}]
+          \addplot[only marks, mark=*, mark size=1pt, blue_theme, opacity=0.6] table[x=mkt, y=rec] {slides/dados/lojas.dat};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small Na aula 1, deixamos uma pergunta em aberto. Agora temos 288 registros: 12 lojas em 24 meses.
+      \begin{alertblock}{A diretora de marketing}
+        ``Quem investe mais vende mais. Dobrem a minha verba.''
+      \end{alertblock}
+      \begin{itemize}
+        \item Os pontos sobem juntos?
+        \item Quanto? Dá para medir?
+        \item Dobrar a verba \textbf{faria} a receita subir?
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Descrever} um gráfico de dispersão: direção, forma, força e exceções.
+    \item \textbf{Calcular} e interpretar o coeficiente de correlação.
+    \item \textbf{Distinguir} associação, explicação e causalidade.
+    \item \textbf{Identificar} confundidores e o paradoxo de Simpson.
+  \end{enumerate}
+  \begin{block}{O que muda na Unidade III}
+    Até aqui, uma variável por vez. Agora, \textbf{relações} entre variáveis.
+  \end{block}
+\end{frame}
+
+\section{Ver}
+\begin{frame}{Primeiro o gráfico}
+  \centering
+  \begin{tikzpicture}
+    \pgfplotsset{mini/.style={width=4.6cm, height=3.7cm, xtick=\empty, ytick=\empty, xmin=0, xmax=10, ymin=0, ymax=10, title style={font=\scriptsize}}}
+    \begin{axis}[mini, name=a, title={Positiva, forte}] \addplot[only marks, mark=*, mark size=1.2pt, blue_theme] coordinates {(1,1.5)(2,2)(2.5,3.1)(3.5,3.2)(4,4.6)(5,4.8)(6,6.3)(7,6.7)(8,8.3)(9,8.8)}; \end{axis}
+    \begin{axis}[mini, name=b, at={(a.south east)}, xshift=0.3cm, title={Negativa, moderada}] \addplot[only marks, mark=*, mark size=1.2pt, blue_theme] coordinates {(1,8.5)(2,6)(2.5,8.4)(3.5,7)(4,4.8)(5,6.5)(6,3.2)(7,4.9)(8,2)(9,3.6)}; \end{axis}
+    \begin{axis}[mini, name=c, at={(b.south east)}, xshift=0.3cm, title={Sem padrão}] \addplot[only marks, mark=*, mark size=1.2pt, blue_theme] coordinates {(1,5)(2,8.5)(2.5,2)(3.5,6)(4,9)(5,3.5)(6,7.5)(7,2.2)(8,6.4)(9,4.4)}; \end{axis}
+    \begin{axis}[mini, at={(c.south east)}, xshift=0.3cm, title={Curva}] \addplot[only marks, mark=*, mark size=1.2pt, red] coordinates {(1,1)(2,4)(2.5,5.4)(3.5,7.5)(4,8.3)(5,9)(6,8.4)(7,6.7)(8,4)(9,1.2)}; \end{axis}
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Direção:} sobe, desce ou nenhuma? \textbf{Forma:} reta ou curva?
+    \item \textbf{Força:} pontos colados ou espalhados? \textbf{Exceções:} algum ponto isolado?
+    \item Na curva, a relação é \textbf{fortíssima}, mas a correlação linear é próxima de zero.
+  \end{itemize}
+  \gestor{lembre de Anscombe (aula 12): nenhum coeficiente substitui o gráfico.}
+\end{frame}
+
+\begin{frame}{A ideia: andar para o mesmo lado}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=0, xmax=6, ymin=2.5, ymax=10.8, xtick={1,...,5}, xlabel={Marketing $x$}, ylabel={Receita $y$}]
+          \fill[green_ufc, opacity=0.15] (axis cs:3,7) rectangle (axis cs:6,10.8); \fill[green_ufc, opacity=0.15] (axis cs:0,2.5) rectangle (axis cs:3,7);
+          \fill[red, opacity=0.10] (axis cs:0,7) rectangle (axis cs:3,10.8); \fill[red, opacity=0.10] (axis cs:3,2.5) rectangle (axis cs:6,7);
+          \draw[dashed] (axis cs:3,2.5)--(axis cs:3,10.8) (axis cs:0,7)--(axis cs:6,7);
+          \addplot[only marks, mark=*, blue_theme] coordinates {(1,4)(2,5)(3,8)(4,9)(5,9)};
+          \node[font=\Large, green_ufc] at (axis cs:5.5,10) {$+$}; \node[font=\Large, green_ufc] at (axis cs:0.5,3.4) {$+$}; \node[font=\Large, red] at (axis cs:0.5,10) {$-$}; \node[font=\Large, red] at (axis cs:5.5,3.4) {$-$};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item Divida o plano pelas duas médias.
+        \item Ponto no verde: $x$ e $y$ estão do \textbf{mesmo lado} da média. O produto dos desvios é positivo.
+        \item Ponto no vermelho: lados opostos, produto negativo.
+        \item A soma dos produtos diz quem vence.
+      \end{itemize}
+      \[ S_{xy} = \sum (x_i-\bar x)(y_i-\bar y) \]
+      A \textbf{covariância} é $S_{xy}/(n-1)$. O problema: ela muda de tamanho se trocarmos reais por centavos.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Coeficiente de correlação de Pearson}
+  \[ r = \frac{S_{xy}}{\sqrt{S_{xx}\,S_{yy}}} \qquad -1 \le r \le 1 \]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Sinal:} direção.
+        \item \textbf{Módulo:} quão perto de uma \textbf{reta} estão os pontos.
+        \item \textbf{Sem unidade:} trocar reais por dólares não muda $r$.
+        \item \textbf{Simétrico:} $r$ de $x$ com $y$ é o de $y$ com $x$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{O que $r$ não diz}
+        \begin{itemize}
+          \item Quanto $y$ muda quando $x$ muda.
+          \item Se há relação em curva.
+          \item Quem causa quem.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}\small
+  Não existe tabela universal de ``fraco'' e ``forte''. Em um processo físico, 0,7 pode ser pouco; em comportamento humano, 0,3 pode ser muito.
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: $r$ com cinco lojas}
+  \small Marketing ($x$) e receita ($y$), em dezenas de milhares de reais.
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{rrrrrrr}
+        \toprule $x$ & $y$ & $d_x$ & $d_y$ & $d_xd_y$ & $d_x^2$ & $d_y^2$\\\midrule
+        1 & 4 & $-2$ & $-3$ & 6 & 4 & 9\\ 2 & 5 & $-1$ & $-2$ & 2 & 1 & 4\\ 3 & 8 & 0 & 1 & 0 & 0 & 1\\ 4 & 9 & 1 & 2 & 2 & 1 & 4\\ 5 & 9 & 2 & 2 & 4 & 4 & 4\\\midrule
+        15 & 35 & 0 & 0 & \textbf{14} & \textbf{10} & \textbf{22}\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{enumerate}
+        \item<1-> $\bar x = 3$ e $\bar y = 7$.
+        \item<2-> $S_{xy}=14$, $S_{xx}=10$, $S_{yy}=22$.
+        \item<3-> $r = \dfrac{14}{\sqrt{10\cdot22}} = \dfrac{14}{14{,}83} = 0{,}944$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \uncover<4->{\vspace{0.2cm}
+  \begin{block}{Interpretação}
+    Associação positiva e próxima de uma reta: nestas cinco lojas, mais marketing acompanha mais receita.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} cinco pontos são poucos. Guarde a tabela para as aulas 14 e 15.}}
+\end{frame}
+
+\begin{frame}{As correlações da Rede Aroeira}
+  \centering\footnotesize
+  \begin{tabular}{lrrrrr}
+    \toprule & Receita & Marketing & Área & Funcionários & Energia\\\midrule
+    Receita & 1 & & & &\\
+    Marketing & \cellcolor{yellow!30}0,45 & 1 & & &\\
+    Área & \cellcolor{yellow!60}0,69 & 0,01 & 1 & &\\
+    Funcionários & \cellcolor{yellow!55}0,66 & 0,01 & \cellcolor{yellow}0,95 & 1 &\\
+    Energia & \cellcolor{yellow!55}0,66 & 0,01 & \cellcolor{yellow}0,98 & \cellcolor{yellow}0,94 & 1\\
+    Temperatura & $-0{,}08$ & 0,02 & 0,01 & 0,01 & 0,14\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Energia e receita: $r=0{,}66$, \textbf{mais forte}. Vamos ligar as luzes para vender mais?
+    \item Área, funcionários e energia andam quase juntas: medem o \textbf{porte} da loja. Isso trará problemas na aula 18.
+  \end{itemize}
+  {\footnotesize\textbf{Se há extremos ou curva que só sobe,} use Spearman: é o $r$ calculado sobre os postos. Aqui também dá 0,45.}
+\end{frame}
+
+\section{Causa}
+\begin{frame}{Três degraus diferentes}
+  \centering
+  \begin{tikzpicture}
+    \node[cx, text width=3.7cm, minimum height=1.4cm, anchor=south west] (a) at (0,0) {\textbf{Associação}\\\scriptsize $x$ e $y$ variam juntos\\\scriptsize ``onde há mais $x$, há mais $y$''};
+    \node[cx, text width=3.7cm, minimum height=1.4cm, anchor=south west] (b) at (4.5,0.7) {\textbf{Explicação}\\\scriptsize $x$ ajuda a prever $y$, dentro de um modelo};
+    \node[cg, text width=3.7cm, minimum height=1.4cm, anchor=south west] (c) at (9,1.4) {\textbf{Causalidade}\\\scriptsize \textbf{mudar} $x$ muda $y$};
+    \draw[seta] (a.east) -- (b.west); \draw[seta] (b.east) -- (c.west);
+  \end{tikzpicture}
+  \par\vspace{0.2cm}\small
+  \begin{tabular}{lll}
+    \toprule Degrau & O que exige & Serve para\\\midrule
+    Associação & dados & descrever\\
+    Explicação & modelo e controle de outras variáveis & prever, comparar\\
+    Causalidade & experimento ou desenho cuidadoso & \textbf{intervir}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.2cm}\raggedright
+  \gestor{decidir verba é intervir. A pergunta da diretora está no terceiro degrau; a correlação está no primeiro.}
+\end{frame}
+
+\begin{frame}{Por que $x$ e $y$ andam juntos?}
+  \centering
+  \begin{tikzpicture}[n/.style={circle, draw=blue_theme, thick, fill=white, minimum size=0.75cm, font=\small}]
+    \node[n] (x1) at (0,0) {$x$}; \node[n] (y1) at (2,0) {$y$}; \draw[seta] (x1)--(y1); \node[font=\footnotesize] at (1,-0.8) {\textbf{Causa direta}};
+    \node[n] (x2) at (3.8,0) {$x$}; \node[n] (y2) at (5.8,0) {$y$}; \draw[seta] (y2)--(x2); \node[font=\footnotesize] at (4.8,-0.8) {\textbf{Causa reversa}};
+    \node[n] (x3) at (7.6,0) {$x$}; \node[n] (y3) at (9.6,0) {$y$}; \node[n, draw=red, fill=red!10] (z) at (8.6,1.2) {$z$}; \draw[seta] (z)--(x3); \draw[seta] (z)--(y3); \node[font=\footnotesize] at (8.6,-0.8) {\textbf{Confundidor}};
+    \node[n] (x4) at (11.4,0) {$x$}; \node[n] (y4) at (13.4,0) {$y$}; \draw[red, dashed, thick] (x4)--(y4); \node[font=\footnotesize] at (12.4,-0.8) {\textbf{Acaso}};
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\footnotesize
+  \begin{tabular}{ll}
+    \toprule Explicação & Na Rede Aroeira\\\midrule
+    Direta & o anúncio traz clientes\\
+    Reversa & a verba é definida como porcentagem da venda esperada\\
+    Confundidor & fim de ano: gasta-se mais \textbf{e} vende-se mais, com ou sem anúncio\\
+    Acaso & testamos muitas variáveis e publicamos só a que deu certo\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{itemize}
+    \item Energia e receita têm um confundidor claro: o \textbf{tamanho} da loja.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{O acaso ajuda quem procura demais}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Experimento de computador}
+        Gere 24 meses de receita ao acaso. Gere outras 20 variáveis, também ao acaso. Calcule as 20 correlações.
+      \end{block}
+      \small
+      \begin{itemize}
+        \item Em cerca de \textbf{dois em cada três} sorteios, ao menos uma passa de $|r|=0{,}40$.
+        \item Sozinha, ela pareceria uma descoberta.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Séries que crescem}
+        Dois passeios aleatórios de 24 meses, sem ligação alguma, têm $|r|>0{,}5$ em cerca de \textbf{40\%} das vezes.
+      \end{alertblock}
+      \small
+      \begin{itemize}
+        \item Tudo o que cresce no tempo se correlaciona: vendas de sorvete, preço do aluguel, número de seguidores.
+        \item Compare \textbf{variações} mensais, não níveis.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{pergunte: quantas relações você testou até achar esta?}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: o paradoxo de Simpson}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=0, xmax=9, ymin=3.5, ymax=13, xlabel={Desconto médio (\%)}, ylabel={Vendas (mil un.)}, legend style={at={(0.02,0.98)}, anchor=north west}]
+          \addplot[only marks, mark=*, blue_theme] coordinates {(1,8)(2,7)(3,6)(4,5)};
+          \addplot[only marks, mark=square*, red] coordinates {(5,12)(6,11)(7,10)(8,9)};
+          \addplot[blue_theme, thick, domain=0.6:4.4] {9-x}; \addplot[red, thick, domain=4.6:8.4] {17-x};
+          \addplot[black, dashed, thick, domain=0.5:8.5] {8.5+0.5238*(x-4.5)};
+          \legend{lojas pequenas, lojas grandes}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Juntando tudo:} $r=+0{,}52$. Mais desconto, mais vendas.
+        \item \textbf{Só pequenas:} $r=-1$.
+        \item \textbf{Só grandes:} $r=-1$.
+        \item O porte confunde: loja grande dá mais desconto e vende mais.
+      \end{itemize}
+      \begin{alertblock}{A conclusão se inverte}
+        Quem olhasse só o total aumentaria os descontos.
+      \end{alertblock}
+      {\scriptsize Exemplo didático.}
+    \end{column}
+  \end{columns}
+  \gestor{antes de confiar em uma correlação, separe por porte, canal e época.}
+\end{frame}
+
+\begin{frame}{E o marketing, afinal?}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, xmin=5, xmax=47, ymin=150, ymax=1050, xlabel={Marketing (R\$ mil)}, ylabel={Receita (R\$ mil)}, legend style={at={(0.02,0.99)}, anchor=north west, legend columns=2}]
+          \addplot[only marks, mark=*, mark size=0.9pt, blue_theme, opacity=0.6] table[x=mkt, y=rec] {slides/dados/lojas_fim0.dat};
+          \addplot[only marks, mark=square*, mark size=1.1pt, red] table[x=mkt, y=rec] {slides/dados/lojas_fim1.dat};
+          \legend{jan. a out., nov. e dez.}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \small
+      \begin{itemize}
+        \item Suspeita: o fim de ano explica tudo?
+        \item O gasto médio sobe pouco: de 26,4 para 29,3 mil.
+        \item \textbf{Só de janeiro a outubro}, $r=0{,}49$. A associação não some.
+      \end{itemize}
+      \begin{block}{O que já se pode dizer}
+        Há associação, e o fim de ano não a explica. Falta controlar o porte (aula 16) e, para afirmar causa, um \textbf{teste}: sortear lojas que receberão mais verba.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Escrever ``influencia'', ``gera'' ou ``impacta'' quando só há correlação.
+      \item Concluir que $r$ próximo de zero quer dizer ``sem relação''.
+      \item Calcular $r$ com códigos: canal 1, 2, 3.
+      \item Ignorar um ponto isolado que cria a correlação sozinho.
+      \item Descartar uma correlação só porque ``correlação não é causa''. Ela é uma pista.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Quatro perguntas:} pode ser o contrário? Há um terceiro fator? Vale dentro dos grupos? Quantas testei?}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Horas de treinamento ($x$) e erros por semana ($y$) de cinco atendentes:
+  \begin{center}
+    $x$: 2, 4, 6, 8, 10 \qquad $y$: 9, 8, 6, 5, 2
+  \end{center}
+  \begin{enumerate}
+    \item Desenhe o gráfico e descreva direção, forma e força.
+    \item Calcule $r$ com a tabela de desvios.
+    \item Proponha uma explicação por \textbf{causa reversa} e outra por \textbf{confundidor}.
+    \item Que dado ou experimento permitiria afirmar que o treinamento reduz erros?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    A explicação alternativa precisa ser plausível a ponto de um gerente hesitar.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 13: pistas e armadilhas}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+lojas = pd.read_csv("lojas_mensal.csv")
+
+# Pearson e Spearman
+a, b = lojas["marketing_mil"], lojas["receita_mil"]
+a.corr(b), a.corr(b, method="spearman")
+
+# matriz de correlações
+lojas.corr(numeric_only=True).round(2)
+
+# a relação vale dentro de cada loja?
+lojas.groupby("loja").apply(
+  lambda d: d["marketing_mil"].corr(d["receita_mil"]))
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab13\_correlacao}.
+          \item Ajuste $r$ e treine o olho.
+          \item Mova um ponto isolado.
+          \item Crie um paradoxo de Simpson.
+          \item Procure ``descobertas'' em dados sem sentido.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item $S_{xy}=-36$, $S_{xx}=16$ e $S_{yy}=100$. Calcule $r$ e interprete.
+    \item Cidades com mais farmácias têm mais doentes. Dê o confundidor.
+    \item Se todos os valores de $y$ forem multiplicados por 10, o que muda em $r$ e em $S_{xy}$?
+    \item Funcionários com mais reuniões têm avaliação melhor. Escreva uma frase correta e uma indevida.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 1 a 4.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Correlação}
+        Direção e proximidade de uma reta. Sem unidade, entre $-1$ e 1.
+      \end{block}
+      \begin{block}{Limites}
+        Não vê curvas, sofre com extremos, não mede tamanho do efeito.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Causa}
+        Exige mais que dados observados: teste, ou desenho e controle.
+      \end{block}
+      \begin{block}{Alternativas}
+        Causa reversa, confundidor, acaso.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} $r$ diz que sobe. Mas \textbf{quanto} sobe a receita a cada mil reais? Precisamos de uma reta.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    ``Clientes que usam o aplicativo gastam 30\% mais. Vamos obrigar todos a usá-lo.'' Que explicação alternativa você daria? Que teste proporia?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Que correlação você já usou, no trabalho ou na vida, como se fosse causa?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{anderson2020,manly2019}.
+\end{frame}
+
+\encerramento
+\end{document}

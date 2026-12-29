@@ -85,7 +85,8 @@ def test_pagina_da_aula(portal, i):
         assert re.search(rf"<h2[^>]*>{parte}", t), parte
     assert (Path(m["notebook"]).name in t) if m["notebook"] else ("banca do projeto" in t)
     assert not m["web"] or f"../{m['web']}" in t
-    assert ("aguardam a autorização" in t) != (RAIZ / f"slides/pdf/aula_{i:02d}.pdf").is_file()
+    assert ("não foi gerado" in t) != g.pdf_dos_slides(i).is_file()
+    assert "creativecommons.org/licenses/by-nc-sa/4.0" in t and "direitos reservados" not in t
     # As questões da aula são as da lista, com a mesma numeração.
     lista = (RAIZ / f"atividades/lista_unidade_0{g.unidade(i)}.md").read_text(encoding="utf-8")
     trecho = re.search(rf"^## Aula {i}\b.*?\n(.*?)(?=^#|\Z)", lista, re.M | re.S)

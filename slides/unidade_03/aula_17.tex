@@ -1,0 +1,304 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 17 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{17}{Pressupostos, Resíduos e Diagnóstico}{Diagnóstico}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Um modelo quase perfeito?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=190, xmax=850, ymin=-150, ymax=150, xlabel={Receita prevista (R\$ mil)}, ylabel={Resíduo (R\$ mil)}]
+          \addplot[only marks, mark=*, mark size=1pt, blue_theme, opacity=0.6] table[x=aj, y=res] {slides/dados/resid_multipla.dat};
+          \draw[red, thick] (axis cs:190,0)--(axis cs:850,0);
+          \draw[green_ufc, dashed, thick] (axis cs:220,48)--(axis cs:820,115) (axis cs:220,-48)--(axis cs:820,-115);
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small O modelo da aula 16 tem $R^2$ de 0,93 e erro típico de R\$ 33 mil. O financeiro decidiu:
+      \begin{alertblock}{``Reserva de R\$ 33 mil por loja''}
+        A mesma para todas.
+      \end{alertblock}
+      \begin{itemize}
+        \item Cada ponto é o erro em uma loja e mês.
+        \item O que acontece da esquerda para a direita?
+        \item A reserva serve para as lojas grandes em dezembro?
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Listar} os pressupostos da regressão e dizer para que serve cada um.
+    \item \textbf{Diagnosticar} problemas em gráficos de resíduos.
+    \item \textbf{Reconhecer} a heterocedasticidade e suas consequências.
+    \item \textbf{Distinguir} ponto atípico, alavancagem e influência.
+    \item \textbf{Escolher} um tratamento e relatar limites.
+  \end{enumerate}
+\end{frame}
+
+\section{Pressupostos}
+\begin{frame}{O que o modelo supõe}
+  \centering\scriptsize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llll}
+    \toprule Pressuposto & Em palavras & Se falhar, estraga & Onde olhar\\\midrule
+    \textbf{Linearidade} & a forma é mesmo reta & coeficientes e previsões & resíduo $\times$ previsto\\
+    \textbf{Independência} & um erro não informa o outro & erros-padrão e testes & resíduo no tempo, por loja\\
+    \textbf{Homocedasticidade} & erros do mesmo tamanho & erros-padrão e reservas & resíduo $\times$ previsto\\
+    \textbf{Normalidade} & erros em forma de sino & intervalos em amostra pequena & gráfico Q-Q\\
+    \textbf{Exogeneidade} & nada ligado a $x$ ficou fora & leitura do coeficiente & \textbf{nenhum gráfico}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Os pressupostos são sobre os \textbf{erros}, não sobre $x$ nem $y$. Receita assimétrica pode ter resíduos normais.
+    \item Nenhum modelo os cumpre à risca. A pergunta é se o desvio \textbf{muda a decisão}.
+  \end{itemize}
+  \gestor{o último é o mais importante e o único que os dados não conseguem checar. Exige conhecer o negócio.}
+\end{frame}
+
+\begin{frame}{Galeria de resíduos}
+  \centering
+  \begin{tikzpicture}
+    \pgfplotsset{mini/.style={width=4.7cm, height=3.6cm, xtick=\empty, ytick=\empty, xmin=0, xmax=10, ymin=-5, ymax=5, title style={font=\scriptsize}, axis lines=box}}
+    \begin{axis}[mini, name=a, title={1. Saudável}] \addplot[only marks, mark=*, mark size=1pt, green_ufc] coordinates {(0.5,1)(1,-2)(1.5,2.2)(2,-0.5)(2.5,-2.4)(3,1.6)(3.5,0.3)(4,-1.4)(4.5,2.5)(5,-0.2)(5.5,-2.1)(6,1.2)(6.5,2.1)(7,-1.7)(7.5,0.6)(8,-2.3)(8.5,1.9)(9,-0.8)(9.5,1.1)}; \draw (axis cs:0,0)--(axis cs:10,0); \end{axis}
+    \begin{axis}[mini, name=b, at={(a.south east)}, xshift=0.3cm, title={2. Curva}] \addplot[only marks, mark=*, mark size=1pt, red] coordinates {(0.5,3.4)(1,2.4)(1.5,2.2)(2,0.6)(2.5,0.7)(3,-0.9)(3.5,-1.2)(4,-2.3)(4.5,-1.7)(5,-2.6)(5.5,-1.8)(6,-2.2)(6.5,-1)(7,-0.8)(7.5,0.5)(8,0.6)(8.5,2)(9,2.5)(9.5,3.7)}; \draw (axis cs:0,0)--(axis cs:10,0); \end{axis}
+    \begin{axis}[mini, name=c, at={(b.south east)}, xshift=0.3cm, title={3. Funil}] \addplot[only marks, mark=*, mark size=1pt, red] coordinates {(0.5,0.2)(1,-0.4)(1.5,0.5)(2,-0.6)(2.5,0.9)(3,-0.7)(3.5,1.3)(4,-1.5)(4.5,1.1)(5,-2)(5.5,2.2)(6,-1.6)(6.5,2.6)(7,-3)(7.5,1.9)(8,3.6)(8.5,-3.7)(9,2.7)(9.5,-4.3)}; \draw (axis cs:0,0)--(axis cs:10,0); \end{axis}
+    \begin{axis}[mini, at={(c.south east)}, xshift=0.3cm, title={4. Ondas no tempo}] \addplot[mark=*, mark size=1pt, red] coordinates {(0.5,0.5)(1,1.6)(1.5,2.5)(2,2.7)(2.5,2)(3,0.8)(3.5,-0.6)(4,-1.9)(4.5,-2.6)(5,-2.4)(5.5,-1.5)(6,-0.1)(6.5,1.3)(7,2.4)(7.5,2.8)(8,2.1)(8.5,0.9)(9,-0.5)(9.5,-1.6)}; \draw (axis cs:0,0)--(axis cs:10,0); \end{axis}
+  \end{tikzpicture}
+  \par\vspace{0.2cm}\footnotesize
+  \begin{tabular}{lll}
+    \toprule Padrão & Pressuposto em risco & Primeira tentativa\\\midrule
+    1. Nuvem sem forma & nenhum & seguir em frente\\
+    2. Curva & linearidade & log, termo ao quadrado, outra variável\\
+    3. Funil & homocedasticidade & log em $y$, erros robustos\\
+    4. Ondas & independência & incluir tempo ou sazonalidade\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.15cm}\raggedright\small
+  O gráfico ideal é \textbf{sem graça}: desenho é informação que o modelo não usou.
+\end{frame}
+
+\section{Variância}
+\begin{frame}{Heterocedasticidade: o erro que cresce}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4cm, ybar, bar width=20pt, ymin=0, ymax=54, enlarge x limits=0.18, symbolic x coords={1º,2º,3º,4º}, xtick=data, xlabel={Quarto da receita prevista}, ylabel={Desvio dos resíduos (R\$ mil)}, nodes near coords={\pgfmathprintnumber[fixed, precision=1]{\pgfplotspointmeta}}, every node near coord/.append style={font=\scriptsize}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1º,24.4)(2º,27.9)(3º,33.4)(4º,43.3)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Nas menores previsões, erro típico de R\$ 24 mil. Nas maiores, R\$ 43 mil.
+        \item No fim de ano, 49; nos outros meses, 29.
+        \item \textbf{Teste de Breusch--Pagan:} o tamanho do erro depende dos $x$? Valor-p menor que 0,001: depende.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \begin{block}{Consequências}
+    Os coeficientes continuam certos, em média. Os \textbf{erros-padrão}, os testes e as margens, não.
+  \end{block}
+  {\footnotesize\textbf{Para o gestor:} a reserva única sobra nas pequenas e falta nas grandes em dezembro.}
+\end{frame}
+
+\begin{frame}{Três saídas}
+  \centering\footnotesize
+  \begin{tabular}{p{3.1cm}p{5.4cm}p{4.6cm}}
+    \toprule Saída & O que faz & Na Rede Aroeira\\\midrule
+    \textbf{Melhorar o modelo} & inclui o que faltava & interação com o fim de ano: $s_e$ de 33,4 para 30,5\\[2pt]
+    \textbf{Transformar $y$} & log: efeitos viram percentuais & fim de ano: cerca de $+41\%$, e não $+$R\$ 173 mil para todos\\[2pt]
+    \textbf{Erros-padrão robustos} & mantém a reta e corrige a margem & erro do fim de ano: de 5,3 para 7,4\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Comece pela primeira.} O funil costuma ser sintoma de um efeito proporcional: loja grande ganha mais, em reais, no Natal.
+    \item Erros robustos são o seguro barato: use quando a forma está certa e só a dispersão varia.
+    \item Nem sempre o funil some por completo. Aqui, diminuiu, mas o teste ainda o detecta.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: ler um modelo em log}
+  \small Modelo: $\widehat{\ln(\text{receita})} = 5{,}23+0{,}0107\,\text{marketing}+0{,}00046\,\text{área}+0{,}347\,\text{fim}$.
+  \begin{enumerate}
+    \item<1-> \textbf{Marketing:} coeficiente pequeno lê-se quase direto. R\$ 1 mil a mais, cerca de $+1{,}1\%$ de receita.
+    \item<2-> \textbf{Fim de ano:} coeficiente grande exige a conta. $e^{0{,}347}-1 = 1{,}415-1 = 0{,}415$: \textbf{+41,5\%}.
+    \item<3-> \textbf{Loja de R\$ 300 mil:} sobe para R\$ 424 mil. \textbf{Loja de R\$ 560 mil:} para R\$ 792 mil.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    O modelo em reais somava R\$ 173 mil às duas. O modelo em log multiplica, o que combina com o funcionamento do varejo.
+  \end{block}
+  \begin{alertblock}{Cuidado}
+    Não compare o $R^2$ dos dois: um explica reais; o outro, logaritmos.
+  \end{alertblock}}
+\end{frame}
+
+\section{Pontos}
+\begin{frame}{Um ponto pode mandar na reta}
+  \centering
+  \begin{tikzpicture}
+    \pgfplotsset{mini/.style={width=5.5cm, height=4.1cm, xtick=\empty, ytick=\empty, xmin=0, xmax=16, ymin=0, ymax=14, title style={font=\scriptsize}}}
+    \begin{axis}[mini, name=a, title={Atípico em $y$}] \addplot[only marks, mark=*, mark size=1.4pt, blue_theme] coordinates {(2,3)(3,4.2)(4,4.6)(5,6.1)(6,6.6)(7,8.1)(8,8.7)}; \addplot[only marks, mark=*, mark size=2.2pt, red] coordinates {(5,12.5)}; \addplot[blue_theme, thick, domain=1:10] {1.15+0.96*x}; \addplot[red, thick, dashed, domain=1:10] {1.92+0.96*x}; \end{axis}
+    \begin{axis}[mini, name=b, at={(a.south east)}, xshift=0.4cm, title={Alavancagem, sem influência}] \addplot[only marks, mark=*, mark size=1.4pt, blue_theme] coordinates {(2,2.2)(3,2.9)(4,3.4)(5,4.4)(6,4.8)(7,5.8)}; \addplot[only marks, mark=*, mark size=2.2pt, green_ufc] coordinates {(15,11.5)}; \addplot[blue_theme, thick, domain=1:16] {0.75+0.71*x}; \end{axis}
+    \begin{axis}[mini, at={(b.south east)}, xshift=0.4cm, title={Alavancagem \textbf{com} influência}] \addplot[only marks, mark=*, mark size=1.4pt, blue_theme] coordinates {(2,3)(3,4.2)(4,4.6)(5,6.1)(6,6.6)(7,8.1)}; \addplot[only marks, mark=*, mark size=2.2pt, red] coordinates {(15,3)}; \addplot[blue_theme, thick, domain=1:11] {1.1+0.98*x}; \addplot[red, thick, dashed, domain=1:16] {5.35-0.045*x}; \end{axis}
+  \end{tikzpicture}
+  \par\vspace{0.1cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Atípico:} longe da reta. \textbf{Alavancagem:} $x$ longe dos demais. \textbf{Influente:} a reta muda se ele sair.
+    \item A \textbf{distância de Cook} mede quanto as previsões mudam sem aquele ponto.
+    \item Perigo: no terceiro caso, o ponto puxou a reta para si, e seu resíduo quase some.
+  \end{itemize}
+  \gestor{refaça a conta sem o ponto suspeito. Se a decisão muda, ela dependia de um caso só. Conte isso a quem decide.}
+\end{frame}
+
+\begin{frame}{Os outros exames da Rede Aroeira}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, xmin=-3.3, xmax=3.3, ymin=-4.3, ymax=4.3, xlabel={Quantil da normal}, ylabel={Resíduo padronizado}, title={Gráfico Q-Q}]
+          \addplot[red, thick, domain=-3.2:3.2] {x}; \addplot[only marks, mark=*, mark size=0.9pt, blue_theme] table[x=q, y=z] {slides/dados/qq.dat};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Normalidade:} segue a linha, com desvio leve nas pontas.
+        \item \textbf{Tempo:} Durbin--Watson de 1,87, perto de 2: sem ondas.
+        \item \textbf{Loja:} são 12, repetidas. Agrupando por loja, o erro-padrão do fim de ano vai de 5,3 para \textbf{10,0}.
+      \end{itemize}
+      \begin{block}{Parecer}
+        O marketing segue firme (erro-padrão de 0,18 a 0,19). O fim de ano é real, mas menos preciso do que parecia.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: um laudo em quatro linhas}
+  \begin{exampleblock}{Laudo do modelo de receita}
+    \small
+    \textbf{Forma:} resíduos sem curva; a relação linear é aceitável na faixa observada.\\[2pt]
+    \textbf{Dispersão:} o erro cresce com o porte e no fim de ano (24 a 43 mil). Usamos erros-padrão robustos e reservas por porte.\\[2pt]
+    \textbf{Casos:} o maior resíduo é de R\$ 133 mil. Conferimos o registro e o mantivemos.\\[2pt]
+    \textbf{O que não testamos:} localização e concorrência não estão na base. Se estiverem ligadas à verba, o efeito do marketing está distorcido.
+  \end{exampleblock}
+  \small
+  \begin{itemize}
+    \item Cada linha diz o que se viu, o que se fez e o que isso muda.
+    \item A última é a que mais protege quem decide.
+  \end{itemize}
+  {\scriptsize A conferência do registro é ilustrativa: a base é sintética.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Testar a normalidade de $y$, em vez da dos resíduos.
+      \item Confiar só no $R^2$: os quatro conjuntos de Anscombe têm o mesmo.
+      \item Remover o ponto influente em silêncio.
+      \item Aplicar log em tudo, por hábito.
+      \item Tratar ``o teste não rejeitou'' como ``o pressuposto vale''.
+      \item Fazer dez exames e não dizer o que mudou na decisão.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Ordem:} forma, dispersão, dependência, pontos influentes. Normalidade por último.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em trio (15 min)}
+  \small Um modelo prevê o tempo de entrega (dias) pela distância (km). Resíduos por faixa:
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrr}\toprule Distância & Casos & Resíduo médio & Desvio dos resíduos\\\midrule 0 a 100 km & 60 & $-0{,}9$ & 0,5\\ 100 a 300 km & 80 & $+0{,}8$ & 1,1\\ 300 a 600 km & 40 & $-0{,}4$ & 2,6\\\bottomrule\end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item Que pressuposto a coluna ``resíduo médio'' coloca em dúvida? E a do desvio?
+    \item Desenhem, à mão, como seria o gráfico de resíduos.
+    \item Proponham uma mudança no modelo para cada problema.
+    \item A empresa quer prometer ``prazo previsto + 2 dias'' a todos. Quem será prejudicado?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 17: quebre os pressupostos}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+f = "receita_mil ~ marketing_mil + area_m2 + fim"
+m = smf.ols(f, lojas).fit()
+px.scatter(x=m.fittedvalues, y=m.resid)
+
+# erros-padrão robustos e agrupados por loja
+m.get_robustcov_results("HC3").bse
+smf.ols(f, lojas).fit(cov_type="cluster",
+    cov_kwds={"groups": lojas["loja"]
+              .astype("category").cat.codes})
+
+# distância de Cook de cada registro
+cook = m.get_influence().cooks_distance[0]
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab17\_diagnostico}.
+          \item Injete curva, funil e dependência.
+          \item Jogue ``qual falha?'' com gráficos sorteados.
+          \item Arraste um ponto influente.
+          \item Escreva o laudo de quatro linhas.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item O gráfico de resíduos tem forma de U. Que pressuposto falha? Que correção você tenta?
+    \item Em um modelo com $\ln(y)$, o coeficiente de uma indicadora é 0,20. Qual a diferença percentual?
+    \item Um ponto tem resíduo zero. Ele pode ser influente? Explique com um desenho.
+    \item Por que registros de vários meses da mesma loja reduzem artificialmente o erro-padrão?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 17 a 20.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Sintoma & Consequência & Tratamento\\\midrule
+    Curva nos resíduos & previsão errada & mudar a forma\\
+    Funil & margens erradas & modelo melhor, log, robusto\\
+    Ondas ou grupos & falsa precisão & tempo, agrupamento\\
+    Ponto influente & decisão frágil & conferir e mostrar com e sem\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Resíduo sem desenho é a melhor notícia.
+    \item Variável omitida não aparece em gráfico algum.
+    \item \textbf{Próxima aula:} área e funcionários contam quase a mesma história. O que acontece se as duas entram no modelo?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Um modelo de crédito erra em média zero, mas erra R\$ 200 para clientes de baixa renda e R\$ 20 mil para os de alta renda. O que a média zero esconde? Quem deve se preocupar?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Se um modelo erra mais com um grupo de pessoas, é um problema técnico ou ético?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{belfiore2015,levine2016}.
+\end{frame}
+
+\encerramento
+\end{document}

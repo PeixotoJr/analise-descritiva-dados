@@ -1,0 +1,335 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 31 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\input{comum/painel.tex}
+\dadosaula{31}{Design de Dashboards}{Design de dashboards}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Um painel que ninguém abre}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[thick] (0,0) rectangle (7,4.6);
+        \foreach \x/\y/\w/\h/\t/\c in {0.1/3.7/1.5/0.8/LOGO/yellow,1.7/3.7/2.4/0.8/{velocímetro}/red!30,4.2/3.7/1.3/0.8/{relógio}/green_ufc!30,5.6/3.7/1.3/0.8/{pizza 1}/gray!40,0.1/2.4/2/1.2/{barras 3D}/green_ufc!40,2.2/2.4/1.6/1.2/{pizza 2}/red!40,3.9/2.4/1.6/1.2/{mapa}/yellow!80,5.6/2.4/1.3/1.2/{pizza 3}/blue_theme!30,0.1/0.9/3.3/1.4/{tabela com 60 linhas}/gray!30,3.5/0.9/1.6/1.4/{RECEITA}/red!50,5.2/0.9/1.7/1.4/{radar}/green_ufc!50,0.1/0.1/6.8/0.7/{12 filtros}/blue_theme!40} {\fill[\c] (\x,\y) rectangle ++(\w,\h); \node[font=\tiny, align=center] at (\x+\w/2,\y+\h/2) {\t};}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Todos os dados estão aqui. Onde está a receita?
+        \item A diretora abriu uma vez. Hoje pede os números por mensagem.
+      \end{itemize}
+      \begin{block}{Pergunta da aula}
+        Como passar da \textbf{lista de gráficos} para uma tela que responde a perguntas?
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Explicar} o que é e o que não é um dashboard.
+    \item \textbf{Planejar} a tela a partir de perguntas.
+    \item \textbf{Organizar} visão geral, filtro e detalhe.
+    \item \textbf{Alinhar} blocos em uma grade, com hierarquia.
+    \item \textbf{Testar} um protótipo em papel com um usuário.
+  \end{enumerate}
+  \begin{block}{Projeto final, etapa 2}
+    Hoje cada grupo sai com um protótipo em papel, testado.
+  \end{block}
+\end{frame}
+
+\section{Layout}
+\begin{frame}{O que é um dashboard}
+  \small Uma tela que reúne as informações mais importantes para um objetivo, de modo que se possa acompanhá-las de relance \cite{few2006}.
+  \begin{center}\footnotesize
+    \begin{tabular}{llll}
+      \toprule & Relatório & Dashboard & Apresentação\\\midrule
+      \textbf{Uso} & ler com calma & acompanhar sempre & decidir uma vez\\
+      \textbf{Quem conduz} & o leitor & o leitor & quem apresenta\\
+      \textbf{Texto} & muito & pouco & médio\\
+      \textbf{Dados} & fixos & atualizados & fixos\\
+      \textbf{Pergunta} & ``por quê?'' & ``como estamos?'' & ``o que fazer?''\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Se os dados não mudam ou ninguém volta a olhar, faça um relatório.
+    \item O dashboard aponta \textbf{onde} investigar. Raramente explica o porquê.
+  \end{itemize}
+  \gestor{antes de pedir um painel, diga em que reunião ele será usado.}
+\end{frame}
+
+\begin{frame}{Visão geral, filtro, detalhe}
+  \small Princípio clássico de Shneiderman \cite{shneiderman1996}: primeiro o todo, depois aproximar e filtrar, e o detalhe só quando pedido.
+  \begin{center}
+    \begin{tikzpicture}[every node/.append style={align=center}]
+      \node[cr, text width=3.3cm, minimum height=1.7cm] (a) at (0,0) {\textbf{1. Visão geral}\\\scriptsize Estamos bem?\\3 a 5 cartões com meta}; \node[cx, text width=3.3cm, minimum height=1.7cm] (b) at (4.6,0) {\textbf{2. Tendência e comparação}\\\scriptsize Desde quando? Onde?\\linha e barras}; \node[cx, text width=3.3cm, minimum height=1.7cm] (c) at (9.2,0) {\textbf{3. Detalhe}\\\scriptsize Quais casos?\\tabela filtrada};
+      \draw[seta] (a)--(b); \draw[seta] (b)--(c);
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item De cima para baixo, da pergunta mais ampla para a mais específica.
+    \item Cada nível responde à dúvida que o anterior \textbf{provoca}.
+    \item A maioria dos acessos deve terminar no nível 1. Se está tudo bem, a pessoa fecha a tela.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A grade}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \foreach \i in {0,...,11} \fill[red!10] (\i*0.62,0) rectangle ++(0.54,4.7);
+        \bloco{0}{4.1}{7.36}{0.55}{\textbf{Entregas da Rede Aroeira, 2025} \quad filtros: período, canal}
+        \cartao{0}{2.9}{1.78}{Atraso}{10,7\%}{meta 8\%}{red} \cartao{1.86}{2.9}{1.78}{Até 7 dias}{89,3\%}{meta 90\%}{gray} \cartao{3.72}{2.9}{1.78}{Pedidos}{3.000}{amostra}{gray} \cartao{5.58}{2.9}{1.78}{Ticket}{R\$ 877}{meta 900}{gray}
+        \bloco{0}{1.25}{4.26}{1.55}{linha: atraso por mês e canal} \bloco{4.34}{1.25}{3.02}{1.55}{barras: atraso por canal}
+        \bloco{0}{0}{7.36}{1.15}{tabela: pedidos atrasados, após o filtro}
+      \end{tikzpicture}
+
+      {\scriptsize Grade de 12 colunas (faixas ao fundo).}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item Divida a tela em \textbf{12 colunas}: cabem 2, 3, 4 ou 6 blocos iguais.
+        \item Bordas alinhadas e espaços iguais. O olho percebe pequenos desvios.
+        \item \textbf{Tamanho é importância.} O maior bloco responde à pergunta principal.
+        \item Canto superior esquerdo: o mais importante.
+        \item Espaço vazio separa melhor que moldura.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: da pergunta ao bloco}
+  \small Painel da gerente de operações. Uso: reunião de segunda, 15 minutos.
+  \begin{center}\footnotesize
+    \begin{tabular}{llll}
+      \toprule Pergunta & Indicador & Bloco & Posição\\\midrule
+      \uncover<1->{Estamos cumprindo o prazo? & taxa de atraso e meta & cartão & alto, esquerda}\\
+      \uncover<2->{Está melhorando? & taxa por mês & linha & meio, esquerda, maior}\\
+      \uncover<3->{Onde está o problema? & taxa por canal, com $n$ & barras & meio, direita}\\
+      \uncover<4->{Que pedidos olhar hoje? & lista dos atrasados & tabela & embaixo}\\
+      \uncover<5->{\textcolor{gray}{Qual a receita total?} & \textcolor{gray}{---} & \textcolor{gray}{sai do painel} & \textcolor{gray}{outra reunião}}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Quatro perguntas, quatro blocos. A receita é importante, mas não para \textbf{esta} decisão. Cortar é a parte difícil do projeto.
+  \end{block}
+  \gestor{todo bloco precisa de uma pergunta e de alguém que a faça.}}
+\end{frame}
+
+\begin{frame}{Densidade e fôlego}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Cheio demais}
+        \begin{itemize}
+          \item Rolagem para achar o principal.
+          \item Letras menores que as do celular.
+          \item Dois blocos com a mesma informação.
+          \item Três paletas de cores.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Vazio demais}
+        \begin{itemize}
+          \item Um número enorme sem referência.
+          \item Velocímetro que ocupa meia tela.
+          \item Cinco cliques para comparar dois canais.
+          \item Imagem decorativa.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item Ponto de partida: \textbf{uma tela}, 3 a 5 cartões, 2 ou 3 gráficos, no máximo 4 filtros.
+    \item Quem usa todo dia aguenta mais densidade do que quem abre uma vez por mês.
+    \item No celular os blocos empilham. A ordem de leitura precisa sobreviver.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Textos que o painel precisa ter}
+  \centering\footnotesize
+  \begin{tabular}{ll}
+    \toprule Elemento & Exemplo\\\midrule
+    \textbf{Título com escopo} & Entregas da Rede Aroeira, jan. a dez. 2025\\
+    \textbf{Título do bloco} (pergunta ou assunto) & Onde o atraso é maior?\\
+    \textbf{Data de atualização} & Dados até 31/12/2025\\
+    \textbf{Definição curta} & Atraso: entregue após o prazo prometido\\
+    \textbf{Fonte e contato} & Sistema de pedidos; dúvidas: operações\\
+    \textbf{Aviso de limite} & Grupos com menos de 30 pedidos são instáveis\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{alertblock}{Título que afirma, em painel, envelhece}
+    Os dados mudam e o título não. ``O aplicativo atrasa mais'' pode ficar falso amanhã. Em painel vivo, use \textbf{pergunta}; na apresentação, use \textbf{afirmação}.
+  \end{alertblock}
+  \gestor{painel sem data de atualização é boato bem diagramado.}
+\end{frame}
+
+\section{Protótipo}
+\begin{frame}{Papel antes da ferramenta}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Desenhar leva 10 minutos. Refazer na ferramenta leva horas.
+        \item No papel, todos opinam sobre o \textbf{conteúdo}. Na tela, opinam sobre a cor.
+        \item Ninguém tem pena de jogar um rascunho fora.
+      \end{itemize}
+      \begin{block}{O que desenhar}
+        Caixas, títulos, \textbf{valores plausíveis} e o que acontece ao clicar. Nada de ``gráfico aqui''.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Teste com usuário, em cinco passos}
+        \begin{enumerate}
+          \item Mostre por \textbf{5 segundos} e esconda: ``sobre o que é?''
+          \item Dê uma \textbf{tarefa}: ``que canal preocupa?''
+          \item Peça que pense em voz alta.
+          \item \textbf{Fique calado.} Não explique.
+          \item Anote onde a pessoa parou.
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \simplebox{\small Se você precisou explicar, o painel falhou, e não o usuário.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: consertar o painel}
+  \centering
+  \begin{tikzpicture}
+    \draw[gray] (0,0) rectangle (13,4.5);
+    \bloco{0.1}{3.95}{9.3}{0.45}{\textbf{Entregas, 2025} \ dados até 31/12} \bloco{9.5}{3.95}{3.4}{0.45}{filtros: período | canal}
+    \uncover<2->{\cartao{0.1}{2.75}{3.1}{Taxa de atraso}{10,7\%}{meta 8\%: acima}{red} \cartao{3.35}{2.75}{3.05}{Entregues em até 7 dias}{89,3\%}{meta 90\%: perto}{gray} \cartao{6.55}{2.75}{3.05}{Pedidos}{3.000}{amostra de 2025}{gray} \cartao{9.75}{2.75}{3.15}{Satisfação 4 ou 5}{58,8\%}{meta 65\%}{red}}
+    \uncover<3->{\bloco{0.1}{1.1}{7.7}{1.55}{Está melhorando? \ linha: taxa mensal, com a meta tracejada} \bloco{7.9}{1.1}{5}{1.55}{Onde é maior?\\App 21\% \ Site 14\% \ Loja 5\%}}
+    \uncover<4->{\bloco{0.1}{0.1}{12.8}{0.9}{Que pedidos olhar? \ tabela filtrada, com os mais antigos primeiro}}
+  \end{tikzpicture}
+  \par\raggedright\small
+  \begin{enumerate}
+    \item<1-> \textbf{Título e filtros} no alto. Logotipo pequeno ou nenhum.
+    \item<2-> \textbf{Cartões} com meta. Saem velocímetro, relógio e pizzas.
+    \item<3-> \textbf{Tendência} maior que a comparação, porque a reunião é semanal.
+    \item<4-> \textbf{Detalhe} por último. De 12 blocos, ficaram 7.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Abrir a ferramenta antes de escrever as perguntas.
+      \item Um painel para todos os públicos.
+      \item Imitar o painel do carro ou do avião.
+      \item Escalas diferentes em gráficos vizinhos do mesmo indicador.
+      \item Filtro sem indicar o que está filtrado.
+      \item Aceitar todo pedido de ``só mais um número''.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Pediram mais um bloco? Pergunte qual sai.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Projeto, etapa 2: protótipo (30 min)}
+  \small No mesmo grupo da etapa 1.
+  \begin{enumerate}
+    \item Escrevam de três a cinco perguntas do usuário, em ordem de importância.
+    \item Para cada uma: indicador, bloco e posição (tabela do Exemplo 1).
+    \item Desenhem a tela em papel, com títulos e valores plausíveis.
+    \item Façam o teste de cinco passos com alguém de \textbf{outro} grupo.
+    \item Marquem três correções, por prioridade, e redesenhem.
+  \end{enumerate}
+  \begin{block}{Entrega}
+    Foto das duas versões, a tarefa dada ao usuário e o que ele não encontrou.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 31: montar a tela}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+import streamlit as st
+
+st.set_page_config(layout="wide")
+st.title("Entregas da Rede Aroeira, 2025")
+
+# nível 1: visão geral
+a, b, c = st.columns(3)
+a.metric("Taxa de atraso", "10,7%",
+         "2,7 p.p. acima da meta",
+         delta_color="inverse")
+
+# nível 2: tendência maior que comparação
+esq, dir_ = st.columns([2, 1])
+esq.plotly_chart(linha)
+dir_.plotly_chart(barras)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab31\_layout}.
+          \item Mova os blocos na grade.
+          \item Cronometre: o colega acha a resposta?
+          \item Troque o público e refaça.
+          \item Rode o app da unidade, se tiver Python instalado.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Relatório, dashboard ou apresentação: (a) pedir verba ao conselho; (b) acompanhar a fila do SAC; (c) registrar a metodologia da pesquisa?
+    \item Em uma grade de 12 colunas, quantas ocupa cada um de 4 cartões iguais? E um gráfico com o dobro da largura do vizinho?
+    \item Ponha em ordem de tela: lista de atrasados, taxa de atraso, atraso por mês.
+    \item Por que não usar ``Vendas em alta!'' como título em um painel vivo?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 26 e 27, e a etapa 2 do projeto.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Perguntas primeiro}
+        Cada bloco responde a uma.
+      \end{block}
+      \begin{block}{Três níveis}
+        Visão geral, tendência e comparação, detalhe.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Grade}
+        Alinhamento, tamanho e espaço criam hierarquia.
+      \end{block}
+      \begin{block}{Papel e teste}
+        Errar barato, com um usuário calado à frente.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} da folha para a tela. Tragam o computador e uma conta Google.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    O que o seu usuário de teste não encontrou? O que você vai mudar por causa disso?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem escolhe os blocos escolhe o que a empresa vê. O que ficou de fora do seu painel, e quem perde com isso?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{few2006,shneiderman1996,knaflic2015}.
+\end{frame}
+
+\encerramento
+\end{document}

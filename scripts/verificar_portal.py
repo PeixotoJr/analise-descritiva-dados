@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 # Endereço novo entra aqui depois de alguém abrir o link e conferir.
-EXTERNOS = {"colab.research.google.com", "docs.cloud.google.com", "ai.google.dev"}
+EXTERNOS = {"colab.research.google.com", "docs.cloud.google.com", "ai.google.dev", "creativecommons.org"}
 
 
 class Leitor(HTMLParser):

@@ -1,0 +1,351 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 11 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{11}{Variância, Desvio-Padrão e Coeficiente de Variação}{Medidas de dispersão}{Unidade II}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Mesma média, noites diferentes}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ymin=0, ymax=80, xmin=0.7, xmax=5.3, xtick={1,...,5}, xlabel={Semana}, ylabel={Vendas (R\$ mil)}, legend pos=south west]
+          \addplot[blue_theme, very thick, mark=*] coordinates {(1,48)(2,50)(3,50)(4,51)(5,51)};
+          \addplot[red, very thick, mark=square*] coordinates {(1,50)(2,30)(3,70)(4,40)(5,60)};
+          \addplot[green_ufc, dashed] coordinates {(0.7,50)(5.3,50)};
+          \legend{Loja A, Loja B}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small As duas lojas vendem, em média, \textbf{R\$ 50 mil por semana}.
+      \begin{alertblock}{Relatório da diretoria}
+        ``Desempenho idêntico.''
+      \end{alertblock}
+      \begin{itemize}
+        \item O aluguel vence toda sexta e custa R\$ 35 mil.
+        \item Que loja precisa de mais capital de giro?
+        \item Em qual delas a meta da próxima semana é mais previsível?
+      \end{itemize}
+      {\scriptsize Exemplo didático.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Calcular} variância e desvio-padrão em seis passos.
+    \item \textbf{Explicar} por que se eleva ao quadrado e por que se divide por $n-1$.
+    \item \textbf{Comparar} dispersões com o coeficiente de variação.
+    \item \textbf{Usar} a regra empírica e saber quando ela falha.
+    \item \textbf{Traduzir} dispersão em risco para o negócio.
+  \end{enumerate}
+\end{frame}
+
+\section{Construir}
+\begin{frame}{A ideia: distância típica até a média}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[x=0.085cm, y=0.62cm]
+        \draw[green_ufc, dashed, very thick] (50,-0.4)--(50,5.4) node[above, font=\scriptsize] {média 50};
+        \foreach \y/\v/\d in {5/50/0,4/30/-20,3/70/+20,2/40/-10,1/60/+10} {\draw[red, thick] (50,\y)--(\v,\y); \fill[blue_theme] (\v,\y) circle (2.5pt); \node[font=\scriptsize] at (84,\y) {$\d$};}
+        \node[font=\scriptsize] at (84,5.8) {desvio}; \draw[seta] (22,0)--(80,0); \foreach \x in {30,50,70} \node[font=\tiny] at (\x,-0.7) {\x};
+      \end{tikzpicture}
+
+      {\scriptsize Loja B}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Desvio:} $x_i - \bar x$.
+        \item Somar os desvios não serve: $-20+20-10+10+0 = 0$. \textbf{Sempre} dá zero (aula 9).
+        \item Saída: elevar ao quadrado. Desvios grandes pesam mais.
+        \item No fim, tire a raiz para voltar à unidade original.
+      \end{itemize}
+      \begin{block}{Desvio-padrão}
+        Aproximadamente, a distância típica entre um valor e a média.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{As fórmulas}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{População inteira}
+        \[ \sigma^2 = \frac{\sum (x_i-\mu)^2}{N} \qquad \sigma = \sqrt{\sigma^2} \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Amostra (o caso usual)}
+        \[ s^2 = \frac{\sum (x_i-\bar x)^2}{n-1} \qquad s = \sqrt{s^2} \]
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule & Variância & Desvio-padrão\\\midrule
+    Unidade & ao quadrado: (R\$ mil)$^2$ & a mesma dos dados: R\$ mil\\
+    Interpretação direta & não & sim\\
+    Para que serve & somar riscos independentes & comunicar e comparar\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright
+  \begin{itemize}
+    \item $s = 0$ só quando todos os valores são iguais. Nunca é negativo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: loja B em seis passos}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \centering\small
+      \begin{tabular}{rrr}
+        \toprule $x_i$ & $x_i-\bar x$ & $(x_i-\bar x)^2$\\\midrule
+        50 & 0 & 0\\ 30 & $-20$ & 400\\ 70 & $+20$ & 400\\ 40 & $-10$ & 100\\ 60 & $+10$ & 100\\\midrule 250 & 0 & \textbf{1.000}\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \small
+      \begin{enumerate}
+        \item<1-> \textbf{Média:} $250/5 = 50$.
+        \item<2-> \textbf{Desvios:} confira que somam zero.
+        \item<3-> \textbf{Quadrados.}
+        \item<4-> \textbf{Soma:} 1.000.
+        \item<5-> \textbf{Dividir por $n-1$:} $s^2 = 1.000/4 = 250$.
+        \item<6-> \textbf{Raiz:} $s = \sqrt{250} = 15{,}8$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \uncover<7->{\vspace{0.2cm}
+  \begin{block}{Interpretação}
+    A venda semanal da loja B costuma ficar a uns R\$ 15,8 mil da média. Na A, a soma é 6, $s^2=1{,}5$ e $s=1{,}2$: R\$ 1,2 mil. O caixa de B precisa de uma folga muito maior.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{Por que dividir por $n-1$?}
+  \small População de três valores: 2, 4 e 6. Variância verdadeira: $\sigma^2 = (4+0+4)/3 = 2{,}67$.\\
+  Sorteie 2, com reposição. Há nove amostras possíveis:
+  \begin{center}
+    \begin{tabular}{lccrr}
+      \toprule Amostras & Quantas & $\sum(x-\bar x)^2$ & $\div\, n$ & $\div\,(n-1)$\\\midrule
+      (2,2) (4,4) (6,6) & 3 & 0 & 0 & 0\\ (2,4) (4,2) (4,6) (6,4) & 4 & 2 & 1 & 2\\ (2,6) (6,2) & 2 & 8 & 4 & 8\\\midrule
+      \multicolumn{3}{l}{\textbf{Média das nove}} & \textcolor{red}{\textbf{1,33}} & \textcolor{green_ufc}{\textbf{2,67}}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item A amostra mede desvios a partir da \textbf{sua própria} média, que está sempre no meio dela. Por isso subestima.
+    \item Dividir por $n-1$ corrige, em média. São os \textbf{graus de liberdade}: conhecidos $\bar x$ e $n-1$ desvios, o último é obrigatório.
+    \item Com $n$ grande, tanto faz. Com $n=5$, a diferença é de 25\% na variância.
+  \end{itemize}
+\end{frame}
+
+\section{Comparar}
+\begin{frame}{Coeficiente de variação}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \[ CV = \frac{s}{\bar x}\times100\% \]
+      \small
+      \begin{itemize}
+        \item Dispersão \textbf{relativa} ao tamanho típico.
+        \item Sem unidade: compara reais com dias.
+        \item Loja A: $1{,}2/50 = 2{,}4\%$.\\ Loja B: $15{,}8/50 = 31{,}6\%$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrrr}
+        \toprule Variável da base & Média & $s$ & $CV$\\\midrule
+        Prazo à distância (dias) & 5,9 & 2,2 & 38\%\\ Idade (anos) & 41,2 & 12,6 & 31\%\\ Renda (R\$) & 4.307 & 2.565 & 60\%\\ Valor do pedido (R\$) & 877 & 701 & 80\%\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.1cm}{\scriptsize Rede Aroeira, dados sintéticos.}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{alertblock}{Limitações}
+    Exige escala de \textbf{razão}: não faz sentido para °C. Com média perto de zero, explode. Não há corte universal de ``CV bom''.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: qual loja é mais arriscada?}
+  \small Receita mensal em 24 meses (R\$ mil):
+  \begin{center}
+    \begin{tabular}{lrrr}
+      \toprule Loja & Média & $s$ & $CV$\\\midrule
+      L01 (maior) & 606,4 & 114,6 & 18,9\%\\ L02 (menor) & 337,8 & 70,0 & 20,7\%\\ L07 & 342,5 & 90,5 & 26,4\%\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item<1-> \textbf{Pelo desvio-padrão,} L01 parece a mais instável: R\$ 114,6 mil.
+    \item<2-> \textbf{Pelo CV,} é a \textbf{menos} instável das três: 18,9\% da própria média.
+    \item<3-> \textbf{L02 e L07} vendem quase o mesmo, mas L07 oscila bem mais.
+  \end{enumerate}
+  \uncover<3->{%
+  \begin{block}{Interpretação}
+    Para o caixa \textbf{da rede}, use o desvio em reais. Para comparar \textbf{gestões}, o CV.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{De onde vem a variação?}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.7cm, ybar, bar width=11pt, ymin=0, ymax=32, enlarge x limits=0.25, symbolic x coords={L01,L02,L07}, xtick=data, ylabel={CV (\%)}, nodes near coords, every node near coord/.append style={font=\tiny}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}, area legend]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(L01,18.9)(L02,20.7)(L07,26.4)};
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(L01,8.6)(L02,14.6)(L07,16.9)};
+          \legend{24 meses, sem nov. e dez.}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Sem novembro e dezembro, o CV de L01 cai de 18,9\% para 8,6\%.
+        \item A maior parte da oscilação de L01 é \textbf{sazonal}: tem data marcada.
+        \item L07 continua a mais instável.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{variação previsível se resolve com \textbf{planejamento}; a imprevisível, com \textbf{folga}: estoque, caixa, equipe. Separe as duas antes de agir.}
+\end{frame}
+
+\section{Regras}
+\begin{frame}{Quantos ficam perto da média?}
+  \centering\footnotesize
+  \begin{tabular}{lrrr}
+    \toprule Distância até a média & $\pm1s$ & $\pm2s$ & $\pm3s$\\\midrule
+    \textbf{Regra empírica} (forma normal) & 68\% & 95\% & 99,7\%\\
+    \textbf{Chebyshev} (qualquer forma): ao menos & 0\% & 75\% & 88,9\%\\\midrule
+    Idade: quase simétrica & 66,5\% & 97,5\% & 99,7\%\\
+    Renda: cauda à direita & \textcolor{red}{78,7\%} & 95,4\% & \textcolor{red}{98,5\%}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright
+  \begin{itemize}
+    \item A idade segue de perto a regra empírica. A renda, não: junta mais gente perto da média \textbf{e} mais gente muito longe.
+    \item \textbf{Chebyshev:} ao menos $1-1/k^2$ dos dados ficam a até $k$ desvios-padrão. É conservador, mas nunca falha.
+  \end{itemize}
+  \begin{alertblock}{Na renda, os lados não são iguais}
+    $\bar x - 2s = 4.307-5.130 < 0$: impossível. Todos os 4,6\% de fora estão \textbf{acima}. Prefira percentis.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Dispersão é risco. E é custo}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Área & O que varia & O que a variação custa\\\midrule
+    Estoque & demanda diária & unidades paradas ou venda perdida (aula 4)\\
+    Finanças & receita mensal & capital de giro, juros\\
+    Operações & tempo de entrega & promessas mais longas (aula 10)\\
+    Pessoas & fluxo de clientes & equipe ociosa ou fila\\
+    Energia & consumo da loja & contrato de demanda mal dimensionado\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Reduzir a variação pode valer mais do que melhorar a média: com $s$ menor, a mesma média permite prometer menos dias.
+    \item Nem toda variação é ruim: uma promoção que nunca varia talvez não funcione.
+  \end{itemize}
+  \gestor{ao pedir ``a média'', peça junto ``e quanto costuma variar''.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Comparar desvios-padrão de grupos com médias muito diferentes.
+      \item Apresentar variância ao público: ``R\$ ao quadrado'' não diz nada.
+      \item Aplicar 68--95--99,7 sem olhar a forma.
+      \item Calcular CV de temperatura, lucro ou nota.
+      \item Trocar as funções: no Excel, \texttt{DESVPAD.A} usa $n-1$ e \texttt{DESVPAD.P}, $n$. O NumPy usa $n$ por padrão; o pandas, $n-1$.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Um único extremo infla $s$ muito mais que o $IQR$. Se os dois discordam, procure o extremo.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Dois fornecedores, prazo em dias: \textbf{X:} 8, 9, 10, 11, 12 \quad \textbf{Y:} 4, 7, 9, 12, 13.
+  \begin{enumerate}
+    \item Calcule média, $s$ e CV de cada um, em seis passos.
+    \item Se o prazo máximo tolerado é 12 dias, qual você escolhe?
+    \item Y cobra 5\% menos. Que informação falta para decidir?
+    \item Que valor mais pesa no $s$ de Y? Troque-o por 10 e recalcule.
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    A recomendação cita média \textbf{e} variação, e diz para que situação ela vale.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 11: o preço da incerteza}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+b = pd.Series([50, 30, 70, 40, 60])
+b.var(), b.std()        # pandas: divide por n-1
+np.std(b)               # NumPy: divide por n
+np.std(b, ddof=1)       # agora igual ao pandas
+
+r = lojas.groupby("loja")["receita_mil"]
+t = r.agg(["mean", "std"])
+t["cv"] = t["std"] / t["mean"] * 100
+t.sort_values("cv")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab11\_dispersao}.
+          \item Mova pontos e veja cada desvio.
+          \item Compare as 12 lojas por $s$ e por CV, com e sem fim de ano.
+          \item Teste $n$ contra $n-1$ por simulação.
+          \item Calcule a folga de caixa de cada loja.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Calcule $s^2$ e $s$ de 3, 5, 7, 9.
+    \item Se todos os salários subirem R\$ 200, o que ocorre com a média, o $s$ e o CV? E se subirem 10\%?
+    \item O produto P vende em média 200 com $s=30$; o Q, 20 com $s=8$. Qual tem demanda mais previsível?
+    \item Pela desigualdade de Chebyshev, que fração mínima fica a até 4 desvios-padrão da média?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade II, questões 18 a 22.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Medida & Responde & Cuidado\\\midrule
+    Desvio-padrão & quanto costuma variar, na unidade original & sensível a extremos\\
+    Variância & etapa de cálculo & unidade ao quadrado\\
+    CV & quanto varia em relação ao tamanho & só escala de razão\\
+    $IQR$ & largura da metade central & ignora as pontas\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Centro sem dispersão engana.
+    \item Separe a variação previsível da imprevisível.
+    \item \textbf{Próxima aula:} quatro conjuntos com a mesma média, o mesmo $s$ e a mesma correlação. Um deles é uma curva. Falta olhar a \textbf{forma}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda com uma conta e uma frase}
+    A loja P tem média 400 e $s=60$; a Q, média 100 e $s=25$ (R\$ mil por mês). O diretor diz que P é ``mais instável''. Você concorda?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem absorve a variação na sua empresa: o caixa, o estoque, o cliente ou o trabalhador com escala incerta?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{levine2016,martins2012}.
+\end{frame}
+
+\encerramento
+\end{document}

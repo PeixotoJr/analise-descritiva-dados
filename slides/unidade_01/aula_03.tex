@@ -1,0 +1,394 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 03 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{03}{Probabilidade I: Eventos, Tabelas e Condicionais}{Probabilidade I}{Unidade I}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Trocar a transportadora do aplicativo?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small Na aula 1 vimos que 21,4\% dos pedidos do aplicativo atrasam. Agora o gerente de logística afirma:
+      \begin{alertblock}{``O problema não é o aplicativo''}
+        De cada 100 pedidos atrasados, só 34 vieram do aplicativo.
+      \end{alertblock}
+      \begin{itemize}
+        \item Os dois números estão \textbf{corretos}.
+        \item Eles respondem à mesma pergunta?
+        \item Qual deles ajuda a decidir?
+      \end{itemize}
+      \sint
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.2cm, ybar, bar width=30pt, ymin=0, ymax=42, enlarge x limits=0.6, symbolic x coords={A,B},
+          xtick=data, xticklabels={dos pedidos do\\aplicativo atrasam, dos atrasados são\\do aplicativo}, xticklabel style={align=center, font=\tiny}, ylabel={\%},
+          nodes near coords={\pgfmathprintnumber[use comma, fixed, precision=1]{\pgfplotspointmeta}\%}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(A,21.4)(B,34.4)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Descrever} experimento, espaço amostral e evento em um problema de negócio.
+    \item \textbf{Calcular} probabilidades simples, conjuntas e condicionais em uma tabela.
+    \item \textbf{Aplicar} as regras do complemento, da soma e do produto.
+    \item \textbf{Verificar} se dois eventos são independentes.
+    \item \textbf{Distinguir} $P(A\mid B)$ de $P(B\mid A)$.
+  \end{enumerate}
+\end{frame}
+
+\section{Base}
+\begin{frame}{Por que probabilidade em análise de dados?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{O que é}
+        \small Um número entre 0 e 1 que mede a chance de algo ocorrer.
+      \end{block}
+      \begin{block}{Por que existe}
+        \small Decidimos \textbf{antes} de saber o resultado: estoque, crédito, escala de pessoal.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Três origens}
+        \small
+        \begin{itemize}
+          \item \textbf{Clássica:} casos igualmente prováveis, como um sorteio.
+          \item \textbf{Frequentista:} proporção observada em muitos casos.
+          \item \textbf{Subjetiva:} julgamento informado, quando não há histórico.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \gestor{pergunte de onde veio a probabilidade. ``70\% de chance'' com base em mil casos não vale o mesmo que em uma opinião.}
+\end{frame}
+
+\begin{frame}{Vocabulário essencial}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[blue_theme, thick, fill=white] (0,0) rectangle (6,3.6);
+        \node[font=\scriptsize, blue_theme, anchor=north west] at (0.05,3.55) {$\Omega$: 3.000 pedidos};
+        \fill[blue_theme, opacity=0.35] (2.2,1.6) circle (1.25); \fill[red, opacity=0.35] (3.7,1.6) circle (1.05);
+        \node[font=\scriptsize, align=center] at (1.7,1.6) {só App\\405}; \node[font=\scriptsize] at (3.05,1.6) {110}; \node[font=\scriptsize, align=center] at (4.05,1.6) {só atraso\\210};
+        \node[font=\scriptsize] at (5.2,0.35) {2.275};
+        \node[font=\scriptsize, blue_theme] at (1.9,0.15) {$A$: aplicativo}; \node[font=\scriptsize, red] at (4.6,2.85) {$T$: atrasou};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Experimento:} escolher um pedido de 2025 ao acaso.
+        \item \textbf{Espaço amostral} ($\Omega$): todos os resultados possíveis.
+        \item \textbf{Evento:} um conjunto de resultados. $A$ = ``é do aplicativo''; $T$ = ``atrasou''.
+        \item \textbf{Interseção} $A\cap T$: aplicativo \textbf{e} atrasou.
+        \item \textbf{União} $A\cup T$: aplicativo \textbf{ou} atrasou, ou ambos.
+        \item \textbf{Complemento} $\bar{T}$: não atrasou.
+        \item $P(T) = 320/3.000 = 0{,}107$
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quantas observações bastam para confiar?}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmode=log, xmin=5, xmax=2000, ymin=0, ymax=0.45, xlabel={Pedidos observados (escala log)}, ylabel={Proporção de atrasos}, yticklabel style={/pgf/number format/.cd, use comma, fixed}, xtick={5,20,100,500,2000}, xticklabels={5,20,100,500,2000}]
+          \addplot[blue_theme, thick, mark=*, mark size=1.4pt] coordinates {(5,.4)(10,.2)(20,.1)(40,.125)(80,.1)(150,.087)(300,.077)(500,.1)(800,.111)(1200,.11)(1600,.111)(2000,.118)};
+          \addplot[green_ufc, dashed, thick] coordinates {(5,.1067)(2000,.1067)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Lei dos Grandes Números:} com mais observações, a proporção tende a ficar perto da probabilidade.
+        \item Com 5 pedidos, a simulação deu 40\%.
+        \item Com 2.000, 11,8\%. O valor verdadeiro usado foi 10,7\%.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \alertbox{\small A lei fala do \textbf{longo prazo}. Ela não diz que, após cinco atrasos seguidos, o próximo pedido ``tem de'' chegar no prazo.}
+\end{frame}
+
+\section{Regras}
+\begin{frame}{A tabela que resolve quase tudo}
+  \centering\small
+  \begin{tabular}{lrrr}
+    \toprule Canal & Atrasou ($T$) & No prazo ($\bar T$) & Total\\\midrule
+    Aplicativo ($A$) & \cellcolor{red!20}110 & 405 & \textbf{515}\\
+    Site ($S$) & 122 & 759 & \textbf{881}\\
+    Loja ($L$) & 88 & 1.516 & \textbf{1.604}\\\midrule
+    Total & \textbf{320} & \textbf{2.680} & \textbf{3.000}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Marginal} (bordas): $P(A) = 515/3.000 = 0{,}172$.
+    \item \textbf{Conjunta} (miolo): $P(A\cap T) = 110/3.000 = 0{,}037$.
+    \item \textbf{Condicional} (uma linha ou coluna): muda o denominador. Já vamos a ela.
+  \end{itemize}
+  \simplebox{\small Antes de aplicar fórmula, monte a tabela e pergunte: \textbf{qual é o denominador?}}
+\end{frame}
+
+\begin{frame}{Complemento e soma}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Complemento: ``não ocorrer''}
+        \[ P(\bar T) = 1 - P(T) \]
+        \small $1 - 0{,}107 = 0{,}893$: 89,3\% no prazo.
+
+        \vspace{0.1cm}\textbf{Quando usar:} se o contrário é mais fácil de contar, como em ``pelo menos um''.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Soma: ``um ou outro''}
+        \[ P(A\cup T) = P(A)+P(T)-P(A\cap T) \]
+        \small $(515+320-110)/3.000 = 0{,}242$
+
+        \vspace{0.1cm}\textbf{Por que subtrair:} os 110 foram contados duas vezes.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{alertblock}{Mutuamente exclusivos}
+    \small Pedido do site não é da loja: interseção vazia, basta somar. $P(S\cup L) = (881+1.604)/3.000 = 0{,}828$.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Probabilidade condicional}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \[ P(T\mid A) = \frac{P(T\cap A)}{P(A)} = \frac{110}{515} = 0{,}214 \]
+      \small Lê-se: probabilidade de atrasar, \textbf{sabendo que} o pedido é do aplicativo.
+      \begin{itemize}
+        \item O que vem depois da barra vira o novo universo.
+        \item Sem saber o canal: 10,7\%. Sabendo que é do aplicativo: 21,4\%, o dobro.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, xbar, bar width=11pt, xmin=0, xmax=27, symbolic y coords={Loja,Site,Aplicativo}, ytick=data, enlarge y limits=0.3, xlabel={Atrasos por 100 pedidos}, nodes near coords={\pgfmathprintnumber[use comma, fixed, precision=1]{\pgfplotspointmeta}}, every node near coord/.append style={font=\scriptsize}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(5.5,Loja)(13.8,Site)(21.4,Aplicativo)};
+          \draw[red, dashed, thick] (axis cs:10.7,Loja) -- (axis cs:10.7,Aplicativo);
+        \end{axis}
+      \end{tikzpicture}
+
+      {\scriptsize Linha tracejada: taxa geral, 10,7.}
+    \end{column}
+  \end{columns}
+  \gestor{condicionar é segmentar. A taxa geral esconde canais muito diferentes.}
+\end{frame}
+
+\begin{frame}{$P(T\mid A)$ não é $P(A\mid T)$}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Dos pedidos do aplicativo\dots}
+        \[ P(T\mid A) = \frac{110}{515} = 21{,}4\% \]
+        \small Mede \textbf{a falha do canal}. Útil para decidir se o processo do aplicativo precisa mudar.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Dos pedidos atrasados\dots}
+        \[ P(A\mid T) = \frac{110}{320} = 34{,}4\% \]
+        \small Mede \textbf{a composição dos atrasos}. Útil para dividir a equipe de atendimento.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item O aplicativo tem só 17,2\% dos pedidos, mas 34,4\% dos atrasos: está \textbf{sobrerrepresentado}.
+    \item O argumento do gerente, bem lido, reforça a preocupação com o aplicativo.
+    \item[] {\footnotesize Outro caso: a maioria dos executivos usa celular, mas a maioria de quem usa celular não é executiva.}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Regra do produto e árvore}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \begin{tikzpicture}[grow=right, level distance=2.9cm, level 1/.style={sibling distance=1.45cm}, level 2/.style={sibling distance=0.72cm}, edge from parent/.style={draw=blue_theme, thick}, every node/.style={font=\scriptsize}]
+        \node[cx] {Pedido}
+          child {node[cx] {Loja} child {node {no prazo: $0{,}505$}} child {node {atraso: $0{,}029$}} edge from parent node[below, sloped] {$0{,}535$}}
+          child {node[cx] {Site} child {node {no prazo: $0{,}253$}} child {node {atraso: $0{,}041$}} edge from parent node[above, sloped] {$0{,}294$}}
+          child {node[cx] {App} child {node {no prazo: $0{,}135$}} child {node[red] {\textbf{atraso: $0{,}037$}} edge from parent node[above, sloped, red] {$0{,}214$}} edge from parent node[above, sloped] {$0{,}172$}};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \[ P(A\cap T) = P(A)\cdot P(T\mid A) \]
+      \[ 0{,}172 \times 0{,}214 = 0{,}037 \]
+      \begin{itemize}
+        \item No ramo, \textbf{multiplique}.
+        \item Entre ramos, \textbf{some}: $0{,}037+0{,}041+0{,}029 = 0{,}107$, a taxa geral.
+      \end{itemize}
+      Essa soma é a \textbf{probabilidade total}: uma média das taxas, com peso no tamanho de cada canal.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Independência}
+  \begin{block}{Definição}
+    $A$ e $T$ são independentes se saber de um não muda a chance do outro: $P(T\mid A) = P(T)$. Então, e só então, $P(A\cap T) = P(A)\cdot P(T)$.
+  \end{block}
+  \small
+  \textbf{Verificando canal e atraso:}
+  \begin{itemize}
+    \item Observado: $P(A\cap T) = 0{,}037$. \quad Se fossem independentes: $0{,}172\times0{,}107 = 0{,}018$.
+    \item O observado é o dobro do esperado. Canal e atraso estão \textbf{associados}.
+  \end{itemize}
+  \begin{alertblock}{Dois cuidados}
+    \small Associado não quer dizer causado: o aplicativo pode atender bairros distantes. E, em amostras, a igualdade quase nunca é exata: diferença pequena pode ser acaso.
+  \end{alertblock}
+\end{frame}
+
+\section{Exemplos}
+\begin{frame}{Exemplo resolvido 1: pelo menos um atraso}
+  \small Um cliente fará \textbf{3 pedidos} pelo aplicativo. Qual a chance de haver algum atraso?
+  \begin{enumerate}
+    \item<1-> \textbf{Contrário mais fácil:} nenhum atraso em três pedidos.
+    \item<2-> \textbf{Chance de cada um chegar no prazo:} $1-0{,}214 = 0{,}786$.
+    \item<3-> \textbf{Três no prazo,} supondo independência: $0{,}786^3 = 0{,}486$.
+    \item<4-> \textbf{Pelo menos um atraso:} $1-0{,}486 = 0{,}514$.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Um risco de ``só'' 21\% por pedido, em três compras, deixa mais da metade desses clientes com algum atraso.
+  \end{block}
+  \begin{alertblock}{O pressuposto}
+    Se ele mora em área mal atendida, os pedidos \textbf{não} são independentes: a conta não vale.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: decidir com condicionais}
+  \small Há verba para trocar a transportadora de \textbf{um} canal. A troca reduziria os atrasos daquele canal pela metade. Qual escolher?
+  \begin{center}
+    \begin{tabular}{lrrrr}
+      \toprule Canal & Taxa & Atrasos hoje & Atrasos evitados & Evitados por 100 pedidos\\\midrule
+      Aplicativo & 21,4\% & 110 & 55 & \textbf{10,7}\\
+      Site & 13,8\% & 122 & \textbf{61} & 6,9\\
+      Loja & 5,5\% & 88 & 44 & 2,7\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Se o custo é \textbf{fixo por canal}, o site evita mais atrasos.
+    \item Se o custo é \textbf{por pedido}, o aplicativo rende mais por real gasto.
+  \end{itemize}
+  \begin{block}{Lição}
+    A probabilidade não escolheu sozinha: faltava saber \textbf{como o custo é cobrado}.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \small
+    \begin{itemize}
+      \item Trocar $P(A\mid B)$ por $P(B\mid A)$.
+      \item Somar probabilidades de eventos que podem ocorrer juntos sem descontar a interseção.
+      \item Multiplicar probabilidades sem checar a independência.
+      \item Achar que ``está na hora'' de um resultado ocorrer: é a falácia do jogador.
+      \item Confundir mutuamente exclusivos com independentes. Se um impede o outro, eles são \textbf{muito} dependentes.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Dica de escrita: complete a frase ``dos \underline{\hspace{1.5cm}}, tantos \% são \underline{\hspace{1.5cm}}''. O que vem depois de ``dos'' é o denominador.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (10 min)}
+  \small Satisfação e cancelamento na base de clientes:
+  \begin{center}
+    \begin{tabular}{lrrr}
+      \toprule Nota & Cancelou & Ficou & Total\\\midrule
+      1 ou 2 & 62 & 82 & 144\\ 3 & 89 & 262 & 351\\ 4 ou 5 & 104 & 601 & 705\\\midrule Total & 255 & 945 & 1.200\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item Calcule a probabilidade de cancelar em cada faixa de nota.
+    \item Calcule a proporção de notas 4 ou 5 \textbf{entre quem cancelou}.
+    \item Um diretor diz: ``a maioria dos que cancelam está satisfeita, então satisfação não importa''. Responda com números.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 3: do acaso à regularidade}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+ped = pd.read_csv("pedidos.csv")
+
+# P(atraso | canal): normaliza por LINHA
+pd.crosstab(ped.canal, ped.atrasou,
+            normalize="index")
+
+# P(canal | atraso): normaliza por COLUNA
+pd.crosstab(ped.canal, ped.atrasou,
+            normalize="columns")
+\end{lstlisting}
+      \small Uma palavra muda, e a pergunta é outra.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab03\_probabilidade}.
+          \item Simule pedidos com probabilidade ajustável.
+          \item A partir de quantos pedidos a proporção estabiliza?
+          \item Troque as variáveis da tabela e escolha o denominador.
+          \item Teste a independência de outro par.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Com a tabela de canais: calcule $P(S\cap T)$, $P(S\cup T)$ e $P(\bar T\mid L)$.
+    \item Uma máquina falha em um dia com probabilidade 0,02. Supondo dias independentes, qual a chance de ao menos uma falha em 30 dias?
+    \item 40\% dos clientes compram eletro, 25\% compram móveis e 10\% compram ambos. As compras são independentes?
+    \item Reescreva como condicional: ``Entre os clientes do site, 14 em cada 100 recebem com atraso.''
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade I, questões 10 a 14.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Pergunta & Regra & Cuidado\\\midrule
+    ``não ocorrer'' & $1-P(A)$ & bom para ``pelo menos um''\\
+    ``um ou outro'' & $P(A)+P(B)-P(A\cap B)$ & não contar duas vezes\\
+    ``sabendo que'' & $P(A\cap B)/P(B)$ & qual é o denominador?\\
+    ``um e outro'' & $P(A)\cdot P(B\mid A)$ & só simplifica se independentes\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Tabela primeiro, fórmula depois.
+    \item Condicionar é segmentar: revela o que a média geral esconde.
+    \item \textbf{Próxima aula:} um alerta de fraude com 90\% de acerto dispara. Qual a chance de ser fraude? Quase todos erram.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda com uma conta e uma frase}
+    Dos 1.604 pedidos de loja, 88 atrasaram. Dos 320 atrasados, 88 são de loja. Escreva as duas condicionais e diga qual usaria para avaliar a qualidade da entrega na loja.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Que manchete ou postagem recente trocou o denominador para impressionar?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{oliveira2017,levine2016}.
+\end{frame}
+
+\encerramento
+\end{document}

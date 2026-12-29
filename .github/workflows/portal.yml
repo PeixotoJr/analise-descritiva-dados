@@ -21,9 +21,11 @@ jobs:
     uses: ./.github/workflows/python.yml
   web:
     uses: ./.github/workflows/web.yml
+  slides:
+    uses: ./.github/workflows/slides.yml
 
   gerar:
-    needs: [seguranca, python, web]
+    needs: [seguranca, python, web, slides]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -37,8 +39,14 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Instalar as dependências
         run: python -m pip install -r requirements-dev.txt
+      - name: Trazer os PDFs dos slides
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: slides_unidade_*
+          merge-multiple: true
+          path: build/pdf
       - name: Gerar o portal
-        run: python scripts/gerar_portal.py build/portal
+        run: python scripts/gerar_portal.py build/portal --exigir-slides
       - name: Conferir links, âncoras e arquivos do portal gerado
         run: python scripts/verificar_portal.py build/portal
       - name: Guardar o portal para a publicação

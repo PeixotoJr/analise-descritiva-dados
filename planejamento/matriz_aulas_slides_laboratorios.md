@@ -1,7 +1,5 @@
 # Matriz aula × conteúdo × slides × laboratório
 
-Os slides ficam no repositório do professor até a UNIFOR autorizar a publicação do template.
-
 | Aula | Unid. | Conteúdo | Slides | Laboratório | Avaliação |
 |---:|:-:|---|---|---|---|
 | 1 | I | Dados e Decisão: da Pergunta à Evidência | `unidade_01/aula_01.tex` | lab01_primeiro_contato (Python/pandas, filtros) | formativa |

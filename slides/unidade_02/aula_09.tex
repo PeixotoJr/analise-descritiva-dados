@@ -1,0 +1,364 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 09 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{09}{Média, Mediana e Moda}{Medidas de centro}{Unidade II}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O cliente médio que quase ninguém é}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ybar interval, ymin=0, ymax=340, xmin=0, xmax=16, xtick={0,4,8,12,16}, x tick label as interval=false, grid=none, xlabel={Renda mensal (R\$ mil)}, ylabel={Clientes}]
+          \addplot[fill=yellow!70, draw=blue_theme] coordinates {(0,13)(1,143)(2,280)(3,231)(4,185)(5,119)(6,76)(7,53)(8,36)(9,22)(10,17)(11,7)(12,4)(13,5)(14,2)(15,2)(16,0)};
+          \draw[green_ufc, very thick] (axis cs:3.69,0) -- (axis cs:3.69,300);
+          \node[font=\scriptsize, green_ufc, anchor=west] at (axis cs:6,250) {--- mediana: 3,69};
+          \draw[red, very thick, dashed] (axis cs:4.31,0) -- (axis cs:4.31,300);
+          \node[font=\scriptsize, red, anchor=west] at (axis cs:6,210) {- - média: 4,31};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small A agência definiu o público da campanha:
+      \begin{alertblock}{``Nosso cliente ganha R\$ 4.300''}
+        Produtos e preços foram escolhidos para essa renda.
+      \end{alertblock}
+      \begin{itemize}
+        \item 60,8\% dos clientes ganham \textbf{menos} que a média.
+        \item A média está certa. Ela representa quem?
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Calcular} e interpretar média, mediana e moda.
+    \item \textbf{Prever} como cada uma reage a um valor extremo.
+    \item \textbf{Usar} média ponderada quando os grupos têm tamanhos diferentes.
+    \item \textbf{Reconhecer} o efeito de composição.
+    \item \textbf{Escolher} a medida conforme os dados e a decisão.
+  \end{enumerate}
+\end{frame}
+
+\section{Três medidas}
+\begin{frame}{Três respostas para ``qual é o típico?''}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Média}
+        \[ \bar x = \frac{\sum x_i}{n} \]
+        O valor de cada um, se o total fosse \textbf{repartido por igual}.
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{exampleblock}{Mediana}
+        \[ \text{posição } \frac{n+1}{2} \]
+        O valor \textbf{do meio}: metade abaixo, metade acima.
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{alertblock}{Moda}
+        \[ \text{maior } f \]
+        O valor \textbf{mais frequente}. Pode haver mais de uma, ou nenhuma.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.4cm}\small
+  \begin{itemize}
+    \item \textbf{Escala mínima:} moda, nominal; mediana, ordinal; média, intervalar.
+    \item Itens por pedido na rede: moda 1, mediana 1, média 1,51. Que número usar para comprar \textbf{embalagens}? E para prever o \textbf{total} de itens?
+    \item Para o total, só a média serve: $n \times \bar x$ devolve a soma.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{A média como ponto de equilíbrio}
+  \centering
+  \begin{tikzpicture}[x=0.55cm]
+    \draw[thick, blue_theme] (0,0) -- (21,0);
+    \foreach \x in {2,3,4,5} \fill[blue_theme] (\x,0.25) circle (4pt); \fill[blue_theme] (3,0.6) circle (4pt); 
+    \foreach \x in {0,5,10,15,20} \node[font=\tiny, below] at (\x,-0.02) {\x};
+    \fill[red] (3.4,0) -- (3.1,-0.55) -- (3.7,-0.55) -- cycle; \node[font=\scriptsize, red] at (3.4,-0.85) {média 3,4};
+    \begin{scope}[yshift=-2.3cm]
+      \draw[thick, blue_theme] (0,0) -- (21,0);
+      \foreach \x in {2,3,4,5} \fill[blue_theme] (\x,0.25) circle (4pt); \fill[blue_theme] (3,0.6) circle (4pt); \fill[red] (20,0.25) circle (4pt);
+      \foreach \x in {0,5,10,15,20} \node[font=\tiny, below] at (\x,-0.02) {\x};
+      \fill[red] (6.17,0) -- (5.87,-0.55) -- (6.47,-0.55) -- cycle; \node[font=\scriptsize, red] at (6.4,-0.85) {média 6,2};
+      \draw[green_ufc, very thick] (3.5,-0.1) -- (3.5,0.9); \node[font=\scriptsize, green_ufc, anchor=west] at (3.6,0.95) {mediana 3,5};
+    \end{scope}
+  \end{tikzpicture}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{itemize}
+    \item As distâncias à esquerda e à direita da média se \textbf{anulam}: $\sum (x_i-\bar x) = 0$.
+    \item Um valor distante pesa como uma criança na ponta da gangorra. A mediana só conta quantos há de cada lado: antes era 3, agora é 3,5.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: chega um milionário}
+  \small Renda de cinco clientes, em R\$ mil: 2, 3, 3, 4, 5. Entra um sexto, com 100.
+  \begin{enumerate}
+    \item<1-> \textbf{Média antes:} $17/5 = 3{,}4$. \quad \textbf{Mediana:} 3.
+    \item<2-> \textbf{Média depois:} $117/6 = 19{,}5$.
+    \item<3-> \textbf{Mediana depois:} com 6 valores, a média dos dois centrais: $(3+4)/2 = 3{,}5$.
+    \item<4-> \textbf{Moda:} 3 nos dois casos.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    A média foi multiplicada por quase seis e não descreve \textbf{nenhum} dos seis clientes. A mediana mal se moveu.
+  \end{block}
+  \begin{alertblock}{Mas atenção}
+    Para estimar quanto o grupo \textbf{todo} pode gastar, ele importa muito.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Média e mediana denunciam a forma}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[name=a, width=5.3cm, height=3.6cm, domain=0:10, samples=60, axis y line=none, xtick=\empty, title={Cauda à esquerda}, ymin=0, ymax=0.32]
+      \addplot[blue_theme, very thick] {0.5*((10-x)^2*exp(-(10-x)))}; \draw[red, dashed, thick] (axis cs:7,0)--(axis cs:7,0.25); \draw[green_ufc, thick] (axis cs:7.4,0)--(axis cs:7.4,0.25);
+    \end{axis}
+    \begin{axis}[name=b, at={(a.east)}, anchor=west, xshift=0.5cm, width=5.3cm, height=3.6cm, domain=0:10, samples=60, axis y line=none, xtick=\empty, title={Simétrica}, ymin=0, ymax=1.2]
+      \addplot[blue_theme, very thick] {exp(-(x-5)^2/4)}; \draw[green_ufc, thick] (axis cs:5.05,0)--(axis cs:5.05,1); \draw[red, dashed, thick] (axis cs:4.95,0)--(axis cs:4.95,1);
+    \end{axis}
+    \begin{axis}[at={(b.east)}, anchor=west, xshift=0.5cm, width=5.3cm, height=3.6cm, domain=0:10, samples=60, axis y line=none, xtick=\empty, title={Cauda à direita}, ymin=0, ymax=0.32]
+      \addplot[blue_theme, very thick] {0.5*x^2*exp(-x)}; \draw[red, dashed, thick] (axis cs:3,0)--(axis cs:3,0.25); \draw[green_ufc, thick] (axis cs:2.6,0)--(axis cs:2.6,0.25);
+    \end{axis}
+  \end{tikzpicture}
+
+  {\scriptsize \textcolor{red}{tracejada: média} \quad \textcolor{green_ufc}{contínua: mediana}}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{itemize}
+    \item A média é puxada para o lado da \textbf{cauda}. Em geral, média maior que mediana indica cauda à direita: renda, valor de pedido, tempo de espera.
+    \item Na base: renda, média 4.307 e mediana 3.690; idade, 41,2 e 41.
+    \item \textbf{Limitação:} é um indício, com exceções. Confirme no histograma.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Um meio-termo: média aparada}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{block}{Ideia}
+        Descarta a mesma porcentagem dos menores e dos maiores e tira a média do resto.
+      \end{block}
+      \begin{itemize}
+        \item \textbf{Quando usar:} extremos legítimos atrapalham, mas você quer usar mais dados que a mediana.
+        \item \textbf{Transparência:} informe quanto aparou.
+        \item \textbf{Não use} para esconder resultado ruim.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering\small
+      \begin{tabular}{lrr}
+        \toprule & Renda & Pedido\\ & (R\$) & (R\$)\\\midrule
+        Média & 4.307 & 877\\ Aparada (10\%) & 3.951 & 784\\ Mediana & 3.690 & 772\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}{\scriptsize Apara 10\% de cada lado.}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{se as três contam a mesma história, use a mais simples. Se divergem, a divergência \textbf{é} a história.}
+\end{frame}
+
+\section{Ponderar}
+\begin{frame}{A média das médias está errada}
+  \small Valor médio por categoria. Qual o valor médio da rede?
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrr}
+      \toprule Categoria & Média (R\$) & Pedidos & Média $\times$ pedidos\\\midrule
+      Eletro & 926,65 & 912 & 845.102\\ Informática & 1.456,38 & 570 & 830.136\\ Móveis & 1.217,40 & 602 & 732.874\\ Utilidades & 242,66 & 916 & 222.274\\\midrule
+      Total & & 3.000 & 2.630.386\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Média simples}
+        $(926{,}65+\dots+242{,}66)/4 = 960{,}77$
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Média ponderada}
+        $2.630.386/3.000 = 876{,}80$
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \[ \bar x_p = \frac{\sum w_i x_i}{\sum w_i} \]
+\end{frame}
+
+\begin{frame}{Quando ponderar, e por quê}
+  \small
+  \begin{itemize}
+    \item \textbf{Por que existe:} cada grupo deve pesar conforme o que representa.
+    \item \textbf{Quando usar:} juntar médias de lojas, meses ou turmas de tamanhos diferentes; notas com pesos; pesquisa em que um grupo foi ouvido a mais.
+  \end{itemize}
+  \begin{block}{Corrigindo a amostra da aula 7}
+    Entrevistamos 40 clientes de cada canal. Médias: aplicativo 3,2; loja 3,9; site 3,6. Pesos: 239, 568 e 393 clientes.
+    \[ \frac{3{,}2\cdot239 + 3{,}9\cdot568 + 3{,}6\cdot393}{1.200} = \frac{4.394{,}8}{1.200} = 3{,}66 \]
+  \end{block}
+  \small A média simples daria 3,57: o aplicativo pesaria mais do que deve. {\scriptsize Notas didáticas.}
+  \gestor{pergunte sempre: ``média de quê, com que peso?''. Média por loja e média por cliente são números diferentes.}
+\end{frame}
+
+\begin{frame}{Tudo subiu, e a média caiu}
+  \centering\small
+  \begin{tabular}{lrrrrr}
+    \toprule & \multicolumn{2}{c}{Ano 1} & \multicolumn{2}{c}{Ano 2} & Variação\\
+    Categoria & Pedidos & Média & Pedidos & Média & da média\\\midrule
+    Eletro & 100 & 900 & 100 & 950 & \textcolor{green_ufc}{$+5{,}6\%$}\\ Utilidades & 100 & 200 & 300 & 220 & \textcolor{green_ufc}{$+10{,}0\%$}\\\midrule
+    \textbf{Total} & 200 & \textbf{550} & 400 & \textbf{402,50} & \textcolor{red}{\textbf{$-26{,}8\%$}}\\\bottomrule
+  \end{tabular}
+
+  {\scriptsize Exemplo didático.}
+  \par\vspace{0.3cm}\raggedright
+  \begin{itemize}
+    \item É o \textbf{efeito de composição}: cresceu a fatia dos pedidos baratos.
+    \item A receita total subiu de R\$ 110.000 para R\$ 161.000.
+    \item Um diretor que só vê o total cortaria preços de um negócio que está melhorando.
+  \end{itemize}
+  \gestor{quando uma média geral se mexe, abra por grupo antes de explicar.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: crescimento médio}
+  \small A receita cresceu 10\% em um ano, 20\% no seguinte e caiu 5\% no terceiro. Qual o crescimento médio anual?
+  \begin{enumerate}
+    \item<1-> \textbf{Média comum:} $(10+20-5)/3 = 8{,}33\%$.
+    \item<2-> \textbf{O que houve de fato:} $1{,}10\times1{,}20\times0{,}95 = 1{,}254$, isto é, $+25{,}4\%$ em três anos.
+    \item<3-> \textbf{Taxa constante equivalente:} $\sqrt[3]{1{,}254} = 1{,}0784$, ou \textbf{7,84\%} ao ano.
+    \item<4-> \textbf{Teste:} $1{,}0833^3 = 1{,}271$. A média comum exagera.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Média geométrica}
+    Serve para taxas que se \textbf{multiplicam}: crescimento, juros, inflação. Caso extremo: $+50\%$ seguido de $-50\%$ dá média comum zero, mas a perda é de 25\%.
+  \end{block}}
+\end{frame}
+
+\section{Escolher}
+\begin{frame}{Qual medida usar?}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Decisão & Medida & Por quê\\\midrule
+    Orçar o total da folha ou da receita & média & $n\times\bar x$ dá o total\\
+    Descrever a renda do cliente típico & mediana & cauda longa à direita\\
+    Definir o tamanho de camiseta a estocar & moda & não existe tamanho médio\\
+    Juntar médias de lojas & média ponderada & portes diferentes\\
+    Crescimento anual & média geométrica & taxas se multiplicam\\
+    Resumir nota de 1 a 5 & mediana e \% & escala ordinal\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Centro sem dispersão conta meia história. As aulas 10 e 11 completam.
+    \item Com dois picos, nenhuma medida única serve: separe os grupos (aula 8).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Dizer ``a maioria'' quando se calculou a média.
+      \item Tirar média simples de médias, taxas ou porcentagens.
+      \item Achar a mediana sem ordenar os dados.
+      \item Escolher a medida que mais agrada. Defina antes de calcular.
+      \item Somar medianas: a mediana do todo não é a soma nem a média das medianas das partes.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Relate assim:} ``Metade dos clientes ganha até R\$ 3.690. A média, R\$ 4.307, é puxada por poucas rendas altas.''}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Salários de uma equipe, em R\$ mil: 2,0; 2,0; 2,2; 2,4; 2,5; 2,8; 3,0; 15,1.
+  \begin{enumerate}
+    \item Calcule média, mediana e moda.
+    \item Escreva \textbf{uma frase verdadeira} para: (a) o anúncio de vagas; (b) o sindicato; (c) o orçamento do ano. Que medida cada um escolheria?
+    \item Alguma das frases engana, mesmo sendo verdadeira?
+    \item O diretor passa a ganhar 20. O que muda em cada medida?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    Cada frase diz a medida usada e para que ela serve.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 9: arraste e observe}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+from scipy import stats
+r = cli["renda_mensal"]
+
+r.mean(), r.median()
+stats.trim_mean(r, 0.10)    # apara 10% de cada lado
+
+# média ponderada das médias por categoria
+g = (ped.groupby("categoria")["valor_total"]
+        .agg(["mean", "size"]))
+np.average(g["mean"], weights=g["size"])
+
+# média geométrica de fatores de crescimento
+stats.gmean([1.10, 1.20, 0.95]) - 1
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab09\_tendencia\_central}.
+          \item Mova o maior valor e compare as medidas.
+          \item Acrescente clientes ricos à base.
+          \item Monte um caso em que tudo sobe e a média cai.
+          \item Recomende a medida para três decisões.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Calcule média, mediana e moda de 4, 7, 7, 8, 9, 10, 25. Qual descreve melhor o conjunto?
+    \item Uma loja vende 300 itens com margem de 20\% e 100 com margem de 40\%, todos ao mesmo preço. Qual a margem média?
+    \item A média de 5 valores é 12. Quatro deles somam 45. Qual é o quinto?
+    \item Um investimento rende 30\% e depois perde 20\%. Qual o rendimento médio por período?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade II, questões 9 a 13.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Média}
+        Usa todos os valores, serve para totais, cede aos extremos.
+      \end{block}
+      \begin{block}{Mediana}
+        Usa a ordem, resiste aos extremos, descreve o típico.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Moda}
+        O mais comum. Única opção para categorias.
+      \end{block}
+      \begin{block}{Ponderada e geométrica}
+        Grupos de tamanhos diferentes; taxas que se multiplicam.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} a entrega leva 5,9 dias em média. Se prometermos 6, quantos clientes vamos decepcionar?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até três linhas}
+    A nota média da turma da manhã é 7,0 (20 alunos) e a da noite, 8,0 (60 alunos). Qual a média geral? Por que não é 7,5?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quando um noticiário fala em ``brasileiro médio'', que medida costuma usar? Quem fica invisível?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{anderson2020,freund2006}.
+\end{frame}
+
+\encerramento
+\end{document}

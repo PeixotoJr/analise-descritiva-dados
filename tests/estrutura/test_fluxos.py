@@ -20,7 +20,7 @@ def passos(d):
 
 
 def test_fluxos_previstos():
-    assert {f.name for f in FLUXOS} == {"python.yml", "web.yml", "seguranca.yml", "portal.yml"}
+    assert {f.name for f in FLUXOS} == {"python.yml", "web.yml", "seguranca.yml", "slides.yml", "portal.yml"}
 
 
 @pytest.mark.parametrize("f", FLUXOS, ids=lambda f: f.stem)
@@ -45,7 +45,7 @@ def test_so_o_portal_publica_e_so_depois_da_seguranca():
                 assert (f.name, nome) == ("portal.yml", "publicar")
     d = ler(RAIZ / ".github/workflows/portal.yml")
     j = d["jobs"]
-    assert set(j["gerar"]["needs"]) == {"seguranca", "python", "web"} and j["publicar"]["needs"] == "gerar"
+    assert set(j["gerar"]["needs"]) == {"seguranca", "python", "web", "slides"} and j["publicar"]["needs"] == "gerar"
     assert j["seguranca"]["uses"].endswith("seguranca.yml") and "if" not in j["seguranca"] and "if" not in j["gerar"]
     assert j["publicar"]["if"] == "vars.PUBLICAR_PORTAL == 'sim' && github.ref == 'refs/heads/main'"
     assert d["on"]["push"] == {"branches": ["main"]} and "pull_request" not in d["on"]

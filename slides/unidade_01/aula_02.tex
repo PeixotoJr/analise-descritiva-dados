@@ -1,0 +1,420 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 02 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{02}{Natureza e Taxonomia dos Dados}{Taxonomia dos dados}{Unidade I}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O relatório que calculou a média do cliente}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small Um estagiário resumiu a base de clientes com um clique:
+      \begin{center}
+        \begin{tabular}{lr}
+          \toprule Variável & Média\\\midrule
+          \texttt{id\_cliente} & 10.600,5\\
+          \texttt{idade} & 41,2\\
+          \texttt{renda\_mensal} & 4.307,0\\
+          \texttt{satisfacao} & 3,67\\
+          \texttt{cancelou} & 0,21\\\bottomrule
+        \end{tabular}
+      \end{center}
+      \sint
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{alertblock}{O computador calculou tudo}
+        Ele não sabe o que os números \textbf{significam}.
+      \end{alertblock}
+      \begin{itemize}
+        \item Quem é o cliente 10.600,5?
+        \item O que quer dizer ``cancelou 0,21''?
+        \item Uma satisfação de 3,67 é boa?
+        \item Quais dessas médias você colocaria em um relatório?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Classificar} variáveis em qualitativas ou quantitativas, discretas ou contínuas.
+    \item \textbf{Identificar} a escala de mensuração: nominal, ordinal, intervalar ou de razão.
+    \item \textbf{Escolher} contas e gráficos permitidos em cada escala.
+    \item \textbf{Diferenciar} dados estruturados, semiestruturados e não estruturados.
+  \end{enumerate}
+  \begin{block}{O que retomamos da aula 1}
+    \small Unidade de observação, variável e pergunta analisável.
+  \end{block}
+\end{frame}
+
+\section{Tipos}
+\begin{frame}{A primeira divisão}
+  \centering
+  \begin{tikzpicture}[level distance=1.35cm, level 1/.style={sibling distance=7cm}, level 2/.style={sibling distance=3.4cm},
+      edge from parent/.style={draw=blue_theme, thick}]
+    \node[cx] {\textbf{Variável}}
+      child {node[cx] {\textbf{Qualitativa}\\\scriptsize qualidade ou categoria}
+        child {node[cx] {\textbf{Nominal}\\\scriptsize sem ordem\\\scriptsize\textit{cidade, canal}}}
+        child {node[cx] {\textbf{Ordinal}\\\scriptsize com ordem\\\scriptsize\textit{satisfação de 1 a 5}}}}
+      child {node[cg] {\textbf{Quantitativa}\\\scriptsize quantidade}
+        child {node[cg] {\textbf{Discreta}\\\scriptsize contagem\\\scriptsize\textit{reclamações}}}
+        child {node[cg] {\textbf{Contínua}\\\scriptsize medida\\\scriptsize\textit{renda, consumo kWh}}}};
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item O tipo depende do \textbf{significado}, não de como o valor foi digitado.
+    \item \texttt{id\_cliente} é escrito com algarismos, mas é um \textbf{nome}: qualitativa nominal.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Teste das duas perguntas}
+  \small
+  \begin{block}{1. Faz sentido somar ou tirar a diferença?}
+    CEP 60811-905 menos CEP 60125-100 não quer dizer nada: \textbf{qualitativa}.\\
+    Renda de R\$ 5.000 menos renda de R\$ 3.000 dá R\$ 2.000: \textbf{quantitativa}.
+  \end{block}
+  \begin{block}{2. Entre dois valores vizinhos cabe outro?}
+    Entre 2 e 3 reclamações não há nada: \textbf{discreta}.\\
+    Entre 68,2 kWh e 68,3 kWh sempre cabe outro valor: \textbf{contínua}.
+  \end{block}
+  \begin{alertblock}{Zona cinzenta}
+    Idade em anos completos é contínua por natureza, mas registrada de forma discreta. \textbf{Anote a escolha} no dicionário de dados.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Por que discreta ou contínua importa?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.2cm, ybar, bar width=12pt, ymin=0, xmin=0.4, xmax=5.8, xtick={1,...,5}, title={Satisfação (1.200 clientes)}, ylabel={Clientes}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,18)(2,126)(3,351)(4,441)(5,264)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \small Poucos valores: \textbf{barras separadas}.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.2cm, ybar interval, ymin=0, xtick={0,4,8,12,16}, title={Renda mensal (R\$ mil)}, ylabel={Clientes}, x tick label as interval=false, grid=none]
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(0,13)(1,143)(2,280)(3,231)(4,185)(5,119)(6,76)(7,53)(8,36)(9,22)(10,17)(11,7)(12,4)(13,5)(14,2)(15,2)(16,1)(17,0)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \small Muitos valores: \textbf{faixas contíguas}.
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item Discreta com poucos valores: conte cada valor.
+    \item Contínua: agrupe em faixas. Quase nenhum valor se repete.
+  \end{itemize}
+  {\scriptsize Quatro clientes com renda acima de R\$ 17 mil ficam fora do gráfico da direita.}
+\end{frame}
+
+\section{Escalas}
+\begin{frame}{Quatro escalas de mensuração}
+  \small Proposta por Stevens \cite{stevens1946}: cada escala acrescenta \textbf{uma} propriedade à anterior.
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{llllp{4.6cm}}
+      \toprule
+      Escala & Acrescenta & Compara com & Centro usual & Exemplo\\\midrule
+      Nominal & identidade & $=$, $\neq$ & moda & canal, cidade, categoria\\
+      Ordinal & ordem & $<$, $>$ & mediana & satisfação, faixa salarial\\
+      Intervalar & distância & $+$, $-$ & média & temperatura em °C, ano\\
+      Razão & zero absoluto & $\times$, $\div$ & média & renda, prazo, consumo, idade\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{tikzpicture}
+    \foreach \i/\t in {0/Nominal,1/Ordinal,2/Intervalar,3/Razão}
+      \node[cx, minimum width=2.6cm, minimum height=0.55cm, anchor=south west] at (3.1*\i,0.28*\i) {\t};
+    \draw[seta, green_ufc] (0,-0.25) -- (12,-0.25) node[midway, below, font=\scriptsize] {mais propriedades, mais contas permitidas};
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{O zero que quer dizer ``nada''}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Temperatura em °C: intervalar}
+        \small $30$°C é o dobro de $15$°C?\\[2pt]
+        Em Fahrenheit: $86$°F e $59$°F.\\
+        $86 \div 59 = 1{,}46$. O ``dobro'' sumiu.\\[2pt]
+        O zero é uma \textbf{convenção}, não ausência de calor.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Consumo em kWh: razão}
+        \small $300$ kWh é o dobro de $150$ kWh?\\[2pt]
+        Em Wh: $300.000$ e $150.000$.\\
+        $300.000 \div 150.000 = 2$. Continua dobro.\\[2pt]
+        Zero kWh é \textbf{nenhum} consumo.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \simplebox{\small \textbf{Teste prático:} troque a unidade de medida. Se ``o dobro'' continuar sendo o dobro, a escala é de razão.}
+  \gestor{variação percentual só faz sentido em escala de razão. ``A temperatura subiu 10\%'' não é informação.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: classificar a base de clientes}
+  \centering\footnotesize
+  \begin{tabular}{lllll}
+    \toprule Variável & Tipo & Escala & Resumo adequado & Armadilha\\\midrule
+    \texttt{id\_cliente} & qualitativa & nominal & contagem & parece número\\
+    \uncover<2->{\texttt{cidade} & qualitativa & nominal & moda, proporção & grafias diferentes}\\
+    \uncover<3->{\texttt{satisfacao} & qualitativa & ordinal & mediana, \% por nota & média sem ressalva}\\
+    \uncover<4->{\texttt{reclamacoes} & quant. discreta & razão & média, mediana & muitos zeros}\\
+    \uncover<5->{\texttt{renda\_mensal} & quant. contínua & razão & mediana, quartis & poucos valores altos}\\
+    \uncover<6->{\texttt{cancelou} & qualitativa & nominal (0/1) & proporção & ler 0,21 como nota}\\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \uncover<6->{%
+  \begin{block}{Um caso especial e útil}
+    Em uma variável 0/1, a média é a \textbf{proporção de uns}: $255 \div 1.200 = 0{,}2125$. Cancelaram 21,3\% dos clientes.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{A média da satisfação pode ou não pode?}
+  \small A nota vai de 1 (péssimo) a 5 (ótimo). A média da base é 3,67.
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Contra}
+        \begin{itemize}
+          \item Ir de 1 para 2 vale o mesmo que ir de 4 para 5? A escala não garante.
+          \item Médias iguais escondem perfis opostos.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{A favor}
+        \begin{itemize}
+          \item É simples e muito usada para acompanhar a \textbf{evolução}.
+          \item Funciona como índice, se o método não mudar.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{block}{Recomendação}
+    Mostre primeiro a \textbf{distribuição}: 58,8\% deram 4 ou 5; 12,0\% deram 1 ou 2. A mediana é 4. Se usar a média, diga que trata a escala como se as distâncias fossem iguais.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Médias iguais, histórias opostas}
+  \begin{tikzpicture}
+    \begin{axis}[name=a, width=0.5\textwidth, height=4.3cm, ybar, bar width=14pt, ymin=0, ymax=60, xmin=0.4, xmax=5.8, xtick={1,...,5}, title={Loja A: média 3,0}, ylabel={\% dos clientes}]
+      \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,5)(2,20)(3,50)(4,20)(5,5)};
+    \end{axis}
+    \begin{axis}[at={(a.south east)}, xshift=1.2cm, width=0.5\textwidth, height=4.3cm, ybar, bar width=14pt, ymin=0, ymax=60, xmin=0.4, xmax=5.8, xtick={1,...,5}, title={Loja B: média 3,0}]
+      \addplot[fill=red!80, draw=red] coordinates {(1,45)(2,5)(3,0)(4,5)(5,45)};
+    \end{axis}
+  \end{tikzpicture}
+  \small
+  \begin{itemize}
+    \item Conferindo B: $(1\cdot45+2\cdot5+4\cdot5+5\cdot45)/100 = 300/100 = 3{,}0$.
+    \item Em A, o cliente é indiferente. Em B, metade ama e metade detesta.
+    \item A decisão muda: em B, procure o que \textbf{separa} os dois grupos: turno, produto, vendedor?
+  \end{itemize}
+  {\scriptsize Exemplo didático.}
+\end{frame}
+
+\section{Estrutura}
+\begin{frame}{Estruturados, semiestruturados e não estruturados}
+  \begin{columns}[T]
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Estruturado}
+        \footnotesize Linhas e colunas definidas.\\[3pt]
+        \texttt{id;canal;valor}\\ \texttt{500001;Site;941.22}\\[3pt]
+        \textbf{Onde:} ERP, planilhas.\\ \textbf{Uso:} direto.
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Semiestruturado}
+        \footnotesize Tem rótulos, mas a forma varia.\\[3pt]
+        \texttt{\{"id": 500001,}\\ \texttt{ "itens": [...]\}}\\[3pt]
+        \textbf{Onde:} JSON, XML, e-mail.\\ \textbf{Uso:} após extração.
+      \end{block}
+    \end{column}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Não estruturado}
+        \footnotesize Sem modelo prévio.\\[3pt]
+        ``Chegou atrasado e ninguém me avisou!''\\[3pt]
+        \textbf{Onde:} texto, áudio, foto.\\ \textbf{Uso:} precisa virar variável.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.4cm}
+  \small Do comentário acima podemos \textbf{criar variáveis}: \texttt{assunto = entrega} (nominal), \texttt{tom = negativo} (ordinal), \texttt{n\_palavras = 6} (discreta).
+  \gestor{transformar texto em variável é uma \textbf{decisão de medida}. Outra pessoa classificaria igual?}
+\end{frame}
+
+\begin{frame}{Dado pessoal exige cuidado}
+  \small A Lei Geral de Proteção de Dados \cite{lgpd2018} trata de dados ligados a uma pessoa identificada ou identificável.
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{lll}
+      \toprule Na base de clientes & Situação & Cuidado na análise\\\midrule
+      nome, CPF, e-mail & identificam diretamente & não levar para a base de análise\\
+      \texttt{id\_cliente} & identifica com outra tabela & separar a tabela de correspondência\\
+      cidade + idade + renda & podem identificar em conjunto & usar faixas, evitar grupos minúsculos\\
+      saúde, religião, biometria & dado pessoal sensível & só com necessidade e base legal\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Pergunta antes de coletar}
+    Preciso mesmo desta variável para a decisão? Se não, não colete.
+  \end{alertblock}
+  {\scriptsize Orientação didática. Casos concretos pedem apoio jurídico ou do encarregado de dados.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: a escolha muda a conclusão}
+  \small Cinco notas de satisfação de uma loja: \textbf{1, 4, 4, 5, 5}.
+  \begin{enumerate}
+    \item<1-> \textbf{Média:} $(1+4+4+5+5)/5 = 19/5 = 3{,}8$.
+    \item<2-> \textbf{Mediana:} valor central já em ordem: \textbf{4}.
+    \item<3-> \textbf{Proporção de satisfeitos} (4 ou 5): $4/5 = 80\%$.
+    \item<4-> \textbf{Troque o 1 por 3:} a média vai a 4,2; mediana e proporção não mudam.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    A média reage ao valor extremo. A mediana e a proporção usam só a \textbf{ordem}.
+  \end{block}
+  \begin{alertblock}{Limitação}
+    A mediana esconde o cliente que deu 1. Quem cuida de reclamações precisa vê-lo.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Qual gráfico combina com qual dado?}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Variável & Gráfico & Cuidado\\\midrule
+    Nominal & barras em ordem de frequência & a ordem é escolha sua\\
+    Ordinal & barras na ordem da escala & não reordene por tamanho\\
+    Discreta, poucos valores & barras & inclua os valores com zero caso\\
+    Contínua & histograma ou boxplot & o número de faixas muda a leitura\\
+    Contínua no tempo & linha & o tempo vai no eixo horizontal\\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Classificar bem é metade da escolha do gráfico. A outra metade é a pergunta (aula 23).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \small
+    \begin{itemize}
+      \item Tratar código como quantidade: CEP, matrícula, código de produto.
+      \item Perder zeros à esquerda ao abrir a base em planilha: 01310 vira 1310.
+      \item Calcular porcentagem em escala intervalar.
+      \item Transformar renda em faixas logo na coleta: a informação perdida não volta.
+      \item Apresentar média de nota sem mostrar a distribuição.
+    \end{itemize}
+  \end{alertblock}
+  \gestor{colete na escala mais rica possível e simplifique depois. O caminho inverso não existe.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade: dicionário de dados (15 min)}
+  \small Em trios, preencham o dicionário da base de \textbf{pedidos}:
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{|l|l|l|l|l|l|}
+      \hline Variável & O que significa & Tipo & Escala & Unidade & Valores válidos\\\hline
+      \texttt{data} & & & & &\\\hline \texttt{categoria} & & & & &\\\hline \texttt{quantidade} & & & & &\\\hline
+      \texttt{valor\_total} & & & & &\\\hline \texttt{prazo\_entrega\_dias} & & & & &\\\hline
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item A coluna ``valores válidos'' será usada na aula 5 para \textbf{achar erros}: quantidade pode ser $-2$?
+    \item Troquem com outro trio. Onde houve discordância?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 2: o resumo certo para cada escala}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+cli = pd.read_csv("clientes.csv")
+cli.dtypes   # como foi GUARDADO, não o que SIGNIFICA
+
+# informa ao pandas que há ordem
+cli["satisfacao"] = pd.Categorical(
+    cli["satisfacao"],
+    categories=[1, 2, 3, 4, 5], ordered=True)
+
+cli["satisfacao"].value_counts(
+    normalize=True, sort=False)
+\end{lstlisting}
+      \small O tipo no computador (\texttt{int64}) \textbf{não} é a escala da variável.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab02\_taxonomia}.
+          \item Escolha a variável e declare a escala.
+          \item Veja quais resumos são liberados e por quê.
+          \item Altere cinco notas e compare média, mediana e proporção.
+          \item Complete o dicionário.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Classifique (tipo e escala): placa do veículo; tempo de casa; nível de cargo; ano de fundação; número de filhos.
+    \item ``Em 2024 fazia 32°C; em 2025, 35°C: alta de 9,4\%.'' Critique.
+    \item As notas 2, 2, 3, 5, 5, 5 são de uma escala de 1 a 5. Calcule mediana, moda e proporção de notas 4 ou 5.
+    \item Uma empresa guarda apenas a faixa etária do cliente. Que pergunta deixou de ser respondível?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade I, questões 5 a 9.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tikzpicture}[node distance=0.45cm and 0.9cm]
+    \node[cx, text width=3.6cm] (a) {Somar faz sentido?};
+    \node[cx, text width=3.6cm, below left=0.6cm and 0.4cm of a] (b) {Há ordem natural?};
+    \node[cx, text width=3.6cm, below right=0.6cm and 0.4cm of a] (c) {O zero é ``nada''?};
+    \node[cg, below left=0.6cm and -1.1cm of b] (d) {\textbf{Nominal}}; \node[cg, below right=0.6cm and -1.1cm of b] (e) {\textbf{Ordinal}};
+    \node[cg, below left=0.6cm and -1.1cm of c] (f) {\textbf{Intervalar}}; \node[cg, below right=0.6cm and -1.1cm of c] (g) {\textbf{Razão}};
+    \begin{scope}[every node/.style={font=\scriptsize, fill=none}]
+      \draw[seta] (a)--node[above left]{não}(b); \draw[seta] (a)--node[above right]{sim}(c);
+      \draw[seta] (b)--node[left]{não}(d); \draw[seta] (b)--node[right]{sim}(e);
+      \draw[seta] (c)--node[left]{não}(f); \draw[seta] (c)--node[right]{sim}(g);
+    \end{scope}
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright
+  \begin{itemize}
+    \item O significado define a escala; a escala define a conta e o gráfico.
+    \item \textbf{Próxima aula:} com que frequência algo acontece? Começamos probabilidade.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até três linhas}
+    Um painel mostra ``Nível médio de cargo: 2,7'' (1 = operacional, 2 = tático, 3 = estratégico). O que há de errado? O que você mostraria no lugar?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Ao virar número, o que se perde de uma pessoa? Pense nas notas que clientes, alunos e motoristas recebem.
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{anderson2020,doane2014,stevens1946}.
+\end{frame}
+
+\encerramento
+\end{document}

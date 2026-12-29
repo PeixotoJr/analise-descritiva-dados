@@ -1,6 +1,8 @@
 """Gera o portal da disciplina a partir das notas, das listas, dos guias e do planejamento. Nada é escrito à mão duas vezes.
 
-Uso: python scripts/gerar_portal.py [PASTA]     padrão: build/portal
+Uso: python scripts/gerar_portal.py [PASTA] [--exigir-slides]     padrão: build/portal
+
+Os slides entram em PDF se scripts/compilar.sh já os tiver gerado em build/pdf. Com --exigir-slides, a falta de um deles é erro.
 
 Abra PASTA/index.html com dois cliques ou publique a pasta inteira no GitHub Pages. Se o texto original citar um arquivo que não
 entra no portal, a geração para. Ao final, cada arquivo passa pela trava de publicação.
@@ -56,7 +58,6 @@ PAGINAS = {
 }
 COPIADOS = ("web/", "datasets/", "laboratorios/")
 NIVEIS = {1: "básico", 2: "aplicação", 3: "desafio"}
-AVISO_SLIDES = "aguardam a autorização da UNIFOR para publicar o template"
 
 
 def config():
@@ -179,7 +180,7 @@ def moldura(pagina, titulo, corpo, trilha=(), extra=""):
 </main>
 <footer><div><p>UNIFOR · Prof. Me. Júlio Peixoto da Silva Júnior</p>
 <p>A Rede Aroeira é uma empresa fictícia, e seus dados são sintéticos. Este portal não coleta dados nem usa rastreadores.</p>
-<p>Todos os direitos reservados até a definição das licenças. As equações usam o KaTeX, de terceiros, com licença MIT.</p></div></footer>
+<p>Material sob <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a> e código sob licença MIT. A marca da UNIFOR, o template dos slides, de Maurício Moreira Neto, e o KaTeX são de terceiros e não entram nessas licenças.</p></div></footer>
 {js}<script src="{r("portal.js")}"></script>
 </body>
 </html>
@@ -218,6 +219,11 @@ def questoes(i):
     return arq, achado and achado.split("\n**Projeto final:**")[0].strip()
 
 
+def pdf_dos_slides(i):
+    """Os PDFs não ficam no Git: scripts/compilar.sh os grava aqui."""
+    return RAIZ / f"build/pdf/aula_{i:02d}.pdf"
+
+
 def pagina_aula(i):
     pagina, u, origem = f"aulas/aula_{i:02d}.html", unidade(i), f"notas/aula_{i:02d}.md"
     partes = secoes(sem_titulo(ler(origem))[1])
@@ -239,8 +245,8 @@ def pagina_aula(i):
     if m["web"]:
         itens.append(("Laboratório web", f'<a class="principal" href="{ligar(m["web"], pagina)}">{titulo_web(i)}</a>'))
     itens.append(("Notebook", cartao_notebook(i, pagina) or "Não há: a aula é a banca do projeto."))
-    pdf = f"slides/pdf/aula_{i:02d}.pdf"  # aparece quando os PDFs puderem ser publicados
-    itens.append(("Slides", f'<a href="{ligar(pdf, pagina)}">Slides em PDF</a>' if (RAIZ / pdf).is_file() else f"Os slides {AVISO_SLIDES}."))
+    pdf = f"slides/aula_{i:02d}.pdf"
+    itens.append(("Slides", f'<a href="{ligar(pdf, pagina)}">Slides em PDF</a>' if pdf_dos_slides(i).is_file() else "O PDF não foi gerado nesta cópia do portal."))
     mat = "".join(f"<dt>{t}</dt><dd>{v}</dd>" for t, v in itens)
     ind = "".join(f'<li><a href="#{a}">{html.escape(html.unescape(t))}</a></li>' for a, t in sumario)
     vizinhas = [(i - 1, "Aula anterior", "prev"), (i + 1, "Próxima aula", "next")]
@@ -312,7 +318,7 @@ def inicio():
 {blocos}
 <h2>Como usar este portal</h2>
 <ul class="prosa">
-<li>Cada <a href="aulas.html">aula</a> reúne a nota, o laboratório, o notebook e os exercícios.</li>
+<li>Cada <a href="aulas.html">aula</a> reúne slides, nota, laboratório, notebook e exercícios.</li>
 <li>Os <a href="web/index.html">{len(WEB)} laboratórios web</a> abrem no celular, sem instalação e sem conta.</li>
 <li>Os <a href="notebooks.html">notebooks</a> usam Python, no Google Colab ou no seu computador.</li>
 <li>O <a href="projeto.html">projeto final</a> é um dashboard, feito em grupo a partir da aula 30.</li>
@@ -429,7 +435,7 @@ def integrar_web(saida):
         f.write_text(t, encoding="utf-8")
 
 
-def gerar(saida):
+def gerar(saida, exigir_slides=False):
     """Grava o portal em `saida`, que precisa não existir ou ter sido criada por este script."""
     saida, marca = Path(saida), ".nojekyll"  # o arquivo também avisa ao GitHub Pages que não há nada a processar
     if saida.exists() and any(saida.iterdir()):
@@ -437,12 +443,18 @@ def gerar(saida):
             raise SystemExit(f"{saida} não está vazia e não parece ser um portal gerado. Escolha outra pasta.")
         shutil.rmtree(saida)
     shutil.copytree(RAIZ / "web", saida / "web")
-    for f in [*(RAIZ / "datasets").rglob("*.csv"), *(RAIZ / "laboratorios").glob("unidade_0?/lab??_*.ipynb"), *(RAIZ / "laboratorios").glob("unidade_0?/app_*.py"), *(RAIZ / "slides/pdf").glob("aula_??.pdf")]:
+    for f in [*(RAIZ / "datasets").rglob("*.csv"), *(RAIZ / "laboratorios").glob("unidade_0?/lab??_*.ipynb"), *(RAIZ / "laboratorios").glob("unidade_0?/app_*.py")]:
         destino = saida / f.relative_to(RAIZ)
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(f, destino)
     for n in ("site/portal.css", "site/portal.js", "requirements.txt"):
         shutil.copyfile(RAIZ / n, saida / Path(n).name)
+    pdfs = [pdf_dos_slides(i) for i in range(1, 37) if pdf_dos_slides(i).is_file()]
+    if exigir_slides and len(pdfs) < 36:
+        raise SystemExit(f"Há {len(pdfs)} de 36 PDFs em build/pdf. Rode scripts/compilar.sh.")
+    for f in pdfs:
+        (saida / "slides").mkdir(exist_ok=True)
+        shutil.copyfile(f, saida / "slides" / f.name)
     (saida / marca).touch()
     for nome, t in paginas().items():
         (saida / nome).parent.mkdir(exist_ok=True)
@@ -455,5 +467,6 @@ def gerar(saida):
 
 
 if __name__ == "__main__":
-    pasta = gerar(sys.argv[1] if len(sys.argv) > 1 else RAIZ / "build/portal")
+    destino = next((a for a in sys.argv[1:] if not a.startswith("-")), RAIZ / "build/portal")
+    pasta = gerar(destino, exigir_slides="--exigir-slides" in sys.argv)
     print(f"portal em {pasta}: {len(list(pasta.rglob('*.html')))} páginas")

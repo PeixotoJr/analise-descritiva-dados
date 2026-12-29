@@ -30,6 +30,8 @@ NOMES_PROIBIDOS = [
 ]
 # Os textos são montados em partes para que este arquivo não acuse a si mesmo.
 TEXTOS_PROIBIDOS = ["solução de " + "referência", "(uso do " + "professor)", "prova " + "escrita – gabarito", "duração sugerida:** " + "100 min"]
+# Quadros dos slides 12 e 20 com o enunciado das avaliações: na fonte e no PDF, onde o título pode vir sem espaços.
+TEXTOS_PROIBIDOS += ["av1, parte 2: " + "parecer descritivo", "av2: explicar, " + "prever e responder"]
 PADROES = {
     "chave do Google": r"AIza[0-9A-Za-z_\-]{30,}",
     "chave do GitHub": r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})",

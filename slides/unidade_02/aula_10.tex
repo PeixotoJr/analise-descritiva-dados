@@ -1,0 +1,362 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 10 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{10}{Quartis, Percentis e Boxplot}{Quartis e percentis}{Unidade II}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Que prazo prometer ao cliente?}
+  \begin{columns}[c]
+    \begin{column}{0.57\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ybar, bar width=9pt, ymin=0, ymax=285, xmin=0.3, xmax=14.8, xtick={1,...,14}, xlabel={Prazo de entrega (dias), site e aplicativo}, ylabel={Pedidos}, xticklabel style={font=\tiny}]
+          \addplot[fill=blue_theme, draw=blue_theme, bar shift=0pt] coordinates {(1,5)(2,54)(3,142)(4,203)(5,251)(6,223)};
+          \addplot[fill=red!80, draw=red, bar shift=0pt] coordinates {(7,200)(8,138)(9,98)(10,45)(11,23)(12,7)(13,4)(14,3)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small A média de entrega é 5,9 dias. O marketing quer anunciar:
+      \begin{alertblock}{``Receba em até 6 dias!''}
+        A promessa parece honesta.
+      \end{alertblock}
+      \begin{itemize}
+        \item Em 2025, foram 1.396 pedidos à distância.
+        \item 518 passaram de 6 dias: \textbf{37,1\%}.
+        \item Prometer a média é decepcionar mais de um terço.
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Calcular} quartis e percentis à mão.
+    \item \textbf{Interpretar} amplitude e intervalo interquartil.
+    \item \textbf{Construir} um boxplot e ler o que ele mostra e o que esconde.
+    \item \textbf{Definir} metas e promessas com base em percentis.
+  \end{enumerate}
+  \begin{block}{O que retomamos}
+    Mediana (aula 9), ogiva (aula 8) e cercas (aula 6).
+  \end{block}
+\end{frame}
+
+\section{Posição}
+\begin{frame}{Medidas de posição}
+  \centering
+  \begin{tikzpicture}
+    \draw[blue_theme, very thick] (0,0) -- (12,0);
+    \foreach \x/\t/\b in {0/{mín.}/0\%,3/{$Q_1=P_{25}$}/25\%,6/{$Q_2=P_{50}$}/50\%,9/{$Q_3=P_{75}$}/75\%,12/{máx.}/100\%}
+      {\draw[blue_theme, thick] (\x,-0.12)--(\x,0.12); \node[font=\scriptsize, above] at (\x,0.12) {\t}; \node[font=\scriptsize, below] at (\x,-0.12) {\b};}
+    \draw[red, thick] (10.8,-0.12)--(10.8,0.12); \node[font=\scriptsize, red, above] at (10.8,0.12) {$P_{90}$}; \node[font=\scriptsize, red, below] at (10.8,-0.12) {90\%};
+    \draw[decorate, green_ufc, thick] (3,-0.7) -- (9,-0.7) node[midway, below, font=\scriptsize] {metade central dos dados: $IQR = Q_3-Q_1$};
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Percentil $P_k$:} valor que deixa cerca de $k\%$ dos dados até ele.
+    \item \textbf{Por que existe:} a média não diz o que acontece com quem está \textbf{longe} do centro, e é ali que moram a reclamação, o risco e o luxo.
+    \item \textbf{Cuidado com os nomes:} percentil é um \textbf{valor} da variável, em dias ou reais; porcentagem é a fração de casos.
+  \end{itemize}
+  \gestor{``$P_{90}=9$ dias'' lê-se: ao menos nove em cada dez pedidos chegam em até 9 dias.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: quartis e $P_{90}$ à mão}
+  \small Prazos de 11 pedidos: 2, 3, 4, 4, 5, \textbf{6}, 6, 7, 8, 9, 15 (já em ordem).
+  \begin{enumerate}
+    \item<1-> \textbf{Mediana:} posição $(11+1)/2 = 6$. Valor: \textbf{6}.
+    \item<2-> \textbf{$Q_1$:} mediana de 2, 3, 4, 4, 5: \textbf{4}. \quad \textbf{$Q_3$:} mediana de 6, 7, 8, 9, 15: \textbf{8}.
+    \item<3-> \textbf{$IQR$:} $8-4 = 4$ dias.
+    \item<4-> \textbf{$P_{90}$:} $0{,}90\times11 = 9{,}9$; arredonde para cima, posição 10. Valor: \textbf{9}.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Metade central dos pedidos: entre 4 e 8 dias. Uma promessa de 9 dias falharia uma vez em onze.
+  \end{block}
+  \alertbox{\small Existem várias convenções. O pandas interpola e dá $Q_3=7{,}5$. Em bases grandes, a diferença some. Diga qual usou.}}
+\end{frame}
+
+\begin{frame}{Amplitude e intervalo interquartil}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Amplitude}
+        $\text{máx.} - \text{mín.} = 15-2 = 13$ dias.
+        \begin{itemize}
+          \item Fácil de explicar.
+          \item Depende de \textbf{dois} valores.
+          \item Só cresce quando chegam mais dados.
+          \item Sem o 15, cairia para 7.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Intervalo interquartil}
+        $Q_3 - Q_1 = 8-4 = 4$ dias.
+        \begin{itemize}
+          \item Largura da metade central.
+          \item Resiste a extremos.
+          \item Ignora as pontas, de propósito.
+          \item Sem o 15, iria de 4 para 3.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item \textbf{Combinação usual:} mediana com $IQR$; média com desvio-padrão (aula 11).
+  \end{itemize}
+  \gestor{amplitude serve para saber se algo impossível entrou na base. Para comparar processos, use o $IQR$.}
+\end{frame}
+
+\begin{frame}{Decidir a promessa pelo percentil}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \centering\small
+      \begin{tabular}{rrr}
+        \toprule Promessa & Cumpre & Decepciona\\ (dias) & (\%) & em 1.396\\\midrule
+        6 & 62,9 & 518\\ 7 & 77,2 & 318\\ 8 & 87,1 & 180\\ \rowcolor{green_ufc!20} 9 & 94,1 & 82\\ 10 & 97,3 & 37\\ 11 & 99,0 & 14\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \small
+      \begin{itemize}
+        \item De 6 para 9 dias, os decepcionados caem de 518 para 82.
+        \item De 9 para 11, evitam-se só mais 68, e o anúncio fica pior.
+        \item O \textbf{joelho} da curva ajuda a escolher.
+      \end{itemize}
+      \begin{block}{O que falta para decidir}
+        Quantas vendas se perdem ao anunciar 9 em vez de 6 dias? Os dados de entrega não dizem. Um teste com dois anúncios diria.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \gestor{prometa um percentil alto; melhore a operação olhando a mediana e o $IQR$.}
+\end{frame}
+
+\section{Boxplot}
+\begin{frame}{Boxplot: cinco números em um desenho}
+  \centering
+  \begin{tikzpicture}[x=0.72cm]
+    \draw[seta] (0,-1.1) -- (16.5,-1.1) node[right, font=\scriptsize] {dias}; \foreach \x in {0,2,...,16} {\draw (\x,-1.16)--(\x,-1.04); \node[font=\tiny] at (\x,-1.38) {\x};}
+    \draw[blue_theme, thick] (2,0)--(4,0) (8,0)--(9,0) (2,-0.25)--(2,0.25) (9,-0.25)--(9,0.25);
+    \draw[blue_theme, thick, fill=white] (4,-0.45) rectangle (8,0.45); \draw[red, very thick] (6,-0.45)--(6,0.45); \fill[red] (15,0) circle (2.5pt);
+    \draw[green_ufc, dashed, thick] (14,-0.95)--(14,0.75) node[above, font=\scriptsize] {cerca: $8+1{,}5\cdot4=14$};
+    \foreach \x/\t in {2/{menor valor\\dentro da cerca},4/{$Q_1$},6/{mediana},8/{$Q_3$}} \node[font=\scriptsize, align=center, above] at (\x,0.5) {\t};
+    \node[font=\scriptsize, align=center] at (10.6,0) {maior valor\\dentro da cerca}; \node[font=\scriptsize, red, below] at (15,-0.15) {15};
+  \end{tikzpicture}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Caixa:} metade central. \textbf{Linha:} mediana. \textbf{Hastes:} até o último ponto \textbf{observado} dentro das cercas, e não até a cerca \cite{tukey1977}.
+    \item \textbf{Pontos:} além das cercas. São candidatos a investigação, não a exclusão.
+    \item Mediana fora do meio da caixa, ou uma haste bem maior, sugere assimetria.
+  \end{itemize}
+  \simplebox{\small Cada trecho tem cerca de 25\% dos dados. Haste comprida quer dizer dados \textbf{espalhados}, não mais dados.}
+\end{frame}
+
+\begin{frame}{Comparar grupos: onde o boxplot brilha}
+  \begin{tikzpicture}
+    \begin{axis}[width=\textwidth, height=4.2cm, xmin=0, xmax=3600, ymin=0.4, ymax=4.7, ytick={1,2,3,4}, yticklabels={Utilidades,Eletro,Móveis,Informática}, xlabel={Valor do pedido (R\$), sem os pontos além das cercas}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}, boxplot/draw direction=x]
+      \addplot[blue_theme, thick, fill=yellow!50, boxplot prepared={draw position=1, lower whisker=36, lower quartile=134, median=215, upper quartile=310, upper whisker=571}] coordinates {};
+      \addplot[blue_theme, thick, fill=yellow!50, boxplot prepared={draw position=2, lower whisker=271, lower quartile=604, median=803, upper quartile=1078, upper whisker=1787}] coordinates {};
+      \addplot[blue_theme, thick, fill=yellow!50, boxplot prepared={draw position=3, lower whisker=321, lower quartile=817, median=1053, upper quartile=1429, upper whisker=2284}] coordinates {};
+      \addplot[blue_theme, thick, fill=yellow!50, boxplot prepared={draw position=4, lower whisker=463, lower quartile=980, median=1268, upper quartile=1710, upper whisker=2801}] coordinates {};
+    \end{axis}
+  \end{tikzpicture}
+  \small
+  \begin{itemize}
+    \item \textbf{Posição:} informática tem a maior mediana, R\$ 1.268; utilidades, a menor, R\$ 215.
+    \item \textbf{Dispersão:} quanto maior o valor típico, mais larga a caixa. É comum em dinheiro.
+    \item \textbf{Sobreposição:} três quartos dos pedidos de utilidades (até R\$ 310) custam menos que o móvel mais barato.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{O que o boxplot esconde}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.2cm, ybar, bar width=7pt, ymin=0, ymax=9, xmin=0, xmax=10, xtick={1,3,5,7,9}, ytick=\empty, title={Turno A}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,2)(2,3)(3,4)(4,5)(5,6)(6,5)(7,4)(8,3)(9,2)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \begin{tikzpicture}[x=0.5cm]
+        \draw[thick, blue_theme] (1,0)--(3,0) (7,0)--(9,0); \draw[thick, blue_theme, fill=white] (3,-0.25) rectangle (7,0.25); \draw[red, very thick] (5,-0.25)--(5,0.25);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.2cm, ybar, bar width=7pt, ymin=0, ymax=9, xmin=0, xmax=10, xtick={1,3,5,7,9}, ytick=\empty, title={Turno B}]
+          \addplot[fill=red!80, draw=red] coordinates {(1,1)(2,7)(3,8)(4,0.6)(5,0.8)(6,0.6)(7,8)(8,7)(9,1)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \begin{tikzpicture}[x=0.5cm]
+        \draw[thick, blue_theme] (1,0)--(3,0) (7,0)--(9,0); \draw[thick, blue_theme, fill=white] (3,-0.25) rectangle (7,0.25); \draw[red, very thick] (5,-0.25)--(5,0.25);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  {\scriptsize Desenho esquemático.}\small
+  \begin{itemize}
+    \item O mesmo boxplot, formas opostas. Em B, quase ninguém está na mediana.
+    \item Esconde também o \textbf{tamanho} do grupo: 8 casos parecem 800.
+  \end{itemize}
+  \successbox{\small \textbf{Boa prática:} escreva o $n$ de cada grupo e olhe o histograma antes de publicar o boxplot.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: a entrega por canal}
+  \centering\footnotesize
+  \begin{tabular}{lrrrrrr}
+    \toprule Canal & $n$ & $Q_1$ & Mediana & $Q_3$ & $P_{90}$ & $IQR$\\\midrule
+    Loja & 1.604 & 1 & 2 & 3 & 4 & 2\\ Site & 881 & 4 & 6 & 7 & 9 & 3\\ Aplicativo & 515 & 4 & 6 & 7 & 9 & 3\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright
+  \begin{enumerate}
+    \item \textbf{Site e aplicativo:} os cinco resumos são iguais. O \textbf{prazo} é o mesmo.
+    \item \textbf{Mas o aplicativo atrasa mais:} 21,4\% contra 13,8\% (aula 3).
+    \item \textbf{Hipótese:} se a entrega leva o mesmo tempo e atrasa mais, talvez o aplicativo \textbf{prometa} prazos menores.
+  \end{enumerate}
+  \begin{block}{Interpretação}
+    O problema pode estar na promessa, não no caminhão. Trocar a transportadora resolveria?
+  \end{block}
+  {\footnotesize\textbf{Limitação:} a base não registra o prazo prometido. É a próxima variável a pedir.}
+\end{frame}
+
+\begin{frame}{Metas por percentil: use com cuidado}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Funciona bem}
+        \begin{itemize}
+          \item Prazo e tempo de espera: $P_{90}$ ou $P_{95}$.
+          \item Faixa salarial de mercado: $P_{25}$ a $P_{75}$.
+          \item Estoque: percentil da demanda (aula 4).
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Pode dar errado}
+        \begin{itemize}
+          \item ``Todos acima da mediana'': impossível, por definição.
+          \item ``Demitir os 10\% piores'': sempre haverá 10\% piores, mesmo se todos forem ótimos.
+          \item $P_{99}$ com 50 casos: é só o maior valor.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \gestor{percentil compara com o \textbf{grupo}. Para saber se o serviço é bom, compare com uma \textbf{meta} fixa.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Calcular quartil sem ordenar.
+      \item Levar a haste até a cerca, e não até o último dado.
+      \item Ler haste longa como ``mais gente ali''.
+      \item Fazer média de percentis de lojas para obter o percentil da rede.
+      \item Confundir ``estar no percentil 80'' com ``acertar 80\%''.
+      \item Prometer a média.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Percentil da rede se calcula com os \textbf{dados} de todas as lojas juntos.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Tempo de espera no telefone, em minutos:
+  \begin{center}
+    \textbf{Manhã:} 1, 2, 2, 3, 3, 4, 5, 5, 6, 7, 9 \qquad \textbf{Tarde:} 2, 4, 5, 6, 6, 7, 8, 9, 10, 12, 25
+  \end{center}
+  \begin{enumerate}
+    \item Calcule mínimo, $Q_1$, mediana, $Q_3$, máximo e cercas de cada turno.
+    \item Desenhe os dois boxplots na \textbf{mesma} escala.
+    \item Calcule o $P_{90}$ de cada turno.
+    \item A gerência quer anunciar ``atendimento em até 6 minutos''. O que você responde, por turno?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    A resposta diz que fração dos clientes a promessa deixaria de atender.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 10: calibrar uma promessa}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+dist = ped[ped["canal"] != "Loja"]
+x = dist["prazo_entrega_dias"]
+
+x.quantile([.25, .50, .75, .90])   # percentis
+(x <= 9).mean()     # que parcela a promessa cumpre?
+
+# percentis por grupo
+(ped.groupby("canal")["prazo_entrega_dias"]
+    .quantile([.5, .9]).unstack())
+
+px.box(ped, x="canal", y="prazo_entrega_dias",
+       points="outliers")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab10\_quantis}.
+          \item Mova a promessa e veja quantos se decepcionam.
+          \item Dê um custo a cada decepção e a cada dia a mais no anúncio.
+          \item Edite 11 valores e veja o boxplot reagir.
+          \item Compare duas formas com a mesma caixa.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Para 5, 7, 8, 10, 12, 13, 18, calcule mediana, quartis, $IQR$ e cercas.
+    \item Um salário de R\$ 4.000 está no $P_{80}$ da empresa. Escreva a frase correta.
+    \item O $P_{95}$ do tempo de entrega é 48 h. Em 2.000 entregas, quantas passam disso, no máximo?
+    \item Duas lojas têm $P_{90}$ de 5 e 9 dias. O $P_{90}$ das duas juntas é 7? Explique.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade II, questões 14 a 17.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Percentil}
+        O valor que deixa $k\%$ dos casos até ele. Base para promessas.
+      \end{block}
+      \begin{block}{$IQR$}
+        Largura da metade central. Resiste a extremos.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Boxplot}
+        Compara grupos em pouco espaço. Esconde picos e tamanho.
+      \end{block}
+      \begin{block}{Decisão}
+        Prometa um percentil alto, gerencie a mediana.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} duas lojas faturam o mesmo em média. Uma delas tira o sono do gerente. Como medir isso?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até três linhas}
+    Um hospital anuncia ``espera mediana de 20 minutos''. O $P_{95}$ é de 3 horas. O anúncio é falso? O que você acrescentaria?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem costuma ficar nos 5\% que a promessa não alcança? É sempre o mesmo grupo de pessoas?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{doane2014,tukey1977}.
+\end{frame}
+
+\encerramento
+\end{document}

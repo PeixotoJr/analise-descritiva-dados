@@ -1,0 +1,391 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 01 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{01}{Dados e Decisão: da Pergunta à Evidência}{Dados e decisão}{Unidade I}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{A receita despencou?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, ybar, bar width=26pt, ymin=0, ymax=8.5, enlarge x limits=0.5,
+          symbolic x coords={dez/2024,jan/2025}, xtick=data, ylabel={Receita (R\$ milhões)}, nodes near coords,
+          every node near coord/.append style={font=\scriptsize, /pgf/number format/.cd, use comma, fixed, precision=2}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(dez/2024,7.02) (jan/2025,4.87)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small A diretora da \textbf{Rede Aroeira} abre a reunião:
+      \begin{alertblock}{``Caímos 31\% em um mês''}
+        \small Vamos cortar o orçamento de marketing hoje.
+      \end{alertblock}
+      \begin{itemize}
+        \item A conta está certa?
+        \item A \textbf{conclusão} está certa?
+        \item O que você pediria antes de decidir?
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{A mesma receita, com contexto}
+  \begin{tikzpicture}
+    \begin{axis}[width=\textwidth, height=5cm, ymin=0, ymax=8.5, xmin=1, xmax=24.6, ylabel={Receita (R\$ milhões)},
+      xtick={1,6,13,18,24}, xticklabels={jan/24,jun/24,jan/25,jun/25,dez/25}, xticklabel style={font=\tiny}]
+      \addplot[blue_theme, very thick, mark=*, mark size=1.3pt] coordinates {(1,4.793)(2,4.777)(3,5.159)(4,4.754)(5,4.759)(6,4.887)(7,4.914)(8,5.151)(9,4.804)(10,4.662)(11,6.979)(12,7.018)(13,4.868)(14,5.091)(15,4.904)(16,4.685)(17,5.534)(18,5.118)(19,5.079)(20,5.112)(21,4.895)(22,5.054)(23,7.013)(24,7.728)};
+      \node[font=\scriptsize, red, anchor=south] at (axis cs:11.5,7.2) {pico de fim de ano};
+      \draw[seta, green_ufc] (axis cs:1,3.6) -- (axis cs:13,3.6) node[midway, below, font=\scriptsize] {mesmo mês, ano anterior: $+1{,}6\%$};
+    \end{axis}
+  \end{tikzpicture}
+  \small
+  \begin{itemize}
+    \item Todo novembro e dezembro sobem. Janeiro volta ao normal.
+    \item Janeiro de 2025 \textbf{superou} janeiro de 2024: 4,87 contra 4,79 milhões.
+  \end{itemize}
+  \gestor{o número estava certo; a \textbf{comparação} é que era inadequada.}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Distinguir} dado, informação e decisão.
+    \item \textbf{Reconhecer} os quatro tipos de análise nos negócios.
+    \item \textbf{Transformar} uma pergunta vaga em pergunta analisável.
+    \item \textbf{Separar} mudança real de oscilação comum.
+  \end{enumerate}
+  \begin{block}{Roteiro do encontro (120 min)}
+    \small Problema 10 \textbar\ Conceitos 35 \textbar\ Exemplos 20 \textbar\ Laboratório 40 \textbar\ Discussão 10 \textbar\ Questão de saída 5
+  \end{block}
+\end{frame}
+
+\begin{frame}{A disciplina em quatro movimentos}
+  \centering
+  \begin{tikzpicture}[node distance=0.55cm]
+    \node[cx, text width=2.7cm] (a) {\textbf{Unidade I}\\Preparar\\\scriptsize aulas 1 a 6};
+    \node[cx, text width=2.7cm, right=of a] (b) {\textbf{Unidade II}\\Descrever\\\scriptsize aulas 7 a 12};
+    \node[cx, text width=2.7cm, right=of b] (c) {\textbf{Unidade III}\\Modelar\\\scriptsize aulas 13 a 20};
+    \node[cg, text width=2.7cm, right=of c] (d) {\textbf{Unidade IV}\\Comunicar\\\scriptsize aulas 21 a 36};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+    \node[font=\scriptsize, below=0.2cm of a] {base confiável};
+    \node[font=\scriptsize, below=0.2cm of b] {retrato do negócio};
+    \node[font=\scriptsize, below=0.2cm of c] {relações e risco};
+    \node[font=\scriptsize, below=0.2cm of d] {\textit{dashboard}};
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{AV1:} aula 12. \textbf{AV2:} aula 20. \textbf{AV3:} aula 36, com projeto em grupo.
+    \item Frequência mínima para aprovação: 75\%.
+    \item Uma só empresa, do começo ao fim: a base que limparemos nas aulas 5 e 6 alimentará o \textit{dashboard} final.
+  \end{itemize}
+\end{frame}
+
+\section{Conceitos}
+\begin{frame}{Dado não é informação}
+  \centering
+  \begin{tikzpicture}[node distance=0.7cm]
+    \node[cx, text width=3cm] (a) {\textbf{Dado}\\\texttt{4868}\\\scriptsize registro sem contexto};
+    \node[cx, text width=3.6cm, right=of a] (b) {\textbf{Informação}\\Receita de jan/2025: R\$ 4,87 mi, 1,6\% acima de jan/2024\\\scriptsize dado com contexto};
+    \node[cg, text width=3.6cm, right=of b] (c) {\textbf{Decisão}\\Manter o marketing e planejar o estoque de novembro\\\scriptsize ação sob responsabilidade};
+    \draw[seta] (a)-- (b); \draw[seta] (b)-- (c);
+  \end{tikzpicture}
+  \par\vspace{0.5cm}\raggedright\small
+  \begin{itemize}
+    \item O contexto responde: \textbf{o quê}, \textbf{onde}, \textbf{quando}, em que \textbf{unidade} e \textbf{comparado a quê}.
+    \item Dados não decidem. Pessoas decidem, com dados, critérios e valores.
+  \end{itemize}
+  \gestor{antes de reagir a um número, pergunte ``comparado a quê?''.}
+\end{frame}
+
+\begin{frame}{As peças de uma base de dados}
+  \centering\footnotesize
+  \begin{tabular}{rrrlrr}
+    \toprule
+    id\_pedido & data & id\_cliente & categoria & quantidade & valor\_total\\
+    \midrule
+    500001 & 01/01/2025 & 10029 & Móveis & 1 & 941,22\\
+    500002 & 01/01/2025 & 10271 & Utilidades & 3 & 273,54\\
+    \rowcolor{yellow!40} 500003 & 01/01/2025 & 10532 & Eletro & 1 & 1.172,81\\
+    500004 & 01/01/2025 & 10954 & Eletro & 1 & 719,96\\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Unidade de observação:} o que cada linha representa. Aqui, um \textbf{pedido}.
+    \item \textbf{Variável:} característica registrada em cada coluna.
+    \item \textbf{Observação:} os valores de uma linha.
+  \end{itemize}
+  \begin{alertblock}{Armadilha}
+    \small ``Quantos clientes temos?'' não se responde contando linhas desta tabela: um cliente pode ter vários pedidos.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Quatro tipos de análise}
+  \centering\small
+  \begin{tabular}{p{2.3cm}p{4.2cm}p{6.1cm}}
+    \toprule
+    Tipo & Pergunta & Na Rede Aroeira\\
+    \midrule
+    \textbf{Descritiva} & O que aconteceu? & Atrasaram 10,7\% dos pedidos em 2025.\\
+    \textbf{Diagnóstica} & Por que pode ter acontecido? & O atraso se concentra no aplicativo?\\
+    \textbf{Preditiva} & O que pode acontecer? & Quais clientes têm maior risco de cancelar?\\
+    \textbf{Prescritiva} & O que fazer? & A quem oferecer retenção, com este orçamento?\\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Esta disciplina cobre a \textbf{descritiva} a fundo e chega à fronteira da preditiva, na Unidade III.
+    \item Pular a descritiva é modelar dados que ninguém conferiu.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{O ciclo que usaremos em toda aula}
+  \centering
+  \begin{tikzpicture}
+    \foreach \i/\t/\e in {0/Problema/cx,1/Dados/cx,2/Análise/cx,3/Visualização/cx,4/Interpretação/cx,5/Decisão/cg}
+      \node[\e, minimum width=2.05cm, minimum height=0.8cm] (n\i) at (2.42*\i,0) {\textbf{\t}};
+    \foreach \i/\j in {0/1,1/2,2/3,3/4,4/5} \draw[seta] (n\i)--(n\j);
+    \draw[seta, red, dashed] (n5.south) -- ++(0,-0.6) -| node[pos=0.25, below, font=\scriptsize, text=red] {a decisão gera novas perguntas e novos dados} (n0.south);
+  \end{tikzpicture}
+  \par\vspace{0.35cm}\raggedright\small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Onde se erra mais}
+        \small No \textbf{começo} (pergunta mal feita) e no \textbf{fim} (conclusão maior que a evidência).
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Onde se gasta mais esforço}
+        \small Em \textbf{dados}: conferir, corrigir e documentar. É o tema das aulas 5 e 6.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Pergunta}
+\begin{frame}{Da pergunta vaga à pergunta analisável}
+  \small Uma pergunta analisável tem \textbf{cinco} componentes:
+  \begin{center}
+    \begin{tikzpicture}[node distance=0.25cm]
+      \node[cx, text width=2.25cm] (a) {\textbf{Variável}\\\scriptsize o que medir};
+      \node[cx, text width=2.25cm, right=of a] (b) {\textbf{Unidade}\\\scriptsize de quem};
+      \node[cx, text width=2.25cm, right=of b] (c) {\textbf{Período}\\\scriptsize quando};
+      \node[cx, text width=2.25cm, right=of c] (d) {\textbf{Comparação}\\\scriptsize com quê};
+      \node[cg, text width=2.25cm, right=of d] (e) {\textbf{Decisão}\\\scriptsize para quê};
+    \end{tikzpicture}
+  \end{center}
+  \begin{alertblock}{Vaga}
+    Nossas entregas estão ruins?
+  \end{alertblock}
+  \begin{exampleblock}{Analisável}
+    Em 2025, a \textbf{proporção de pedidos atrasados} do \textbf{aplicativo} foi maior que a da \textbf{loja}, a ponto de justificar \textbf{trocar a transportadora}?
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: ``As vendas do site estão boas?''}
+  \small
+  \begin{enumerate}
+    \item<1-> \textbf{Variável.} ``Vendas'' é receita, número de pedidos ou valor médio? Escolha: valor total por pedido.
+    \item<2-> \textbf{Unidade.} Pedidos feitos no canal Site.
+    \item<3-> \textbf{Período.} Ano de 2025.
+    \item<4-> \textbf{Comparação.} Pedidos feitos nas lojas físicas.
+    \item<5-> \textbf{Decisão.} Manter ou não o frete grátis do site.
+  \end{enumerate}
+  \uncover<6->{%
+  \begin{exampleblock}{Pergunta final}
+    Em 2025, o valor médio por pedido no site foi próximo ao das lojas, de modo que o frete grátis não atraia só pedidos pequenos?
+  \end{exampleblock}
+  \centering
+  \begin{tabular}{lrrr}
+    \toprule Canal & Pedidos & Receita (R\$) & Valor médio (R\$)\\\midrule
+    Site & 881 & 775.148 & 879,8\\ Loja & 1.604 & 1.411.526 & 880,0\\\bottomrule
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}{Interpretando o exemplo 1}
+  \small
+  \begin{itemize}
+    \item O valor médio é praticamente igual: R\$ 879,8 no site e R\$ 880,0 na loja.
+    \item A receita da loja é maior porque ela tem \textbf{mais pedidos}, não pedidos maiores.
+  \end{itemize}
+  \begin{block}{O que os dados sustentam}
+    O site não atrai pedidos menores que a loja, em média.
+  \end{block}
+  \begin{alertblock}{O que os dados \underline{não} sustentam}
+    ``O frete grátis funciona.'' Não sabemos quanto se venderia sem ele, nem quanto ele custa.
+  \end{alertblock}
+  \gestor{responder parte da pergunta com honestidade vale mais que responder tudo sem base.}
+\end{frame}
+
+\begin{frame}{Total ou taxa? A comparação justa}
+  \centering\small
+  \begin{tabular}{lrrr}
+    \toprule Canal & Pedidos & Atrasados & Atrasados por 100 pedidos\\\midrule
+    Loja & 1.604 & 88 & 5,5\\
+    Site & 881 & \textbf{122} & 13,8\\
+    Aplicativo & 515 & 110 & \textbf{21,4}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Pelo \textbf{total}, o pior canal é o site. Pela \textbf{taxa}, é o aplicativo.
+    \item O total responde ``onde há mais trabalho?''. A taxa responde ``onde o processo falha mais?''.
+  \end{itemize}
+  \[ \text{taxa} = \frac{\text{casos}}{\text{oportunidades de ocorrer}} = \frac{110}{515} = 0{,}214 = 21{,}4\% \]
+  \sint
+\end{frame}
+
+\section{Variabilidade}
+\begin{frame}{Tudo varia. Quando a variação importa?}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.2cm, ymin=4.2, ymax=6, xmin=0.5, xmax=10.5, xtick={1,...,10}, xlabel={Mês de 2025 (sem nov. e dez.)}, ylabel={R\$ milhões}, /pgf/number format/use comma]
+          \addplot[draw=none, fill=yellow!35] coordinates {(0.5,4.809)(10.5,4.809)(10.5,5.259)(0.5,5.259)} \closedcycle;
+          \addplot[green_ufc, dashed, thick] coordinates {(0.5,5.034)(10.5,5.034)};
+          \addplot[blue_theme, thick, mark=*] coordinates {(1,4.868)(2,5.091)(3,4.904)(4,4.685)(5,5.534)(6,5.118)(7,5.079)(8,5.112)(9,4.895)(10,5.054)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small
+      \begin{itemize}
+        \item Média: 5,03 milhões.
+        \item Faixa clara: distância típica até a média, cerca de 0,22 milhão para cada lado.
+        \item Abril caiu 4,5\% sobre março. É \textbf{oscilação comum}?
+        \item Maio, com 5,53, é o mês que mais pede explicação.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{reagir a toda oscilação custa caro. Primeiro conheça o tamanho normal da variação.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: abril foi um mês ruim?}
+  \small Usaremos a média (5,034) e a distância típica (0,225), que calcularemos à mão na aula 11.
+  \begin{enumerate}
+    \item<1-> \textbf{Distância até a média:} $4{,}685 - 5{,}034 = -0{,}349$ milhão.
+    \item<2-> \textbf{Em distâncias típicas:} $-0{,}349 \div 0{,}225 = -1{,}55$.
+    \item<3-> \textbf{Maio:} $(5{,}534-5{,}034) \div 0{,}225 = 2{,}22$.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    Abril ficou 1,55 distância típica abaixo da média: baixo, mas não raro. Maio ficou a 2,22: vale investigar primeiro \textbf{o que deu certo} em maio.
+  \end{block}
+  \begin{alertblock}{Limitação}
+    São só dez meses. A régua é útil para priorizar investigação, não para provar causa.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \small
+    \begin{itemize}
+      \item Comparar períodos com sazonalidade diferente: dezembro com janeiro.
+      \item Comparar totais de grupos de tamanhos diferentes.
+      \item Contar linhas sem saber o que é uma linha.
+      \item Procurar dados que confirmem uma decisão já tomada.
+      \item Dizer ``os dados provam'' quando eles apenas \textbf{sugerem}.
+    \end{itemize}
+  \end{alertblock}
+  \begin{exampleblock}{Teste rápido antes de apresentar um número}
+    \small Comparado a quê? Quanto isso costuma variar? Que decisão muda se eu estiver errado?
+  \end{exampleblock}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (10 min)}
+  \small Reescreva cada pergunta com os cinco componentes: variável, unidade, período, comparação e decisão.
+  \begin{enumerate}
+    \item Nossos clientes estão satisfeitos?
+    \item O aplicativo vale a pena?
+    \item Estamos gastando muita energia nas lojas?
+    \item O marketing funciona?
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    Outra dupla deve conseguir dizer, só lendo a pergunta, \textbf{qual coluna} usar e \textbf{qual conta} fazer.
+  \end{block}
+  \alertbox{\small A pergunta 4 esconde uma palavra de causa. Quais dados seriam necessários para respondê-la? Voltaremos a isso na aula 13.}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 1: primeiro contato com a base}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+\begin{lstlisting}
+import pandas as pd
+ped = pd.read_csv("pedidos.csv")
+
+ped.shape          # linhas e colunas
+ped.head()         # primeiras linhas
+
+# taxa de atraso por canal
+ped.groupby("canal")["atrasou"].mean()
+\end{lstlisting}
+      \small Como \texttt{atrasou} vale 0 ou 1, sua média é a \textbf{proporção} de atrasos.
+
+      \vspace{0.2cm}Nunca programou? O código vem pronto e comentado: você altera controles e interpreta.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab01\_primeiro\_contato} no Colab.
+          \item Diga a unidade de observação de cada base.
+          \item Use os filtros de canal, categoria e mês.
+          \item Alterne entre total e taxa: o pior canal muda?
+          \item Responda às questões em texto.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Dê a unidade de observação de: (a) uma tabela de notas fiscais; (b) o consumo mensal de energia por loja.
+    \item A loja A teve 40 reclamações em 800 vendas; a B, 25 em 250. Qual precisa de mais atenção? Justifique com uma taxa.
+    \item Classifique em descritiva, diagnóstica, preditiva ou prescritiva: ``Quantas unidades comprar para novembro?''
+    \item Um gerente compara fevereiro (28 dias) com março (31 dias). Que ajuste você sugere?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade I, questões 1 a 4. O gabarito comentado fica com o professor.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Conceitos}
+        \small Dado $+$ contexto $=$ informação. Informação $+$ critério $=$ decisão fundamentada.
+      \end{block}
+      \begin{block}{Pergunta analisável}
+        \small Variável, unidade, período, comparação e decisão.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Comparação justa}
+        \small Taxa em vez de total. Mesmo período em vez do mês anterior.
+      \end{block}
+      \begin{block}{Variação}
+        \small Tudo oscila. Conheça o tamanho normal antes de reagir.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} nem todo número é uma quantidade. Por que a média do CEP não existe?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até três linhas}
+    A Rede Aroeira vendeu R\$ 7,73 milhões em dezembro de 2025 e R\$ 5,05 milhões em outubro. Um colega propõe premiar a equipe pelo ``crescimento de 53\%''. O que você perguntaria antes de aprovar?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Pense em uma decisão recente, sua ou da sua empresa, tomada com base em um número. Qual era a comparação? Era a melhor possível?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{becker2015,anderson2020}.
+\end{frame}
+
+\encerramento
+\end{document}

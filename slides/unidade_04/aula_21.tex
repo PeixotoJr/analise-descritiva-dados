@@ -1,0 +1,374 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 21 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{21}{Fundamentos da Visualização e Percepção}{Percepção visual}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Três segundos}
+  \small Variação da receita de cada loja, 2025 contra 2024. \textbf{Quais lojas caíram?} \sint
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lr@{\qquad}lr}
+        \toprule Loja & \% & Loja & \%\\\midrule L01 & 0,4 & L07 & $-0{,}6$\\ L02 & 9,3 & L08 & 2,2\\ L03 & 10,6 & L09 & 3,6\\ L04 & 12,3 & L10 & 3,6\\ L05 & 0,7 & L11 & 4,1\\ L06 & $-2{,}0$ & L12 & 3,1\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \uncover<2->{\begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xbar, bar width=6pt, bar shift=0pt, xmin=-3.5, xmax=14, ytick={1,...,12}, yticklabels={L06,L07,L01,L05,L08,L12,L09,L10,L11,L02,L03,L04}, yticklabel style={font=\tiny}, xlabel={Variação (\%)}, axis y line*=left, enlarge y limits=0.05]
+          \addplot[fill=red, draw=red] coordinates {(-2,1)(-0.6,2)}; \addplot[fill=blue_theme, draw=blue_theme] coordinates {(0.4,3)(0.7,4)(2.2,5)(3.1,6)(3.6,7)(3.6,8)(4.1,9)(9.3,10)(10.6,11)(12.3,12)};
+        \end{axis}
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+  \uncover<3->{\begin{itemize}
+    \item Os números são os mesmos. O que mudou foi o \textbf{trabalho} do leitor.
+    \item E quais três cresceram mais? Que loja está no meio?
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Explicar} quando um gráfico vence uma tabela, e o contrário.
+    \item \textbf{Separar} marcas e canais visuais.
+    \item \textbf{Ordenar} os canais pela precisão com que os lemos.
+    \item \textbf{Usar} atributos pré-atentivos para guiar o olhar.
+    \item \textbf{Aplicar} princípios de agrupamento (Gestalt).
+  \end{enumerate}
+  \begin{block}{O que muda na Unidade IV}
+    Sabemos preparar, descrever e modelar. Agora, \textbf{comunicar}: gráficos até a aula 28, \textit{dashboards} da 29 em diante.
+  \end{block}
+\end{frame}
+
+\section{Por quê}
+\begin{frame}{Para que serve um gráfico}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Explorar: para você}
+        \begin{itemize}
+          \item Rápido, feio e em quantidade.
+          \item Você ainda não sabe a resposta.
+          \item Ex.: os histogramas da aula 8.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Explicar: para outra pessoa}
+        \begin{itemize}
+          \item Um, escolhido e cuidado.
+          \item Você já sabe a resposta.
+          \item Ex.: o gráfico do parecer.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\centering\footnotesize
+  \begin{tabular}{ll}
+    \toprule Prefira tabela quando & Prefira gráfico quando\\\midrule
+    o leitor precisa do valor exato & importa a forma, a tendência ou a exceção\\
+    são poucos números & são muitos números\\
+    há unidades muito diferentes & a comparação é entre valores da mesma unidade\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright
+  \gestor{não leve à reunião os gráficos de exploração.}
+\end{frame}
+
+\begin{frame}{Marcas e canais}
+  \small Todo gráfico traduz dados em \textbf{marcas} (o que se desenha) e \textbf{canais} (como a marca varia) \cite{munzner2014}.
+  \begin{center}
+    \begin{tikzpicture}
+      \begin{scope}[font=\footnotesize]
+        \node[anchor=west] at (0,1.9) {\textbf{Marcas}}; \fill[blue_theme] (0.3,1.3) circle (3pt); \node[anchor=west] at (0.6,1.3) {ponto}; \draw[blue_theme, very thick] (2.2,1.2)--(2.9,1.45); \node[anchor=west] at (3,1.3) {linha}; \fill[blue_theme] (4.6,1.1) rectangle (4.9,1.55); \node[anchor=west] at (5,1.3) {área};
+        \node[anchor=west] at (0,0.6) {\textbf{Canais}};
+        \foreach \x/\t in {0/posição,2.2/comprimento,4.6/ângulo,6.8/área,9/cor (tom),11.2/cor (claridade)} \node[anchor=west] at (\x,-0.7) {\t};
+        \draw (0.1,-0.35)--(1.5,-0.35); \fill[blue_theme] (0.5,-0.15) circle (2.5pt) (1.2,0.15) circle (2.5pt);
+        \fill[blue_theme] (2.3,-0.2) rectangle (2.9,-0.05) (2.3,0.1) rectangle (3.6,0.25);
+        \fill[blue_theme] (5.1,-0.1) -- ++(0:0.45) arc (0:60:0.45) -- cycle; \draw (5.1,-0.1) circle (0.45);
+        \fill[blue_theme] (7,0) circle (0.14) (7.7,0) circle (0.32);
+        \fill[blue_theme] (9.2,-0.15) rectangle (9.6,0.25); \fill[red] (9.8,-0.15) rectangle (10.2,0.25); \fill[green_ufc] (10.4,-0.15) rectangle (10.8,0.25);
+        \fill[blue_theme!25] (11.4,-0.15) rectangle (11.8,0.25); \fill[blue_theme!60] (12,-0.15) rectangle (12.4,0.25); \fill[blue_theme] (12.6,-0.15) rectangle (13,0.25);
+      \end{scope}
+    \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Barra:} marca de linha; quantidade no comprimento, categoria na posição.
+    \item \textbf{Dispersão:} marca de ponto; duas quantidades nas posições.
+    \item \textbf{Para quantidades:} posição, comprimento, ângulo, área, claridade.
+    \item \textbf{Para categorias:} posição, tom de cor, forma. Tom não tem ordem: vermelho não é ``mais'' que azul.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Nem todo canal se lê igual}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[seta, green_ufc, very thick] (0,-3.6)--(0,0.1) node[above, font=\scriptsize] {mais preciso};
+        \foreach \y/\t in {0/{1. Posição na mesma escala},-0.6/{2. Posição em escalas separadas},-1.2/{3. Comprimento},-1.8/{4. Ângulo e inclinação},-2.4/{5. Área},-3/{6. Volume},-3.6/{7. Claridade e saturação}} \node[cx, anchor=west, minimum width=5.4cm, minimum height=0.48cm, inner sep=2pt, font=\scriptsize] at (0.35,\y) {\t};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Ordem baseada em Cleveland e McGill \cite{cleveland1984}: pessoas estimavam proporções em vários desenhos.
+      \end{itemize}
+      \begin{block}{Consequência prática}
+        O dado mais importante merece a \textbf{posição}.
+      \end{block}
+      \begin{alertblock}{Não é proibição}
+        Mapa de calor usa claridade para mostrar \textbf{centenas} de valores de uma vez.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Teste: qual fatia é maior?}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \def\r{1.75}
+        \foreach \a/\b/\c/\t in {90/14.4/blue_theme/A,14.4/-54/red/B,-54/-129.6/green_ufc/C,-129.6/-198/yellow/D,-198/-270/gray/E} {\fill[\c!75, draw=black!0] (0,0) -- (\a:\r) arc (\a:\b:\r) -- cycle; \node[font=\small] at ({(\a+\b)/2}:1.15) {\textbf{\t}};}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \uncover<2->{\begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.4cm, xbar, bar width=9pt, xmin=0, xmax=25, symbolic y coords={D,B,E,C,A}, ytick=data, enlarge y limits=0.15, xlabel={\%}, nodes near coords, every node near coord/.append style={font=\scriptsize}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(21,A)(19,B)(21,C)(19,D)(20,E)};
+        \end{axis}
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item<1-> Anote sua ordem, da maior para a menor, antes de avançar.
+    \item<2-> Na pizza, compara-se \textbf{ângulo}. Nas barras, \textbf{posição} do fim da barra.
+    \item<2-> A pizza funciona para uma ideia só: ``quase metade'', ``um quarto''. Para comparar fatias parecidas, falha.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: a armadilha da área}
+  \small A loja X vende R\$ 100 mil; a Y, R\$ 200 mil. Um infográfico mostra dois círculos.
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \fill[blue_theme] (0,0) circle (0.45); \fill[red] (1.9,0) circle (0.9); \node[font=\scriptsize] at (1,-1.2) {\textcolor{red}{errado: raio dobrado}};
+        \fill[blue_theme] (4,0) circle (0.45); \fill[green_ufc] (5.3,0) circle (0.636); \node[font=\scriptsize] at (4.7,-1.2) {\textcolor{green_ufc}{certo: área dobrada}};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{enumerate}
+        \item<1-> \textbf{Área:} $\pi r^2$. Dobrar o raio multiplica a área por $2^2=4$.
+        \item<2-> \textbf{Efeito:} o leitor vê quatro vezes, e os dados dizem duas.
+        \item<3-> \textbf{Correção:} para dobrar a área, multiplique o raio por $\sqrt2 = 1{,}41$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    Círculos, ícones de dinheiro e pessoas de alturas diferentes distorcem se crescem nas duas dimensões. A barra cresce em uma só.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} mesmo com a área certa, tendemos a subestimar diferenças entre círculos. Se o número importa, escreva-o.}}
+\end{frame}
+
+\section{Atenção}
+\begin{frame}{Quantos 5 há aqui?}
+  \centering
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering\ttfamily\small
+      8 7 2 1 6 9 4 3 7 1 8 2\\ 3 1 9 5 7 2 6 4 8 1 3 7\\ 6 4 8 2 1 9 3 7 5 2 4 8\\ 9 2 7 3 4 6 1 8 2 7 9 1\\ 1 8 5 6 9 3 2 4 7 5 6 3
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\ttfamily\small
+      \uncover<2->{\textcolor{gray}{8 7 2 1 6 9 4 3 7 1 8 2\\ 3 1 9 }\textcolor{red}{\textbf{5}}\textcolor{gray}{\ 7 2 6 4 8 1 3 7\\ 6 4 8 2 1 9 3 7 }\textcolor{red}{\textbf{5}}\textcolor{gray}{\ 2 4 8\\ 9 2 7 3 4 6 1 8 2 7 9 1\\ 1 8 }\textcolor{red}{\textbf{5}}\textcolor{gray}{\ 6 9 3 2 4 7 }\textcolor{red}{\textbf{5}}\textcolor{gray}{\ 6 3}}
+    \end{column}
+  \end{columns}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item<2-> À esquerda, você \textbf{procura}, um a um. À direita, os quatro \textbf{saltam}.
+    \item<3-> Alguns atributos são percebidos antes da atenção consciente: \textbf{cor}, \textbf{tamanho}, \textbf{orientação}, \textbf{posição}, \textbf{espessura}.
+    \item<3-> O efeito depende da raridade. Se tudo é vermelho, nada é.
+  \end{itemize}
+  \uncover<3->{\gestor{destaque \textbf{uma} coisa. Deixe o resto cinza.}}
+\end{frame}
+
+\begin{frame}{Destaque em ação}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.3cm, ybar, bar width=9pt, bar shift=0pt, ymin=0, ymax=26, xtick={1,...,6}, xticklabels={jan,fev,mar,abr,mai,jun}, title={Sem destaque}, xmin=0.3, xmax=6.7]
+          \addplot[fill=red] coordinates {(1,12)}; \addplot[fill=green_ufc] coordinates {(2,14)}; \addplot[fill=blue_theme] coordinates {(3,13)}; \addplot[fill=yellow] coordinates {(4,22)}; \addplot[fill=gray] coordinates {(5,12)}; \addplot[fill=black] coordinates {(6,13)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.3cm, ybar, bar width=9pt, bar shift=0pt, ymin=0, ymax=26, xtick={1,...,6}, xticklabels={jan,fev,mar,abr,mai,jun}, title={Com destaque}, xmin=0.3, xmax=6.7]
+          \addplot[fill=gray!50, draw=gray!50] coordinates {(1,12)(2,14)(3,13)(5,12)(6,13)}; \addplot[fill=red, draw=red] coordinates {(4,22)}; \node[font=\scriptsize, red] at (axis cs:4,24) {22\%};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item À esquerda, seis cores para uma variável que o eixo já identifica: a cor não diz nada e pede uma legenda.
+    \item À direita, a cor responde à pergunta: \textbf{onde olhar?}
+    \item Abril é o assunto. Os outros meses são o contexto que mostra que 22\% é muito.
+  \end{itemize}
+  {\scriptsize Taxa de atraso, exemplo didático.}
+\end{frame}
+
+\begin{frame}{Gestalt: o olho agrupa sozinho}
+  \centering
+  \begin{tikzpicture}[p/.style={circle, fill=blue_theme, minimum size=6pt, inner sep=0pt}]
+    \foreach \x in {0,0.35,0.7,1.6,1.95,2.3} \foreach \y in {0,0.35,0.7} \node[p] at (\x,\y) {}; \node[font=\footnotesize] at (1.15,-0.5) {\textbf{Proximidade}};
+    \begin{scope}[xshift=3.7cm] \foreach \x in {0,0.4,0.8,1.2,1.6} {\node[p] at (\x,0) {}; \node[p, fill=red] at (\x,0.35) {}; \node[p] at (\x,0.7) {};} \node[font=\footnotesize] at (0.8,-0.5) {\textbf{Semelhança}}; \end{scope}
+    \begin{scope}[xshift=6.9cm] \fill[yellow!50] (-0.2,-0.18) rectangle (0.95,0.88); \foreach \x in {0,0.375,0.75,1.125,1.5} \foreach \y in {0,0.35,0.7} \node[p] at (\x,\y) {}; \node[font=\footnotesize] at (0.75,-0.5) {\textbf{Região comum}}; \end{scope}
+    \begin{scope}[xshift=10.1cm] \foreach \x in {0,0.6,1.2,1.8} {\node[p] at (\x,0) {}; \node[p] at (\x,0.7) {};} \draw[blue_theme, thick] (0,0)--(0.6,0)--(1.2,0)--(1.8,0) (0,0.7)--(0.6,0.7)--(1.2,0.7)--(1.8,0.7); \node[font=\footnotesize] at (0.9,-0.5) {\textbf{Conexão}}; \end{scope}
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\footnotesize
+  \begin{tabular}{lll}
+    \toprule Princípio & Uso no gráfico & Erro comum\\\midrule
+    Proximidade & rótulo ao lado da linha & legenda longe, do outro lado\\
+    Semelhança & mesma cor para a mesma loja, sempre & L01 azul em um gráfico e verde no outro\\
+    Região comum & faixa clara no período de crise & moldura em volta de tudo\\
+    Conexão & linha liga o que é contínuo & linha entre categorias sem ordem\\\bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: distribuir os canais}
+  \small Pergunta da diretora: ``como a receita das lojas mudou, e o porte tem a ver com isso?''
+  \begin{center}\footnotesize
+    \begin{tabular}{lllll}
+      \toprule Variável & Tipo & Importância & Canal & Motivo\\\midrule
+      \uncover<1->{Variação da receita & quantidade & 1ª & posição no eixo $y$ & é a pergunta}\\
+      \uncover<2->{Área da loja & quantidade & 2ª & posição no eixo $x$ & é a comparação}\\
+      \uncover<3->{Caiu ou subiu & categoria & 3ª & cor (duas) & destaca as quedas}\\
+      \uncover<4->{Nome da loja & categoria & apoio & rótulo no ponto & 12 cores não funcionam}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    O resultado é uma dispersão com rótulos. Ninguém escolheu ``um gráfico de dispersão'': ele \textbf{surgiu} da ordem de importância das variáveis.
+  \end{block}
+  \begin{alertblock}{Limitação}
+    Com mais de três ou quatro variáveis, o leitor desiste. Faça dois gráficos.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Pôr o dado principal na cor ou na área.
+      \item Usar tons diferentes para mostrar quantidade.
+      \item Dar uma cor a cada barra quando o eixo já diz o nome.
+      \item Pedir ao leitor que vá e volte à legenda.
+      \item Ligar com linha categorias que não têm ordem.
+      \item Mostrar à diretoria tudo o que você explorou.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Teste dos três segundos:} mostre o gráfico a alguém, esconda e pergunte o que viu.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Dados de cinco canais de mídia: Rádio 18, TV 22, Busca 21, Redes 20, Panfleto 19 (mil contatos).
+  \begin{enumerate}
+    \item Desenhem à mão: uma pizza, um conjunto de círculos e um gráfico de barras \textbf{ordenado}.
+    \item Mostrem cada um, por três segundos, a outra dupla. Ela consegue dizer qual é o maior? E a diferença entre o primeiro e o segundo?
+    \item Anotem os acertos por desenho. Batem com a ordem dos canais?
+    \item Refaçam as barras para destacar \textbf{só} que o Panfleto ficou acima do Rádio.
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    No item 4, a outra dupla diz a mensagem sem que vocês a expliquem.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 21: experimento com a turma}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+import plotly.express as px
+
+v = lojas.groupby("loja")["variacao"].first()
+v = v.sort_values()
+
+# a cor responde a uma pergunta: quem caiu?
+cor = np.where(v < 0, "caiu", "subiu")
+
+px.bar(x=v, y=v.index, orientation="h",
+       color=cor,
+       color_discrete_map={"caiu": "#D70000",
+                           "subiu": "#132190"})
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab21\_percepcao}.
+          \item Estime proporções em barras, ângulos e áreas.
+          \item Registre seus erros e junte aos da turma.
+          \item Teste a busca visual com e sem cor.
+          \item Compare o resultado com a teoria.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Em um gráfico de bolhas, diga a marca e os canais usados.
+    \item Um ícone de moeda representa R\$ 1 milhão com 2 cm de diâmetro. Que diâmetro deve ter o de R\$ 9 milhões?
+    \item Dê dois casos em que você preferiria uma tabela.
+    \item Que princípio da Gestalt explica por que rótulo direto é melhor que legenda?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 1 a 3.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Canais}
+        Posição e comprimento para o que importa. Cor e área para o resto.
+      \end{block}
+      \begin{block}{Destaque}
+        Um só. O contraste nasce de deixar o resto quieto.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Agrupamento}
+        Perto, parecido, cercado ou ligado: o olho entende ``mesmo grupo''.
+      \end{block}
+      \begin{block}{Propósito}
+        Explorar é para você. Explicar é para o outro.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} o relatório mensal que ninguém lê. Vamos consertá-lo, um passo de cada vez.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até três linhas}
+    Um painel mostra a satisfação de 12 lojas com 12 cores e uma legenda. Que canal você usaria no lugar da cor? E para que serviria a cor?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Se é tão fácil guiar o olhar, que responsabilidade tem quem escolhe o destaque?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{munzner2014,cleveland1984}.
+\end{frame}
+
+\encerramento
+\end{document}

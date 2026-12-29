@@ -1,0 +1,359 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 20 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{20}{Matriz de Confusão, Corte e Responsabilidade}{Corte e responsabilidade}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O modelo que acerta 79\% e não serve}
+  \small Separamos 360 clientes que o modelo \textbf{não} viu. Destes, 75 cancelaram.
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Proposta 1: regressão logística}
+        ``Cancela'' se $p\ge0{,}50$.\\ Acerta \textbf{78,6\%} dos clientes.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Proposta 2: o estagiário}
+        Diz que \textbf{ninguém} cancela.\\ Acerta \textbf{79,2\%}.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item O estagiário venceu. Você o contrataria para reter clientes?
+    \item Quantos cancelamentos ele encontrou? \textbf{Nenhum} dos 75.
+    \item E o modelo, com esse corte? Encontrou \textbf{7}.
+  \end{itemize}
+  \gestor{quando um dos lados é raro, ``porcentagem de acertos'' premia quem não faz nada.}
+  \sint
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Montar} e ler uma matriz de confusão.
+    \item \textbf{Calcular} acurácia, precisão, sensibilidade e especificidade.
+    \item \textbf{Escolher} o corte pelo custo de cada erro.
+    \item \textbf{Avaliar} o modelo em dados novos.
+    \item \textbf{Discutir} equidade, privacidade e limites de uso.
+  \end{enumerate}
+  \begin{block}{Avaliação}
+    Este encontro fecha a unidade e prepara a \textbf{AV2}.
+  \end{block}
+\end{frame}
+
+\section{Matriz}
+\begin{frame}{Da probabilidade à decisão}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[cx, text width=2.6cm] (a) {\textbf{Modelo}\\\scriptsize estimado em 840 clientes}; \node[cx, text width=2.6cm, right=of a] (b) {\textbf{Probabilidade}\\\scriptsize $p$ de cada um dos 360 novos}; \node[cr, text width=2.6cm, right=of b] (c) {\textbf{Corte}\\\scriptsize $p\ge$ quanto?}; \node[cg, text width=2.6cm, right=of c] (d) {\textbf{Ação}\\\scriptsize ligar ou não ligar};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item O modelo entrega \textbf{probabilidades}. O corte é uma decisão de \textbf{negócio}.
+    \item O 0,50 é só o padrão dos programas. Não há nada de especial nele.
+    \item Avaliamos nos 360 que ficaram de fora: medir nos mesmos 840 seria corrigir a prova de quem viu o gabarito (aula 18).
+  \end{itemize}
+  \begin{block}{Dois jeitos de errar}
+    \textbf{Falso positivo:} ligar para quem ficaria. \quad \textbf{Falso negativo:} não ligar para quem sai.
+  \end{block}
+\end{frame}
+
+\begin{frame}{A matriz de confusão}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}[c/.style={draw=blue_theme, thick, minimum width=2.6cm, minimum height=1.25cm, align=center, font=\small}]
+        \node[c, fill=green_ufc!25] at (0,0) {\textbf{46}\\[-2pt]\scriptsize verdadeiro positivo}; \node[c, fill=red!20] at (2.6,0) {\textbf{29}\\[-2pt]\scriptsize falso negativo};
+        \node[c, fill=red!20] at (0,-1.25) {\textbf{103}\\[-2pt]\scriptsize falso positivo}; \node[c, fill=green_ufc!25] at (2.6,-1.25) {\textbf{182}\\[-2pt]\scriptsize verdadeiro negativo};
+        \node[font=\scriptsize] at (0,0.85) {previsto: cancela}; \node[font=\scriptsize] at (2.6,0.85) {previsto: fica};
+        \node[font=\scriptsize, align=right, anchor=east] at (-1.4,0) {cancelou\\(75)}; \node[font=\scriptsize, align=right, anchor=east] at (-1.4,-1.25) {ficou\\(285)};
+      \end{tikzpicture}
+
+      {\scriptsize Corte de 0,20; 360 clientes de teste.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Linhas:} o que aconteceu. \textbf{Colunas:} o que o modelo disse.
+        \item \textbf{Diagonal verde:} acertos.
+        \item \textbf{``Positivo''} é o evento procurado, bom ou ruim.
+        \item Alguns programas trocam linhas e colunas. Confira antes de calcular.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \simplebox{\small É a tabela cruzada da aula 8, e as medidas são as condicionais da aula 3. Nada de novo, só nomes novos.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: quatro medidas}
+  \small VP $=46$, FN $=29$, FP $=103$, VN $=182$.
+  \begin{center}\footnotesize
+    \begin{tabular}{lllr}
+      \toprule Medida & Pergunta & Conta & Valor\\\midrule
+      \uncover<1->{\textbf{Acurácia} & Quantos acertos ao todo? & $(46+182)/360$ & 63,3\%}\\
+      \uncover<2->{\textbf{Precisão} & Dos apontados, quantos cancelam? & $46/(46+103)$ & 30,9\%}\\
+      \uncover<3->{\textbf{Sensibilidade} & Dos que cancelam, quantos achei? & $46/(46+29)$ & 61,3\%}\\
+      \uncover<4->{\textbf{Especificidade} & Dos que ficam, quantos deixei em paz? & $182/(182+103)$ & 63,9\%}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Com corte de 0,20, ligamos para 149 clientes e achamos 46 dos 75 que sairiam. Entre os apontados, 31\% cancelam, contra 21\% na base: o modelo ajuda, mas pouco.
+  \end{block}
+  \begin{alertblock}{Precisão e sensibilidade têm denominadores diferentes}
+    $P(\text{cancela}\mid\text{apontado})$ não é $P(\text{apontado}\mid\text{cancela})$. É a aula 3, de volta.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Mexer no corte troca um erro pelo outro}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.9cm, xmin=0.08, xmax=0.52, ymin=0, ymax=105, xlabel={Corte}, ylabel={\%}, xtick={0.1,0.2,0.3,0.4,0.5}, legend style={at={(0.98,0.98)}, anchor=north east}]
+          \addplot[blue_theme, very thick, mark=*] coordinates {(0.1,97.3)(0.15,78.7)(0.2,61.3)(0.25,48)(0.3,33.3)(0.4,18.7)(0.5,9.3)};
+          \addplot[red, very thick, mark=square*] coordinates {(0.1,24.1)(0.15,25)(0.2,30.9)(0.25,33.6)(0.3,42.4)(0.4,45.2)(0.5,43.8)};
+          \legend{sensibilidade, precisão}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{rrrrr}
+        \toprule Corte & VP & FP & FN & Acurácia\\\midrule 0,10 & 73 & 230 & 2 & 35,6\%\\ 0,20 & 46 & 103 & 29 & 63,3\%\\ 0,30 & 25 & 34 & 50 & 76,7\%\\ 0,40 & 14 & 17 & 61 & 78,3\%\\ 0,50 & 7 & 9 & 68 & 78,6\%\\\bottomrule
+      \end{tabular}
+      \par\vspace{0.2cm}\raggedright\small
+      \begin{itemize}
+        \item Corte baixo: acha quase todos, incomoda muitos.
+        \item Corte alto: incomoda poucos, perde quase todos.
+        \item A acurácia sobe justamente quando o modelo deixa de achar.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Desempenho sem escolher corte: curva ROC}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.2cm, xmin=0, xmax=1, ymin=0, ymax=1.03, xlabel={1 $-$ especificidade (alarme falso)}, ylabel={Sensibilidade}, xtick={0,0.5,1}, ytick={0,0.5,1}]
+          \addplot[blue_theme, very thick, mark=*, mark size=1.4pt] coordinates {(0,0)(0.032,0.093)(0.060,0.187)(0.119,0.333)(0.249,0.48)(0.361,0.613)(0.621,0.787)(0.807,0.973)(1,1)};
+          \addplot[red, dashed, thick] coordinates {(0,0)(1,1)}; \node[font=\scriptsize, red, rotate=38] at (axis cs:0.62,0.52) {sorteio}; \node[font=\scriptsize, anchor=west] at (axis cs:0.38,0.6) {corte 0,20};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{itemize}
+        \item Cada ponto é um corte. Quanto mais perto do canto superior esquerdo, melhor.
+        \item \textbf{AUC}, a área sob a curva: \textbf{0,66}. Sorteio dá 0,50; perfeição, 1.
+        \item \textbf{Leitura:} pegando ao acaso um cliente que saiu e um que ficou, o modelo dá risco maior ao que saiu em 66\% das vezes.
+      \end{itemize}
+      \begin{block}{Parecer honesto}
+        O modelo é \textbf{modesto}. Serve para priorizar ligações, não para afirmar quem vai sair.
+      \end{block}
+    \end{column}
+  \end{columns}
+  {\footnotesize No treino, a AUC foi 0,69. A pequena queda no teste é normal; queda grande indicaria sobreajuste.}
+\end{frame}
+
+\section{Corte}
+\begin{frame}{Exemplo resolvido 2: o corte pelo dinheiro}
+  \small Cupom de R\$ 30 evita metade dos cancelamentos; cliente mantido vale R\$ 150.
+  \begin{enumerate}
+    \item<1-> \textbf{Ganho esperado por cupom:} $0{,}5\cdot p\cdot150-30 = 75p-30$.
+    \item<2-> \textbf{Vale a pena se} $75p>30$, ou seja, $p>0{,}40$. É o corte.
+    \item<3-> \textbf{Resultado no teste,} com $0{,}5\cdot150\cdot VP-30\cdot(VP+FP)$:
+  \end{enumerate}
+  \uncover<3->{\centering\footnotesize
+    \begin{tabular}{lrrrrr}\toprule Corte & todos & 0,20 & 0,30 & 0,40 & 0,50\\\midrule Cupons & 360 & 149 & 59 & 31 & 16\\ Se o cliente vale R\$ 150 & \textcolor{red}{$-5.175$} & \textcolor{red}{$-1.020$} & 105 & \textbf{120} & 45\\ Se o cliente vale R\$ 300 & 450 & \textbf{2.430} & 1.980 & 1.170 & 570\\\bottomrule\end{tabular}\par}
+  \uncover<4->{\raggedright\vspace{0.15cm}
+  \begin{block}{Interpretação}
+    O melhor corte muda com o valor do cliente: 0,40 ou 0,20. Com R\$ 150, o programa mal se paga; melhor barateá-lo antes de aperfeiçoar o modelo.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{Qual erro dói mais?}
+  \centering\scriptsize
+  \begin{tabular}{llll}
+    \toprule Situação & Falso positivo & Falso negativo & Corte\\\midrule
+    Cupom de retenção & cupom desperdiçado & cliente perdido & pelo cálculo\\
+    Fraude em cartão & compra legítima barrada & fraude aprovada & médio, com verificação\\
+    Exame de triagem & exame extra e susto & doença não vista & baixo\\
+    Bloquear conta de alguém & \textbf{pessoa honesta punida} & abuso que continua & alto, com revisão humana\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Compare \textbf{quem} paga cada erro. Na retenção, a empresa paga os dois. No bloqueio, o falso positivo é pago por outra pessoa.
+    \item Quando o custo recai sobre alguém que não decidiu, dinheiro não basta como critério.
+  \end{itemize}
+  \gestor{não pergunte ``quanto o modelo acerta?''. Pergunte ``o que acontece com quem ele erra?''.}
+\end{frame}
+
+\section{Ética}
+\begin{frame}{O modelo erra igual para todos?}
+  \small Sensibilidade no corte 0,20, entre os 75 clientes de teste que cancelaram:
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrr}\toprule Faixa de idade & Cancelaram & Encontrados & Sensibilidade\\\midrule Até 30 & 17 & 8 & 47\%\\ 31 a 50 & 44 & 30 & 68\%\\ 51 ou mais & 14 & 8 & 57\%\\\bottomrule\end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item O modelo nem usa a idade. Mesmo assim, encontra menos os jovens que saem.
+    \item Retirar uma variável não garante tratamento igual: outras, como o tempo de casa, carregam a informação.
+    \item \textbf{Cautela:} são 17 e 14 pessoas. A diferença pode ser acaso. É motivo para \textbf{medir mais}, não para concluir.
+  \end{itemize}
+  \gestor{exija o desempenho por grupo, com o número de casos. A média geral esconde quem fica para trás.}
+\end{frame}
+
+\begin{frame}{Responsabilidade: perguntas antes de usar}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Dados e privacidade}
+        \begin{itemize}
+          \item A finalidade foi informada à pessoa?
+          \item Uso só o necessário?
+          \item Há dado sensível, direto ou por tabela?
+        \end{itemize}
+      \end{block}
+      \begin{block}{Decisão}
+        \begin{itemize}
+          \item Quem responde pelo erro?
+          \item A pessoa pode pedir revisão?
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Modelo}
+        \begin{itemize}
+          \item O passado que o treinou era justo?
+          \item O desempenho cai com o tempo?
+          \item Erra mais com algum grupo?
+        \end{itemize}
+      \end{block}
+      \begin{alertblock}{Na lei}
+        A LGPD \cite{lgpd2018} prevê, no art. 20, o direito de pedir revisão de decisões tomadas só por tratamento automatizado.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  {\scriptsize Orientação didática. Casos concretos pedem apoio jurídico ou do encarregado de dados.}
+\end{frame}
+
+\begin{frame}{O círculo que se confirma sozinho}
+  \centering
+  \begin{tikzpicture}
+    \node[cx, text width=3cm] (a) at (0,0) {Modelo aponta ``baixo risco''}; \node[cx, text width=3cm] (b) at (4.6,0) {Ninguém liga para esses clientes}; \node[cx, text width=3cm] (c) at (9.2,0) {Alguns saem sem que se saiba por quê}; \node[cr, text width=3.4cm] (d) at (4.6,-1.6) {Novo modelo aprende com dados que \textbf{ele mesmo} moldou};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c) |- (d); \draw[seta] (d) -| (a);
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item Depois do cupom, quem ficou ficou \textbf{por causa} dele? O dado novo já não responde.
+    \item \textbf{Solução simples:} reserve um grupo sorteado que não recebe a ação. A diferença entre os grupos é o efeito.
+  \end{itemize}
+  \gestor{todo modelo em uso precisa de três datas: quando nasceu, quando foi conferido, quando será revisto.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Relatar só a acurácia, sem comparar com ``dizer sempre o mais comum''.
+      \item Usar 0,50 por hábito.
+      \item Avaliar nos dados de treino.
+      \item Escolher o corte olhando o teste e relatar o mesmo teste como prova.
+      \item Confundir precisão com sensibilidade.
+      \item Chamar de ``imparcial'' porque é um algoritmo.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Nosso exemplo 2 comparou cortes no próprio teste, para fins didáticos. Em projeto real, use um terceiro conjunto para escolher o corte.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em trio (15 min)}
+  \small Uma triagem automática aprovou currículos. Dos 1.000 inscritos, 100 eram adequados à vaga.
+  \begin{center}\footnotesize
+    \begin{tabular}{lrr}\toprule & Aprovado & Reprovado\\\midrule Adequado & 60 & 40\\ Não adequado & 90 & 810\\\bottomrule\end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item Calcule acurácia, precisão, sensibilidade e especificidade.
+    \item O fornecedor anuncia ``87\% de acerto''. Quanto acertaria quem reprovasse todos?
+    \item Entre os adequados, foram aprovados 45 de 60 homens e 15 de 40 mulheres. O que você faria com essa informação?
+    \item Escrevam três condições para usar o sistema.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 20: escolha o corte}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+treino = cli.sample(840, random_state=42)
+teste  = cli.drop(treino.index)
+
+m = smf.logit(FORMULA, data=treino).fit()
+p = m.predict(teste)
+
+corte = 0.20
+apontado = p >= corte
+pd.crosstab(teste["cancelou"], apontado)
+
+VP = (apontado & (teste["cancelou"] == 1)).sum()
+precisao = VP / apontado.sum()
+sensibilidade = VP / teste["cancelou"].sum()
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab20\_matriz\_confusao}.
+          \item Mova o corte e veja a matriz.
+          \item Informe custos e ache o melhor corte.
+          \item Compare o desempenho por grupo.
+          \item Escreva as condições de uso.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% O quadro com o enunciado da avaliação fica com o professor e só aparece quando o arquivo existe.
+\InputIfFileExists{avaliacoes/av2_slide.tex}{}{}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item VP $=80$, FN $=20$, FP $=60$, VN $=840$. Calcule as quatro medidas.
+    \item Um cupom de R\$ 20 evita 40\% das saídas, e o cliente vale R\$ 200. Qual o corte?
+    \item Em que situação você aceitaria precisão de 10\%?
+    \item A sensibilidade é de 80\% em um grupo e de 50\% em outro. Dê uma causa possível e uma providência.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 28 a 30, e AV2.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese da Unidade III}
+  \centering\footnotesize
+  \begin{tabular}{cll}
+    \toprule Aula & Ideia central & Pergunta que fica\\\midrule
+    13 & Andar junto não é causar & Há um terceiro fator?\\ 14 & A reta de menor erro quadrático & Estou dentro da faixa?\\ 15 & Todo coeficiente oscila & Qual o intervalo?\\ 16 & Mantidas as demais & O que ficou de fora?\\ 17 & Resíduo com desenho é aviso & O erro é igual para todos?\\ 18 & Prever e entender pedem modelos diferentes & Funciona em dados novos?\\ 19 & A sigmoide dá probabilidades & Expliquei em probabilidade?\\ 20 & O corte é decisão de negócio & Quem paga o erro?\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Próxima unidade:} a melhor análise fracassa se ninguém a entende. Vamos \textbf{mostrar}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    ``Nosso sistema de crédito tem 95\% de acerto e é neutro, porque não usa raça nem bairro.'' Faça as duas perguntas que mais incomodariam o fornecedor.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Que decisão sobre pessoas você \textbf{não} entregaria a um modelo, mesmo que ele errasse menos que um humano?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{belfiore2015,lgpd2018}.
+\end{frame}
+
+\encerramento
+\end{document}

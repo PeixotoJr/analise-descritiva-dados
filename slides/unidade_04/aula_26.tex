@@ -1,0 +1,357 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 26 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\newcommand{\cx}[7]{\addplot[#1, thick, fill=#1!25, boxplot prepared={draw position=#2, lower whisker=#3, lower quartile=#4, median=#5, upper quartile=#6, upper whisker=#7}] coordinates {};}
+\dadosaula{26}{Boxplots e Comparação entre Grupos}{Comparar grupos}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Dois canais, a mesma média}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ybar, bar width=20pt, ymin=0, ymax=7, xtick={1,2,3}, xticklabels={Loja,Site,Aplicativo}, enlarge x limits=0.3, ylabel={Prazo médio (dias)}, nodes near coords={\pgfmathprintnumber[fixed, fixed zerofill, precision=1]{\pgfplotspointmeta}}, every node near coord/.append style={font=\scriptsize}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(1,2.01)(2,5.88)(3,5.88)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{itemize}
+        \item ``Site e aplicativo entregam igual: 5,9 dias. Assunto encerrado.''
+        \item Mas o aplicativo atrasa em \textbf{21\%} dos pedidos, e o site, em \textbf{14\%}.
+        \item A barra mostra um número por canal. São 3.000 pedidos.
+      \end{itemize}
+      \begin{block}{Perguntas}
+        O prazo varia igual nos dois? Se varia, por que um atrasa mais? Que gráfico responde, e qual não consegue?
+      \end{block}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Ler} e \textbf{comparar} boxplots de vários grupos.
+    \item \textbf{Reconhecer} o que o boxplot esconde.
+    \item \textbf{Acrescentar} pontos, médias e tamanho do grupo.
+    \item \textbf{Distinguir} variação dos dados e incerteza da média.
+    \item \textbf{Escrever} a comparação sem exagerar.
+  \end{enumerate}
+\end{frame}
+
+\section{Boxplot}
+\begin{frame}{Relembrando a anatomia}
+  \centering
+  \begin{tikzpicture}[font=\scriptsize]
+    \draw[blue_theme, thick] (0.8,0)--(3,0) (6.5,0)--(9.6,0) (0.8,-0.25)--(0.8,0.25) (9.6,-0.25)--(9.6,0.25);
+    \filldraw[blue_theme, thick, fill=yellow!50] (3,-0.45) rectangle (6.5,0.45); \draw[red, very thick] (4.4,-0.45)--(4.4,0.45);
+    \fill[blue_theme] (11,0) circle (2pt) (12,0) circle (2pt);
+    \node at (3,0.75) {$Q_1$}; \node[red] at (4.4,0.75) {mediana}; \node at (6.5,0.75) {$Q_3$}; \node at (11.5,0.4) {possíveis atípicos};
+    \draw[<->, green_ufc, thick] (3,-0.75)--(6.5,-0.75) node[midway, below] {$IQR = Q_3-Q_1$: metade central}; \draw[<->, gray, thick] (6.5,-0.75)--(9.6,-0.75) node[midway, below] {até $1{,}5\times IQR$};
+  \end{tikzpicture}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Caixa:} metade dos dados. \textbf{Cada parte} (haste, meia caixa, meia caixa, haste) guarda perto de 25\%.
+    \item Parte \textbf{comprida} significa dados \textbf{espalhados}, e não mais dados.
+    \item A haste vai até o último dado \textbf{dentro} do limite, e não até o limite.
+    \item Ponto isolado é candidato a investigação (aula 9), não erro.
+  \end{itemize}
+  \gestor{leia nesta ordem: medianas, caixas, hastes, pontos.}
+\end{frame}
+
+\begin{frame}{O poder: doze lojas em um olhar}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.8cm, boxplot/draw direction=x, ytick={1,...,12}, yticklabels={L07,L02,L12,L09,L05,L08,L04,L11,L06,L10,L03,L01}, yticklabel style={font=\tiny}, xlabel={Receita mensal (R\$ mil), 24 meses}, xmin=180, xmax=960, ymin=0.3, ymax=12.7, boxplot/box extend=0.55]
+          \input{slides/dados/box_lojas.tex}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Ordenadas pela mediana}, não pelo código.
+        \item L01 e L03 lideram, com distância.
+        \item Muitas caixas se \textbf{sobrepõem}: a ordem entre L05, L08 e L04 é frágil.
+        \item Haste longa à direita: o Natal.
+        \item Os meses atípicos foram omitidos do desenho. \textbf{Avise} sempre que fizer isso.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{não premie nem puna por diferença pequena.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: prazo por canal}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.9cm, boxplot/draw direction=x, ytick={1,2,3}, yticklabels={Aplicativo,Site,Loja}, xmin=-0.5, xmax=12, ymin=0.4, ymax=3.6, xlabel={Prazo (dias)}, boxplot/box extend=0.5]
+          \cx{red}{1}{1}{4}{6}{7}{11} \cx{blue_theme}{2}{1}{4}{6}{7}{11} \cx{green_ufc}{3}{0}{1}{2}{3}{6}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrrrr}
+        \toprule & $n$ & Méd. & Mediana & IQR\\\midrule Loja & 1.604 & 2,0 & 2 & 2\\ Site & 881 & 5,9 & 6 & 3\\ App & 515 & 5,9 & 6 & 3\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}\small\raggedright
+      Hastes: $Q_3 + 1{,}5\times IQR = 7 + 4{,}5 = 11{,}5$. Último dado inteiro dentro: 11.
+    \end{column}
+  \end{columns}
+  \small
+  \begin{enumerate}
+    \item<1-> \textbf{Medianas:} loja, 2 dias; site e aplicativo, 6.
+    \item<2-> \textbf{Caixas:} site e aplicativo iguais. A variação do prazo \textbf{não} explica o atraso.
+    \item<3-> \textbf{Então:} talvez a \textbf{promessa} de prazo seja diferente.
+  \end{enumerate}
+  \uncover<3->{%
+  \begin{block}{Interpretação e limitação}
+    Uma hipótese caiu e outra surgiu. Para testá-la, falta o prazo \textbf{prometido}.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{O segredo: três grupos, um boxplot}
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.4cm, boxplot/draw direction=y, xtick={1,2,3}, xticklabels={A,B,C}, ymin=-1, ymax=21, xmin=0.4, xmax=3.6, title={Boxplots iguais}, boxplot/box extend=0.5]
+          \cx{blue_theme}{1}{0}{5}{10}{15}{20} \cx{blue_theme}{2}{0}{5}{10}{15}{20} \cx{blue_theme}{3}{0}{5}{10}{15}{20}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.64\textwidth}
+      \uncover<2->{\centering
+      \begin{tikzpicture}
+        \pgfplotsset{g/.style={width=4.2cm, height=4.4cm, ybar, bar width=4pt, ymin=0, ymax=10, xmin=-1.5, xmax=21.5, xtick={0,10,20}, ytick=\empty}}
+        \begin{axis}[g, name=a, title={A: uniforme}] \addplot[fill=green_ufc, draw=green_ufc] coordinates {(0,3)(2.5,3)(5,3)(7.5,3)(10,3)(12.5,3)(15,3)(17.5,3)(20,3)}; \end{axis}
+        \begin{axis}[g, name=b, at={(a.south east)}, xshift=0.4cm, title={B: dois morros}] \addplot[fill=red, draw=red] coordinates {(0,1)(2.5,3)(5,8)(10,1)(15,8)(17.5,3)(20,1)}; \end{axis}
+        \begin{axis}[g, at={(b.south east)}, xshift=0.4cm, title={C: no centro}] \addplot[fill=blue_theme, draw=blue_theme] coordinates {(0,4)(5,4)(10,9)(15,4)(20,4)}; \end{axis}
+      \end{tikzpicture}}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item<1-> Mínimo, quartis e máximo são os mesmos. A forma, não.
+    \item<2-> Em B, quase ninguém está perto da mediana.
+    \item<2-> Também não aparecem \textbf{quantos} dados há nem \textbf{lacunas}.
+  \end{itemize}
+  {\scriptsize Dados didáticos.}
+\end{frame}
+
+\section{Além dele}
+\begin{frame}{Mostre os pontos}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.4cm, ymin=-0.7, ymax=15, xmin=0.4, xmax=3.6, xtick={1,2,3}, xticklabels={Loja,Site,Aplicativo}, ylabel={Prazo (dias)}]
+          \addplot[only marks, mark=*, mark size=1pt, green_ufc, opacity=0.5] table[x expr=\thisrow{x}+1, y=y] {slides/dados/tira_Loja.dat};
+          \addplot[only marks, mark=*, mark size=1pt, blue_theme, opacity=0.5] table[x expr=\thisrow{x}+2, y=y] {slides/dados/tira_Site.dat};
+          \addplot[only marks, mark=*, mark size=1pt, red, opacity=0.5] table[x expr=\thisrow{x}+3, y=y] {slides/dados/tira_Aplicativo.dat};
+          \addplot[black, very thick] coordinates {(0.65,2)(1.35,2)}; \addplot[black, very thick] coordinates {(1.65,6)(2.35,6)}; \addplot[black, very thick] coordinates {(2.65,6)(3.35,6)};
+        \end{axis}
+      \end{tikzpicture}
+      \centering{\scriptsize Amostra de 120 pedidos por canal. Traço: mediana.}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item O deslocamento lateral aleatório (\textit{jitter}) separa pontos iguais. Não significa nada: \textbf{avise}.
+        \item Transparência mostra onde há acúmulo.
+      \end{itemize}
+      \centering\footnotesize
+      \begin{tabular}{ll}
+        \toprule Tamanho do grupo & Prefira\\\midrule até 20 & só os pontos\\ 20 a 200 & boxplot + pontos\\ mais de 200 & boxplot ou violino\\\bottomrule
+      \end{tabular}
+      \par\vspace{0.1cm}{\scriptsize Faixas de orientação, não regra.}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \gestor{para cinco vendedores, mostre os cinco pontos.}
+\end{frame}
+
+\begin{frame}{O tamanho do grupo importa}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, boxplot/draw direction=y, xtick={1,2}, xticklabels={{Equipe A ($n=6$)},{Equipe B ($n=240$)}}, xticklabel style={font=\scriptsize}, ymin=0, ymax=42, xmin=0.4, xmax=2.6, ylabel={Venda (R\$ mil)}, boxplot/box extend=0.45]
+          \cx{red}{1}{12}{18}{26}{31}{36} \cx{blue_theme}{2}{4}{17}{23}{28}{40}
+        \end{axis}
+      \end{tikzpicture}
+      {\scriptsize Dados didáticos.}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item ``A equipe A é melhor.'' Com 6 pessoas, trocar \textbf{uma} pode mudar a mediana em vários milhares.
+        \item Grupo grande tende a ter extremos mais afastados, só por ter mais gente.
+        \item O boxplot comum desenha os dois com a mesma largura, como se valessem o mesmo.
+      \end{itemize}
+      \begin{exampleblock}{Solução}
+        Escreva o $n$ no rótulo do grupo. Sempre. Alguns programas também ajustam a largura da caixa.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Variação não é incerteza}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.2cm, xmin=0.5, xmax=3.5, ymin=0, ymax=9, xtick={1,2,3}, xticklabels={Loja,Site,Aplicativo}, ylabel={Prazo (dias)}]
+          \addplot[gray, only marks, mark=-, thick, error bars/.cd, y dir=both, y explicit, error bar style={line width=5pt, gray!40}] coordinates {(1,2.01) +- (0,1.42) (2,5.88) +- (0,2.19) (3,5.88) +- (0,2.27)};
+          \addplot[red, only marks, mark=*, mark size=1.5pt, error bars/.cd, y dir=both, y explicit, error bar style={very thick, red}] coordinates {(1,2.01) +- (0,0.07) (2,5.88) +- (0,0.15) (3,5.88) +- (0,0.20)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textcolor{gray}{\textbf{Cinza:}} média $\pm$ 1 desvio padrão. \textbf{Quanto os pedidos variam.} App: 2,3 dias.
+        \item \textcolor{red}{\textbf{Vermelho:}} intervalo de 95\% da \textbf{média}. \textbf{Quanto sabemos da média.} App: 0,2 dia.
+        \item Mais dados estreitam o vermelho. O cinza fica.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}\small
+  \begin{alertblock}{Barra de erro sem legenda não diz nada}
+    Pode ser desvio padrão, erro padrão ou intervalo de confiança. Escreva qual.
+  \end{alertblock}
+  \gestor{para prometer prazo ao cliente, olhe o cinza.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: escrever a comparação}
+  \small A gerência pede uma frase sobre o prazo da loja em comparação com o do site.
+  \begin{center}\footnotesize
+    \begin{tabular}{p{6.1cm}p{6.6cm}}
+      \toprule Versão & Problema\\\midrule
+      \leavevmode\uncover<1->{``A loja entrega mais rápido que o site.'' & Sempre? Quanto? Parece valer para todo pedido.}\\[3pt]
+      \leavevmode\uncover<2->{``A média é 2,0 contra 5,9 dias.'' & Exata, mas não diz se há sobreposição.}\\[3pt]
+      \leavevmode\uncover<3->{``A loja é mais rápida porque é mais eficiente.'' & Causa inventada: na loja, muita gente leva o produto na hora.}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \uncover<4->{%
+  \begin{exampleblock}{Boa versão}
+    ``O prazo típico (mediana) é de 2 dias na loja e 6 no site. Em até 3 dias chegam 85\% dos pedidos da loja e 14\% dos do site. O dado descreve a diferença, não a explica.''
+  \end{exampleblock}
+  \textbf{Conta:} até 3 dias, $1.371/1.604 = 85\%$ na loja e $123/881 = 14\%$ no site.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Ler a caixa maior como ``mais dados''.
+      \item Comparar só médias quando a pergunta é de variação.
+      \item Esconder o $n$ ou os atípicos sem avisar.
+      \item Usar boxplot para público que nunca viu um, sem legenda.
+      \item Boxplot onde há dois morros.
+      \item Barra de erro sem dizer o que é.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Para a diretoria:} se for usar boxplot, ponha no canto uma caixa explicada. Ou troque por mediana e faixa central, em texto.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla: mesmo boxplot (15 min)}
+  \small
+  \begin{enumerate}
+    \item Inventem \textbf{dois} conjuntos de 9 valores entre 0 e 20, com mínimo 0, $Q_1=5$, mediana 10, $Q_3=15$ e máximo 20, mas com formas bem diferentes. {\footnotesize (Com 9 valores ordenados, usem o 3º, o 5º e o 7º como quartis.)}
+    \item Calculem a média e o desvio padrão de cada um. São iguais?
+    \item Troquem só os boxplots com outra dupla. Ela consegue adivinhar as formas?
+    \item Escolham o gráfico que revelaria a diferença.
+  \end{enumerate}
+  \begin{block}{Para discutir}
+    Os dois conjuntos são as horas extras de duas equipes. A decisão da gerência seria a mesma?
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 26: o que a caixa esconde}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+# n no rótulo de cada grupo
+n = ped["canal"].value_counts()
+ped["grupo"] = ped["canal"].map(
+    lambda c: f"{c} (n={n[c]})")
+
+# caixa + pontos
+px.box(ped, x="grupo", y="prazo_entrega_dias",
+       points="all")
+
+# ordem pela mediana
+ordem = (lojas.groupby("loja")["receita_mil"]
+         .median().sort_values().index)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab26\_boxplots}.
+          \item Alterne caixa, violino e pontos.
+          \item Separe dois morros até o boxplot perceber (ele percebe?).
+          \item Mude o $n$ e veja a mediana oscilar.
+          \item Escreva a comparação em duas frases.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item $Q_1=20$, $Q_3=32$ e o maior valor é 47. Ele aparece como ponto isolado?
+    \item Em um boxplot, a mediana está colada em $Q_1$. O que isso sugere?
+    \item Duas lojas têm caixas quase totalmente sobrepostas e medianas de 50 e 52. O que você diria ao gerente?
+    \item Desvio padrão de 12 e $n=900$. Qual o erro padrão da média? Qual dos dois descreve o cliente?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 15 e 16.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Boxplot}
+        Muitos grupos, pouco espaço. Ordene pela mediana.
+      \end{block}
+      \begin{block}{O que esconde}
+        Forma, lacunas e tamanho do grupo.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Complementos}
+        Pontos, $n$ no rótulo, violino.
+      \end{block}
+      \begin{block}{Incerteza}
+        Variação dos dados não é erro da média.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} e se as duas variáveis forem quantidades? Dispersão, bolhas e mapas de calor.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    O RH mostra boxplots de salário de homens e mulheres, com medianas iguais. Isso basta para dizer que não há diferença? O que mais você pediria?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Comparar grupos de pessoas afeta pessoas. Que cuidado extra isso pede?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{tukey1977,doane2014,anderson2020}.
+\end{frame}
+
+\encerramento
+\end{document}

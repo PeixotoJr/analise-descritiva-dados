@@ -1,0 +1,417 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 05 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{05}{Qualidade dos Dados: Erros, Vazios e Repetições}{Qualidade dos dados}{Unidade I}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Três analistas, três respostas}
+  \small A diretora perguntou: ``Quantos pedidos tivemos na loja física em 2025?''
+  \begin{center}
+    \begin{tabular}{llr}
+      \toprule Analista & O que fez & Resposta\\\midrule
+      Ana & filtrou \texttt{canal = "Loja"} & 1.480\\
+      Bruno & somou \texttt{"Loja"} e \texttt{"LOJA"} & 1.641\\
+      Carla & juntou as grafias \textbf{e} removeu repetidos & \textbf{1.604}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Ninguém errou a conta. A base bruta é que tem \textbf{defeitos}.
+    \item Ana perdeu 7,7\% dos pedidos sem receber nenhum aviso de erro.
+  \end{itemize}
+  \begin{alertblock}{O perigo}
+    Dado ruim raramente trava o programa. Ele entrega um número \textbf{plausível e falso}.
+  \end{alertblock}
+  \sint
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Auditar} uma base segundo cinco dimensões de qualidade.
+    \item \textbf{Padronizar} categorias e datas.
+    \item \textbf{Tratar} duplicatas com critério explícito.
+    \item \textbf{Distinguir} os três mecanismos de ausência: MCAR, MAR e MNAR.
+    \item \textbf{Escolher} entre excluir, preencher ou sinalizar valores ausentes, e registrar a escolha.
+  \end{enumerate}
+\end{frame}
+
+\section{Dimensões}
+\begin{frame}{Cinco perguntas para auditar uma base}
+  \centering\footnotesize
+  \begin{tabular}{lp{4.2cm}p{6.2cm}}
+    \toprule Dimensão & Pergunta & Em \texttt{pedidos\_bruto.csv}\\\midrule
+    \textbf{Completude} & Falta algo? & 256 prazos e 90 valores ausentes\\
+    \textbf{Unicidade} & Há repetição? & 60 linhas idênticas\\
+    \textbf{Validade} & O valor é possível? & 8 pedidos com quantidade negativa\\
+    \textbf{Consistência} & Os campos concordam? & canal com 6 grafias; 12 totais $\neq$ quantidade $\times$ preço\\
+    \textbf{Atualidade} & É do período certo? & datas de 2025, em dois formatos\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Uma sexta pergunta não se responde olhando a base: \textbf{exatidão}, ou seja, se o registro bate com o mundo real. Exige conferir na origem.
+  \end{itemize}
+  \gestor{peça estas contagens \textbf{antes} do primeiro gráfico. Cabem em uma página.}
+\end{frame}
+
+\begin{frame}{De onde vêm os defeitos}
+  \centering
+  \begin{tikzpicture}[node distance=0.45cm]
+    \node[cx, text width=2.5cm] (a) {\textbf{Coleta}\\\scriptsize campo opcional, digitação livre};
+    \node[cx, text width=2.5cm, right=of a] (b) {\textbf{Sistema}\\\scriptsize reenvio, falha de gravação};
+    \node[cx, text width=2.5cm, right=of b] (c) {\textbf{Integração}\\\scriptsize formatos e códigos distintos};
+    \node[cx, text width=2.5cm, right=of c] (d) {\textbf{Uso}\\\scriptsize planilha editada à mão};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+    \node[font=\scriptsize, text width=2.6cm, align=center, below=0.3cm of a] {prazo não informado no aplicativo};
+    \node[font=\scriptsize, text width=2.6cm, align=center, below=0.3cm of b] {pedido gravado duas vezes};
+    \node[font=\scriptsize, text width=2.6cm, align=center, below=0.3cm of c] {``Loja'', ``LOJA''; 03/02 e 2025-02-03};
+    \node[font=\scriptsize, text width=2.6cm, align=center, below=0.3cm of d] {vírgula decimal perdida};
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Corrigir na análise resolve \textbf{uma} vez. Corrigir na origem resolve \textbf{sempre}.
+    \item Lista suspensa no lugar de campo livre elimina a maior parte das grafias diferentes.
+  \end{itemize}
+\end{frame}
+
+\section{Consistência}
+\begin{frame}{Um canal, seis grafias}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xbar, bar width=8pt, xmin=0, xmax=1800, symbolic y coords={app,Aplicativo,\_site,Site,LOJA,Loja}, ytick=data, enlarge y limits=0.12, yticklabel style={font=\ttfamily\scriptsize}, xlabel={Linhas na base bruta}, nodes near coords, every node near coord/.append style={font=\tiny, /pgf/number format/.cd, use comma, 1000 sep={.}}, xtick={0,500,1000,1500}, scaled x ticks=false, xticklabel style={/pgf/number format/.cd, use comma, 1000 sep={.}}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(48,app)(474,Aplicativo)(91,\_site)(806,Site)(161,LOJA)(1480,Loja)};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\scriptsize Em \texttt{\_site}, o traço representa um espaço invisível no início.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{block}{Receita de padronização}
+        \begin{enumerate}
+          \item Remover espaços nas pontas.
+          \item Igualar maiúsculas e minúsculas.
+          \item Mapear sinônimos: \texttt{app} $\to$ \texttt{aplicativo}.
+          \item \textbf{Listar} o que não foi reconhecido.
+        \end{enumerate}
+      \end{block}
+      \begin{alertblock}{Não esqueça o passo 4}
+        Uma categoria nova pode ser erro ou um canal que acabou de nascer.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Datas ambíguas}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{03/02/2025}
+        \small No Brasil: 3 de fevereiro.\\ Nos EUA: 2 de março.\\[3pt]
+        O programa escolhe por você, em silêncio.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{2025-02-03}
+        \small Padrão ISO 8601: ano-mês-dia.\\ Sem ambiguidade.\\[3pt]
+        A ordem alfabética é a ordem do tempo.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item Em nossa base, 120 das 3.060 linhas usam \texttt{dd/mm/aaaa}; as demais, ISO.
+    \item Informe o formato ao programa. Nunca deixe que ele adivinhe.
+    \item \textbf{Teste de sanidade:} depois de converter, há pedidos em datas futuras? A contagem por mês mudou de forma estranha?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Regras de consistência entre campos}
+  \small Uma boa regra transforma conhecimento do negócio em teste:
+  \begin{center}\footnotesize
+    \begin{tabular}{lrl}
+      \toprule Regra & Violações & Provável causa\\\midrule
+      \texttt{quantidade} $\geq 1$ & 8 & sinal trocado ou devolução\\
+      \texttt{valor\_total} $=$ \texttt{quantidade} $\times$ \texttt{preco} & 12 & total 100 vezes maior: vírgula perdida\\
+      \texttt{data} em 2025 & 0 & --\\
+      \texttt{id\_cliente} existe no cadastro & 0 & --\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Erro ou devolução?}
+    Quantidade $-2$ com valor positivo contradiz a ideia de devolução. Aqui, tratamos como sinal trocado. Na dúvida, \textbf{pergunte a quem registra}.
+  \end{alertblock}
+  {\scriptsize As 8 quantidades negativas ficam fora da segunda regra: comparamos o total com a quantidade sem sinal.}
+\end{frame}
+
+\section{Duplicatas}
+\begin{frame}{Repetido ou apenas parecido?}
+  \centering\footnotesize
+  \begin{tabular}{lllrl}
+    \toprule id\_pedido & data & id\_cliente & valor & Situação\\\midrule
+    500120 & 14/01 & 10455 & 219,90 & \multirow{2}{*}{\textcolor{red}{\textbf{duplicata exata}: remover uma}}\\
+    500120 & 14/01 & 10455 & 219,90 &\\\midrule
+    500121 & 14/01 & 10388 & 89,00 & \multirow{2}{*}{\textcolor{green_ufc}{\textbf{duas compras iguais}: manter}}\\
+    500122 & 14/01 & 10388 & 89,00 &\\\midrule
+    500123 & 14/01 & 10702 & 450,00 & \multirow{2}{*}{\textbf{conflito}: qual é o valor certo? investigar}\\
+    500123 & 14/01 & 10702 & 405,00 &\\\bottomrule
+  \end{tabular}
+
+  {\scriptsize Linhas ilustrativas.}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item A pergunta certa é: que coluna \textbf{deveria} ser única? É a \textbf{chave}. Aqui, \texttt{id\_pedido}.
+    \item Em nossa base, as 60 repetições são exatas. Remover leva de 3.060 para \textbf{3.000} linhas.
+    \item Deixá-las faria a contagem de pedidos subir 2\%.
+  \end{itemize}
+\end{frame}
+
+\section{Ausentes}
+\begin{frame}{Vazio também é informação}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, ybar, bar width=24pt, ymin=0, ymax=30, enlarge x limits=0.3, symbolic x coords={Loja,Site,Aplicativo}, xtick=data, ylabel={\% de prazos ausentes}, nodes near coords={\pgfmathprintnumber[use comma, fixed, precision=1]{\pgfplotspointmeta}}, every node near coord/.append style={font=\scriptsize}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(Loja,5.8)(Site,3.9)(Aplicativo,24.9)};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\scriptsize Após padronizar o canal e remover duplicatas.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item No geral faltam 8,5\% dos prazos. Parece pouco.
+        \item No aplicativo falta \textbf{um em cada quatro}.
+        \item O canal com pior registro é também o que mais atrasa.
+      \end{itemize}
+      \begin{alertblock}{Zero não é ausente}
+        Prazo 0 quer dizer ``entregue na hora''. Preencher vazio com 0 inventa entregas perfeitas.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Por que o valor falta? Três mecanismos}
+  \small Classificação proposta por Rubin \cite{rubin1976}. O tratamento depende do \textbf{motivo}, não da quantidade.
+  \begin{center}
+    \footnotesize
+    \begin{tabular}{lp{3.7cm}p{3.7cm}p{3.6cm}}
+      \toprule & A ausência depende de & Exemplo & Consequência\\\midrule
+      \textbf{MCAR} & nada: puro acaso & uma falha apagou linhas sorteadas & perde precisão, não distorce\\[2pt]
+      \textbf{MAR} & outra variável \textbf{observada} & prazo falta mais no aplicativo & corrigível usando o canal\\[2pt]
+      \textbf{MNAR} & do \textbf{próprio valor} que falta & quem ganha muito não informa a renda & distorce; os dados sozinhos não resolvem\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Dá para \textbf{ver} indícios contra MCAR comparando grupos, como no gráfico anterior.
+    \item Não dá para \textbf{provar} que não é MNAR só com a base. É preciso conhecer o processo.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{O que fazer com os ausentes}
+  \centering\scriptsize
+  \begin{tabular}{p{3.4cm}p{3.8cm}p{6.2cm}}
+    \toprule Estratégia & Quando serve & Risco\\\midrule
+    Excluir linhas & MCAR e poucos casos & perde dados; distorce se não for MCAR\\
+    Recalcular & há fórmula entre campos & nenhum, se os outros campos estiverem certos\\
+    Média ou mediana geral & exploração rápida & encolhe a dispersão; ignora grupos\\
+    Mediana do grupo & MAR com grupo conhecido & ainda encolhe a dispersão dentro do grupo\\
+    Categoria ``não informado'' & variável qualitativa & mistura motivos diferentes\\
+    Coluna indicadora & sempre que preencher & mais colunas para explicar\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Prefira nesta ordem:} buscar na origem, recalcular, preencher por grupo com indicador, excluir.
+    \item Preencher é \textbf{estimar}. Diga sempre quantos valores foram estimados e como.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: recalcular é melhor que estimar}
+  \small Pedido sem \texttt{valor\_total}: quantidade 3, preço unitário R\$ 91,18.
+  \begin{enumerate}
+    \item<1-> \textbf{Há regra entre os campos?} Sim: total = quantidade $\times$ preço.
+    \item<2-> \textbf{Recalcular:} $3 \times 91{,}18 = 273{,}54$.
+    \item<3-> \textbf{Se usássemos a mediana geral:} R\$ 778,66. Erro de R\$ 505,12 neste pedido.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    Os 90 valores ausentes voltam \textbf{exatos}, sem suposição. Antes de imputar, procure a informação em outra coluna.
+  \end{block}
+  \begin{alertblock}{Atenção à ordem}
+    Corrija primeiro o sinal da quantidade. Com quantidade $-3$, o total recalculado sairia negativo.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: média geral ou por grupo?}
+  \small Prazos observados (dias). Falta um valor em cada canal.
+  \begin{center}
+    \begin{tabular}{lll}
+      \toprule Canal & Prazos observados & Média\\\midrule
+      Loja & 1, 2, 2, 3 & 2,0\\ Aplicativo & 5, 6, 7 & 6,0\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item<1-> \textbf{Média geral:} $(1+2+2+3+5+6+7)/7 = 26/7 = 3{,}7$ dias.
+    \item<2-> \textbf{Preenchendo com 3,7:} Loja vai a 2,3 e Aplicativo cai a 5,4: \textbf{falsamente parecidos}.
+    \item<3-> \textbf{Preenchendo por grupo:} Loja recebe 2,0; Aplicativo, 6,0. A diferença se mantém.
+  \end{enumerate}
+  \uncover<3->{%
+  \begin{block}{Interpretação}
+    Se a ausência depende do canal, use o canal. Mesmo assim, a variação \textbf{diminui}: por isso marcamos cada valor estimado.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{Quanto cada escolha custou?}
+  \small Como a base é sintética, conhecemos a verdade. Prazo médio, em dias:
+  \begin{center}
+    \begin{tabular}{lrr}
+      \toprule Tratamento do prazo & Média geral & Média do aplicativo\\\midrule
+      \textbf{Verdade} & \textbf{3,81} & \textbf{5,88}\\
+      Excluir ausentes & 3,76 & 5,91\\
+      Preencher com zero & \textcolor{red}{3,44} & \textcolor{red}{4,44}\\
+      Mediana geral (3) & 3,69 & 5,19\\
+      Mediana do canal & 3,82 & 5,93\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Zero foi o pior: melhorou o aplicativo em quase um dia e meio, no papel.
+    \item Excluir quase não mudou a média, mas descartou um quarto do aplicativo.
+  \end{itemize}
+  \alertbox{\small Na vida real não há a linha ``Verdade''. Compare tratamentos: se a conclusão muda, avise.}
+\end{frame}
+
+\begin{frame}{Registro de decisões}
+  \centering\footnotesize
+  \begin{tabular}{rp{4.4cm}rp{4.9cm}}
+    \toprule Passo & Problema & Linhas & Decisão e motivo\\\midrule
+    1 & linhas idênticas & 60 & remover: mesma chave, mesmos campos\\
+    2 & grafias de canal e categoria & todas & padronizar: seis grafias viram três\\
+    3 & data em dois formatos & 120 & converter com formato explícito\\
+    4 & quantidade negativa & 8 & trocar o sinal: valor é positivo\\
+    5 & total ausente ou 100 vezes maior & 102 & recalcular pela fórmula\\
+    6 & prazo ausente & 255 & mediana do canal, com coluna indicadora\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.35cm}\raggedright\small
+  \begin{itemize}
+    \item Outra pessoa deve chegar à \textbf{mesma base} seguindo este quadro.
+    \item Nunca altere o arquivo bruto. Gere outro, por código.
+  \end{itemize}
+  {\scriptsize Passo 6: eram 256 ausentes na base bruta; 1 estava em linha repetida.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \small
+    \begin{itemize}
+      \item Preencher vazio com zero.
+      \item Apagar toda linha com algum vazio sem contar quantas se perdem, e de que grupo.
+      \item Remover ``repetidos'' olhando só cliente e valor.
+      \item Corrigir direto na planilha, sem registro.
+      \item Limpar até o resultado ficar do jeito esperado.
+    \end{itemize}
+  \end{alertblock}
+  \gestor{o último item é o mais grave. Defina as regras \textbf{antes} de olhar o resultado.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade: auditoria em papel (10 min)}
+  \small Encontrem todos os problemas e digam o que fariam com cada um:
+  \begin{center}
+    \footnotesize\ttfamily
+    \begin{tabular}{llllrrr}
+      \toprule id & data & canal & categoria & qtd & preco & total\\\midrule
+      1 & 2025-03-01 & Loja & Eletro & 1 & 500.00 & 500.00\\
+      2 & 05/03/2025 & LOJA & eletro & 2 & 300.00 & 600.00\\
+      2 & 05/03/2025 & LOJA & eletro & 2 & 300.00 & 600.00\\
+      3 & 2025-03-07 & app & Móveis & -1 & 900.00 & 900.00\\
+      4 & 2025-03-09 & Site & Móveis & 1 & 750.00 & \\
+      5 & 2025-03-11 & Site & Utilidades & 3 & 40.00 & 12000.00\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item Qual a receita total na base como está, ignorando o vazio?
+    \item E depois da limpeza?
+    \item Que decisão sua um colega poderia contestar?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 5: da base bruta à base confiável}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+bruto = pd.read_csv("pedidos_bruto.csv")
+df = bruto.drop_duplicates()
+
+df["canal"] = (df["canal"].str.strip()
+    .str.lower().replace({"app": "aplicativo"}))
+
+df["prazo_estimado"] = df["prazo_entrega_dias"].isna()
+
+mediana = (df.groupby("canal")["prazo_entrega_dias"]
+             .transform("median"))
+df["prazo_entrega_dias"] = (
+    df["prazo_entrega_dias"].fillna(mediana))
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab05\_qualidade}.
+          \item Gere o relatório de auditoria.
+          \item Ligue e desligue cada correção.
+          \item Compare quatro tratamentos do prazo com a verdade.
+          \item Preencha o registro de decisões.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Classifique o mecanismo: (a) clientes com renda alta não a informam; (b) o sensor falha ao acaso; (c) homens respondem menos à pergunta sobre peso, e o sexo é registrado.
+    \item Uma base tem 1.000 linhas e 5 variáveis, cada uma com 10\% de ausentes, de forma independente. Quantas linhas completas restam?
+    \item Em que caso a chave de unicidade seria cliente $+$ data?
+    \item Proponha duas regras de consistência para a base \texttt{lojas\_mensal.csv}.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade I, questões 20 a 23.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering
+  \begin{tikzpicture}[node distance=0.4cm]
+    \node[cx, text width=2.55cm] (a) {\textbf{Auditar}\\\scriptsize contar problemas por dimensão};
+    \node[cx, text width=2.55cm, right=of a] (b) {\textbf{Entender}\\\scriptsize por que ocorreram};
+    \node[cx, text width=2.55cm, right=of b] (c) {\textbf{Tratar}\\\scriptsize por código, com regra};
+    \node[cg, text width=2.55cm, right=of c] (d) {\textbf{Registrar}\\\scriptsize o que mudou e por quê};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Dado ruim não avisa: produz número plausível.
+    \item O motivo da ausência define o tratamento.
+    \item Recalcular vale mais que estimar. Estimar exige sinalizar.
+    \item \textbf{Próxima aula:} 12 pedidos com vírgula perdida inflaram o valor médio em 37\%. Como encontrá-los sem apagar clientes que gastam muito de verdade?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Em uma pesquisa de clima, 40\% dos funcionários do turno da noite não responderam; nos demais turnos, 5\%. A média de satisfação foi 4,2. O que você escreveria no relatório, além da média?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem costuma faltar nos dados da sua organização? O que se decide sobre essas pessoas sem ouvi-las?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{becker2015,rubin1976}.
+\end{frame}
+
+\encerramento
+\end{document}

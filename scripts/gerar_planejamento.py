@@ -110,7 +110,6 @@ def cronograma():
 def matriz():
     m = [
         "# Matriz aula × conteúdo × slides × laboratório\n",
-        "Os slides ficam no repositório do professor até a UNIFOR autorizar a publicação do template.\n",
         "| Aula | Unid. | Conteúdo | Slides | Laboratório | Avaliação |",
         "|---:|:-:|---|---|---|---|",
     ]
@@ -144,10 +143,12 @@ def navegacao():
     linhas = ["| Aula | Unidade | Conteúdo | Slides | Nota de aula | Notebook | Laboratório web |", "|---|---|---|---|---|---|---|"]
     for i, a in enumerate(AULAS, 1):
         m = materiais(i)
+        slide = f"slides/unidade_0{unidade(i)}/aula_{i:02d}.tex"
+        sl = f"[fonte]({slide})" if (RAIZ / slide).is_file() else "em desenvolvimento"
         nota = f"[nota]({m['nota']})" if m["nota"] else "em desenvolvimento"
         nb = f"[{Path(m['notebook']).stem}]({m['notebook']})" if m["notebook"] else "— (banca)"
         web = f"[{WEB[i]}]({m['web']})" if m["web"] else "em desenvolvimento" if i in WEB else "—"
-        linhas.append(f"| A{i:02d} | {ROMANO[unidade(i) - 1]} | {barra(a[0])} | aguarda autorização | {nota} | {nb} | {web} |")
+        linhas.append(f"| A{i:02d} | {ROMANO[unidade(i) - 1]} | {barra(a[0])} | {sl} | {nota} | {nb} | {web} |")
     return "\n".join(linhas)
 
 

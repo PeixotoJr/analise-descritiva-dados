@@ -1,0 +1,324 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 29 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{29}{Storytelling com Dados}{Storytelling}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Quarenta slides, nenhuma decisão}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \small A equipe levou à diretoria 40 slides sobre entregas. Ao final:
+      \begin{itemize}
+        \item ``Muito completo. E então?''
+        \item ``Depois a gente conversa.''
+      \end{itemize}
+      O dado que importava estava no slide 27: o aplicativo atrasa 21\% dos pedidos, e o site, 14\%.
+      \begin{block}{Pergunta da aula}
+        Como organizar os \textbf{mesmos} números para que alguém decida?
+      \end{block}
+      \sint
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \foreach \i in {0,...,39} {\pgfmathtruncatemacro{\l}{div(\i,8)} \pgfmathtruncatemacro{\c}{mod(\i,8)} \ifnum\i=26 \fill[red] (\c*0.72,-\l*0.62) rectangle ++(0.6,0.46); \else \fill[gray!35] (\c*0.72,-\l*0.62) rectangle ++(0.6,0.46);\fi}
+        \node[font=\scriptsize, red] at (2.8,-3) {\textbf{slide 27}};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Definir} o público e a decisão antes de escolher os gráficos.
+    \item \textbf{Escrever} a mensagem central em uma frase.
+    \item \textbf{Organizar} contexto, conflito e resolução.
+    \item \textbf{Anotar} um gráfico para guiar a leitura.
+    \item \textbf{Encerrar} com um pedido claro, sem exagerar a evidência.
+  \end{enumerate}
+  \begin{block}{O que retomamos}
+    Título que afirma (aula 22), gráfico certo (aula 23) e integridade (aula 28).
+  \end{block}
+\end{frame}
+
+\section{Estrutura}
+\begin{frame}{Antes do gráfico: três perguntas}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Pergunta & Resposta fraca & Resposta útil\\\midrule
+    \textbf{Quem} vai decidir? & ``a empresa'' & a diretora de operações\\
+    O que ela pode \textbf{fazer}? & ``ficar ciente'' & autorizar um teste de 60 dias\\
+    \textbf{Como} o dado ajuda? & ``mostrar as entregas'' & mostrar onde o atraso é maior\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{block}{Mensagem central: uma frase com ponto de vista e consequência}
+    ``O aplicativo atrasa mais que o site com o mesmo prazo de entrega. Vamos testar uma promessa mais realista por 60 dias.''
+  \end{block}
+  \begin{itemize}
+    \item Se você não consegue escrever a frase, a análise ainda não terminou.
+    \item Público diferente, história diferente. Os \textbf{dados} são os mesmos.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Contexto, conflito, resolução}
+  \centering
+  \begin{tikzpicture}[every node/.append style={align=center}]
+    \node[cx, text width=3.4cm, minimum height=2.5cm] (a) at (0,0) {\textbf{1. Contexto}\\[2pt]\scriptsize O que o público já sabe e aceita.\\[2pt]``Site e aplicativo entregam em 5,9 dias, em média.''};
+    \node[cr, text width=3.4cm, minimum height=2.5cm] (b) at (4.6,0) {\textbf{2. Conflito}\\[2pt]\scriptsize O que mudou, incomoda ou contradiz.\\[2pt]``Mas o aplicativo atrasa 21\%, e o site, 14\%.''};
+    \node[cg, text width=3.4cm, minimum height=2.5cm] (c) at (9.2,0) {\textbf{3. Resolução}\\[2pt]\scriptsize O que propomos e o que esperamos.\\[2pt]``Testar uma nova promessa de prazo.''};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Sem \textbf{contexto}, o número não significa nada. Sem \textbf{conflito}, ninguém se importa. Sem \textbf{resolução}, nada acontece.
+    \item História aqui é \textbf{ordem}, não ficção: nenhum dado entra para dar emoção.
+  \end{itemize}
+  \gestor{exija o terceiro quadro. Relatório sem pedido é arquivo.}
+\end{frame}
+
+\begin{frame}{A ordem depende do público}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Resposta primeiro}
+        \begin{itemize}
+          \item Diretoria, pouco tempo.
+          \item Começa pelo pedido.
+          \item Depois, as evidências.
+          \item Detalhes no anexo.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Caminho primeiro}
+        \begin{itemize}
+          \item Equipe técnica ou público cético.
+          \item Começa pela pergunta e pelo método.
+          \item Mostra o que foi descartado.
+          \item Chega à conclusão com o público.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item O caminho da sua análise quase nunca é a melhor ordem de apresentação.
+    \item Corte sem dó: o que não sustenta a mensagem central vai para o anexo.
+    \item \textbf{Exceção obrigatória:} o que \textbf{enfraquece} a mensagem fica no corpo.
+  \end{itemize}
+\end{frame}
+
+\section{Foco}
+\begin{frame}{Exemplo resolvido 1: anotar o gráfico}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=13cm, height=4.7cm, ymin=0, ymax=33, xmin=0.6, xmax=5.6, xtick={1,2,3,4}, xticklabels={1º tri,2º tri,3º tri,4º tri}, ytick={0,10,20,30}, clip=false, title={\only<1>{Taxa de atraso por canal e trimestre}\only<2->{\textbf{O aplicativo atrasa mais que o site em todos os trimestres}}}]
+      \only<1>{\addplot[red, thick, mark=*] coordinates {(1,24.2)(2,20.8)(3,23.9)(4,16.7)}; \addplot[green_ufc, thick, mark=*] coordinates {(1,16.1)(2,13.7)(3,12.3)(4,13.4)}; \addplot[blue_theme, thick, mark=*] coordinates {(1,4.6)(2,5)(3,5.7)(4,6.5)}; \legend{Aplicativo,Site,Loja}}
+      \only<2->{\addplot[red, very thick, mark=*] coordinates {(1,24.2)(2,20.8)(3,23.9)(4,16.7)} node[right, font=\scriptsize] {\textbf{Aplicativo 17\%}}; \addplot[gray, thick, mark=*] coordinates {(1,16.1)(2,13.7)(3,12.3)(4,13.4)} node[right, font=\scriptsize] {Site 13\%}; \addplot[gray!60, thick, mark=*] coordinates {(1,4.6)(2,5)(3,5.7)(4,6.5)} node[right, font=\scriptsize] {Loja 7\%};}
+      \only<3->{\node[font=\scriptsize, align=left, anchor=south west] at (axis cs:3.45,23) {queda no 4º tri:\\28 para 21 atrasos.\\Cedo para comemorar}; \draw[gray] (axis cs:3.9,22.8)--(axis cs:4,17.6);}
+    \end{axis}
+  \end{tikzpicture}
+  \par\raggedright\small
+  \begin{enumerate}
+    \item<1-> \textbf{Partida:} gráfico correto, título de assunto, três cores e legenda.
+    \item<2-> \textbf{Foco:} título que afirma, uma cor, rótulo na ponta com unidade.
+    \item<3-> \textbf{Anotação:} responde à pergunta que o leitor \textbf{vai} fazer. Pedidos atrasados, \% do canal, 2025.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{O que anotar, e o que não}
+  \centering\footnotesize
+  \begin{tabular}{ll}
+    \toprule Anote & Não anote\\\midrule
+    o ponto que responde à pergunta & todos os pontos\\
+    um evento datado e verificado (feriado, mudança de regra) & uma causa que você supõe\\
+    a referência: meta, média, ano anterior & o que o eixo já diz\\
+    a ressalva que muda a leitura ($n$ pequeno, dado parcial) & um elogio ou um adjetivo\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{alertblock}{Evento perto não é causa}
+    Escrever ``novo sistema'' ao lado de uma queda sugere que ele a provocou. Se não houve comparação, escreva: ``novo sistema em março; efeito não avaliado''.
+  \end{alertblock}
+  \gestor{desconfie da seta que explica tudo. Pergunte: como sabemos?}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: o roteiro completo}
+  \small Público: diretora de operações. Tempo: três minutos.
+  \begin{enumerate}
+    \item<1-> \textbf{Pedido:} ``Preciso da sua autorização para testar uma nova promessa de prazo no aplicativo por 60 dias.''
+    \item<2-> \textbf{Contexto:} ``Site e aplicativo entregam no mesmo tempo: mediana de 6 dias.''
+    \item<3-> \textbf{Conflito:} ``O aplicativo atrasa 21\% dos pedidos; o site, 14\%. Com a taxa do site, seriam 71 atrasos em vez de 110.''
+    \item<4-> \textbf{Proposta:} ``Prometer 10 dias, prazo que cobriu 97\% dos pedidos do aplicativo em 2025, para metade dos clientes, por sorteio.''
+    \item<5-> \textbf{Ressalva:} ``Não temos o prazo prometido na base. E prometer mais dias pode derrubar vendas. Por isso é um teste.''
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    A conta: $515\times 13{,}85\% = 71$, logo 39 atrasos a menos. É o tamanho da oportunidade, \textbf{não} uma previsão do efeito.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{A tentação de exagerar}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small ``Atraso faz o cliente ir embora'' daria uma história muito melhor. O que os dados dizem?
+      \begin{center}\footnotesize
+        \begin{tabular}{lrr}
+          \toprule Cliente & $n$ & Cancelou\\\midrule sem atraso no ano & 818 & 21,3\%\\ com algum atraso & 281 & 22,8\%\\\bottomrule
+        \end{tabular}
+      \end{center}
+      Diferença de 1,5 ponto, com erro-padrão de cerca de 2,9.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Conclusão honesta}
+        Nesta base, não há evidência de que o atraso esteja ligado ao cancelamento. A frase sai da apresentação.
+      \end{alertblock}
+      \begin{exampleblock}{Quatro freios}
+        \begin{itemize}
+          \item Procure o dado que \textbf{desmente} a história.
+          \item Diga o tamanho, não só o sentido.
+          \item Use ``está associado a''.
+          \item Mostre a ressalva em voz alta.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{IA como leitora crítica}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Comando para o Google AI Studio}
+        \footnotesize Você é uma diretora de operações com três minutos. Leia o roteiro abaixo. Não o reescreva.\\
+        1. Diga, em uma frase, o que ele pede.\\
+        2. Aponte a afirmação menos sustentada.\\
+        3. Faça as duas perguntas mais difíceis.\\
+        Use só os números do texto. Se faltar dado, diga ``não sei''.
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \begin{itemize}
+        \item Peça \textbf{crítica}, e não texto pronto. A história é sua.
+        \item Cole o roteiro e a tabela \textbf{agregada}. Nunca dados de clientes.
+        \item Uma crítica da IA pode estar errada. Confira na base.
+        \item A ferramenta será o tema da aula 34.
+      \end{itemize}
+      \begin{alertblock}{Só para maiores de 18}
+        É exigência dos termos de uso \cite{geminitermos2026}. Alternativa: um colega faz o papel da diretora.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Contar a análise na ordem em que você a fez.
+      \item Deixar o pedido para o último slide, sem tempo.
+      \item Um slide com quatro gráficos e nenhuma frase.
+      \item Ler o slide em voz alta.
+      \item Esconder a ressalva para não ``enfraquecer''.
+      \item Trocar evidência por caso comovente.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Teste do elevador:} a pessoa sai da sala e repete a mensagem a outra. O que ela diz?}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade: roteiro em três quadros (20 min)}
+  \small Em trios. Escolham um caso do curso: a 13ª loja (AV1), a verba de marketing ou o programa de retenção (AV2).
+  \begin{enumerate}
+    \item Escrevam público, decisão e mensagem central, em uma frase cada.
+    \item Desenhem três quadros: contexto, conflito e resolução. Um gráfico por quadro, no máximo.
+    \item Escrevam a ressalva mais importante e \textbf{onde} ela aparece.
+    \item Apresentem a outro trio em três minutos. O trio que ouve repete a mensagem e aponta a afirmação mais frágil.
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    A mensagem repetida é a que vocês escreveram no item 1.
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 29: gráfico anotado}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+# uma cor para a mensagem, cinza para o contexto
+fig = px.line(t, x="tri", y="taxa", color="canal",
+    color_discrete_map={"Aplicativo": "#D70000",
+        "Site": "#999999", "Loja": "#CCCCCC"})
+
+# rótulo na ponta, no lugar da legenda
+for c, q in t.groupby("canal"):
+    fig.add_annotation(x=4, y=q["taxa"].iloc[-1],
+        text=c, xanchor="left", showarrow=False)
+
+# responde à pergunta que o leitor vai fazer
+fig.add_annotation(x=4, y=16.7, ax=0, ay=-60,
+    text="28 para 21 atrasos: cedo para comemorar")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab29\_storytelling}.
+          \item Troque o destaque e o título.
+          \item Escreva a anotação útil.
+          \item Teste se a frase resiste aos dados.
+          \item Monte os três quadros.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Transforme em mensagem central: ``Análise do consumo de energia das lojas''. As lojas pequenas gastam 19 kWh/m$^2$, e as grandes, 14.
+    \item Classifique em contexto, conflito ou resolução: (a) ``propomos trocar o fornecedor''; (b) ``compramos de três fornecedores''; (c) ``um deles responde por 70\% das devoluções''.
+    \item O que falta: ``Como vemos, as vendas caíram. Obrigado.''?
+    \item Quando começar pelo caminho, e não pela resposta?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questões 22 e 23.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Comece pelo fim}
+        Quem decide, o que pode fazer, que frase deve levar.
+      \end{block}
+      \begin{block}{Ordene}
+        Contexto, conflito, resolução.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Guie o olhar}
+        Um destaque, um título que afirma, uma anotação.
+      \end{block}
+      \begin{block}{Seja honesto}
+        A ressalva faz parte da história.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} a diretoria aprovou o teste e quer acompanhar. Que números olhar toda semana?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Escreva a mensagem central do seu projeto final como está hoje: quem decide, o que deve fazer e que número sustenta.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Histórias convencem mais que tabelas. Por isso mesmo, que cuidado deve ter quem as conta?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{knaflic2015,becker2015}.
+\end{frame}
+
+\encerramento
+\end{document}

@@ -1,0 +1,311 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 33 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\input{comum/painel.tex}
+\pgfplotsset{every x tick label/.append style={text height=1.3ex, text depth=0.2ex}}
+\dadosaula{33}{Filtros, Segmentação e Interatividade}{Filtros}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Três cliques até o culpado}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \bloco{0}{2.4}{6}{0.5}{canal: \textbf{Aplicativo} | categoria: \textbf{Eletro} | cidade: \textbf{Maracanaú}}
+        \cartao{0}{1.1}{2.9}{Taxa de atraso}{35,7\%}{rede: 10,7\%}{red}
+        \uncover<2->{\cartao{3.1}{1.1}{2.9}{Pedidos no filtro}{14}{5 atrasados}{red}}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{itemize}
+        \item<1-> O gerente filtrou, achou 35,7\% e mandou trocar a transportadora de Maracanaú.
+        \item<2-> São \textbf{5 atrasos em 14 pedidos}. O painel não avisou.
+        \item<3-> Com 3 canais, 4 categorias e 5 cidades, há 60 recortes. Algum \textbf{sempre} será o pior.
+      \end{itemize}
+      \begin{block}{Pergunta da aula}
+        Como dar liberdade de explorar sem fabricar conclusões?
+      \end{block}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Escolher} poucos filtros, ligados a perguntas.
+    \item \textbf{Diferenciar} filtro global, local e cruzado.
+    \item \textbf{Avaliar} um recorte pelo tamanho da amostra.
+    \item \textbf{Avisar} o usuário quando o grupo é pequeno.
+    \item \textbf{Implementar} no Data Studio e em Streamlit.
+  \end{enumerate}
+  \begin{block}{O que retomamos}
+    Segmentação (aula 6), incerteza (aula 15) e acaso entre muitas células (aula 27).
+  \end{block}
+\end{frame}
+
+\section{Filtros}
+\begin{frame}{Que filtros merecem existir?}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Filtro & Pergunta que atende & Decisão\\\midrule
+    Período & piorou desde quando? & \textcolor{green_ufc}{\textbf{manter}}\\
+    Canal & onde agir? & \textcolor{green_ufc}{\textbf{manter}}\\
+    Categoria & é o produto ou o canal? & \textcolor{green_ufc}{\textbf{manter}}\\
+    Número do pedido & --- & busca na tabela, não filtro\\
+    Dia do mês & ninguém perguntou & \textcolor{red}{\textbf{tirar}}\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Cada filtro \textbf{multiplica} os recortes possíveis e divide a amostra.
+    \item Comece com um padrão útil: ``todos'' ou ``últimos 12 meses''. Tela vazia à espera de clique não informa.
+    \item \textbf{Lista} para muitas opções, \textbf{botões} para até cinco, \textbf{controle deslizante} para quantidades.
+  \end{itemize}
+  \gestor{a opção mais usada deve ser o padrão.}
+\end{frame}
+
+\begin{frame}{Tipos de interação}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Tipo & O que faz & Cuidado\\\midrule
+    \textbf{Controle global} & filtra a página ou o relatório & mostrar o que está ativo\\
+    \textbf{Filtro local} & afeta um só gráfico & vizinhos deixam de ser comparáveis\\
+    \textbf{Filtro cruzado} & clicar na barra filtra os demais & o usuário não percebe que filtrou\\
+    \textbf{Detalhamento} (\textit{drill down}) & ano, trimestre, mês & níveis precisam ter hierarquia real\\
+    \textbf{Filtro fixo do editor} & exclui sem o leitor ver & declarar no texto da página\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{block}{No Data Studio \cite{datastudio2026}}
+    Controles do leitor só mudam a visão \textbf{dele} e voltam ao padrão quando a página é recarregada. A propriedade de filtro é criada pelo editor e vale para todos.
+  \end{block}
+  \gestor{antes de comparar duas telas, confira se os filtros são os mesmos.}
+\end{frame}
+
+\begin{frame}{O filtro muda o denominador}
+  \small Mesmo clique, ``Aplicativo'', dois indicadores que parecem iguais:
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Dos pedidos do aplicativo, quantos atrasaram?}
+        \[ \frac{110}{515} = 21{,}4\% \]
+        O filtro muda numerador \textbf{e} denominador.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Dos atrasos, quantos são do aplicativo?}
+        \[ \frac{110}{320} = 34{,}4\% \]
+        O denominador precisa \textbf{ignorar} o filtro.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Se o segundo cartão obedecer ao filtro, mostrará 100\%. Está ``certo'' e é inútil.
+    \item No título, escreva a base: ``\% \textbf{dos pedidos do canal}'' ou ``\% \textbf{dos atrasos da rede}''.
+    \item É a mesma confusão entre $P(A\mid B)$ e $P(B\mid A)$ da aula 3.
+  \end{itemize}
+\end{frame}
+
+\section{Amostra}
+\begin{frame}{Quanto vale um recorte?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=0.74\linewidth, height=5.4cm, xmin=0, xmax=66, ymin=0.4, ymax=5.6, ytick={1,...,5}, yticklabels={{Recorte do gerente ($n=14$)},{App+Sobral ($n=49$)},{Aplicativo ($n=515$)},{Site ($n=881$)},{Rede ($n=3.000$)}}, yticklabel style={font=\tiny}, xlabel={Atraso (\%), IC de 95\%}, axis y line*=left]
+          \addplot[only marks, mark=*, blue_theme, error bars/.cd, x dir=both, x explicit, error bar style={thick}] coordinates {(35.7,1) += (25.5,0) -= (19.4,0) (12.2,2) += (12,0) -= (6.5,0) (21.4,3) += (3.7,0) -= (3.4,0) (13.8,4) += (2.5,0) -= (2.1,0) (10.7,5) += (1.1,0) -= (1.1,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item Com 14 pedidos, a taxa ``real'' pode ir de \textbf{16\% a 61\%}.
+        \item Com 515, de 18\% a 25\%.
+        \item Cada filtro alarga a barra. O painel mostra o mesmo número em negrito.
+      \end{itemize}
+      \begin{alertblock}{Regra de uso, não lei}
+        Com menos de \textbf{30} casos, mostre o aviso e a contagem, e evite a porcentagem.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  {\scriptsize Intervalos de Wilson, próprios para proporções com poucos casos.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: trocar a transportadora?}
+  \small O gerente achou 5 atrasos em 14 pedidos (35,7\%).
+  \begin{enumerate}
+    \item<1-> \textbf{Comparar com o grupo certo:} o aplicativo inteiro tem 21,4\%. Esperávamos $14\times0{,}214 = 3$ atrasos. Vieram 5: \textbf{dois a mais}.
+    \item<2-> \textbf{Medir a incerteza:} de 16\% a 61\%. O intervalo contém os 21,4\%.
+    \item<3-> \textbf{Contar as tentativas:} há 60 recortes, e 26 deles têm menos de 30 pedidos. Um extremo é esperado.
+    \item<4-> \textbf{Subir um nível:} Maracanaú, todos os canais. É lá que a transportadora atua.
+  \end{enumerate}
+  \uncover<4->{%
+  \begin{block}{Interpretação}
+    O recorte é uma \textbf{pista}, não uma prova. O certo é acompanhar os próximos meses e olhar os cinco casos, um a um.
+  \end{block}
+  \gestor{decisão cara pede recorte grande ou repetição.}}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: o aviso no painel}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \cartao{0}{0}{2.8}{Taxa de atraso}{21,4\%}{110 de 515 pedidos}{gray}
+        \uncover<2->{\cartao{3.1}{0}{2.8}{Taxa de atraso}{---}{5 de 14: grupo pequeno}{red}}
+        \node[font=\scriptsize] at (1.4,1.35) {$n\ge30$}; \uncover<2->{\node[font=\scriptsize] at (4.5,1.35) {$n<30$};}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{enumerate}
+        \item<1-> \textbf{Sempre} mostrar numerador e denominador ao lado da taxa.
+        \item<2-> \textbf{Abaixo do limite}, trocar a taxa pela contagem.
+        \item<3-> \textbf{Deixar explícito} o critério no rodapé.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{exampleblock}{No Data Studio: campo calculado de texto}
+    \footnotesize\texttt{CASE WHEN COUNT(id\_pedido) < 30 THEN \char34grupo pequeno\char34{} ELSE \char34ok\char34{} END}
+  \end{exampleblock}
+  \begin{itemize}
+    \item<3-> \textbf{Limitação:} 30 é uma convenção. Para eventos raros, o que conta é o número de \textbf{casos}: 200 pedidos com 2 atrasos também dizem pouco.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Segmentar pessoas}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Segmento} é um grupo tratado de modo próprio: ``satisfação 1 ou 2 com reclamação''.
+        \item É útil se os grupos são \textbf{diferentes}, \textbf{grandes o bastante} e permitem uma \textbf{ação}.
+        \item Segmento construído com o próprio resultado (``quem cancelou'') não serve para prever.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Grupo pequeno identifica}
+        ``Mulher, 62 anos, Sobral, renda acima de R\$ 15 mil'' pode ser uma pessoa só. Filtro combinado é risco de \textbf{privacidade}, mesmo sem nome.
+      \end{alertblock}
+      \begin{exampleblock}{Cuidados}
+        Faixas em vez de valores, mínimo por grupo e nada de atributo sensível sem necessidade.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{se o filtro acha o João, virou ficha pessoal.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Taxa sem o número de casos.
+      \item Filtro ativo sem indicação na tela.
+      \item Filtrar até achar o que se queria provar.
+      \item Comparar a parte com o todo que a contém, sem dizer.
+      \item Doze filtros ``por garantia''.
+      \item Filtro que deixa a página vazia sem explicação.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Anote quantos recortes você olhou. Um achado em 60 tentativas vale menos que um em uma.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade: quando o filtro engana (15 min)}
+  \small Em duplas, com o laboratório ou o app abertos.
+  \begin{enumerate}
+    \item Uma pessoa procura o recorte com a \textbf{pior} taxa de atraso e escreve uma manchete com ela.
+    \item A outra procura o recorte com taxa \textbf{zero} e escreve a manchete contrária.
+    \item Troquem. Cada um aponta o $n$, o intervalo e quantos recortes o colega testou.
+    \item Escrevam juntos \textbf{uma} frase que os dados sustentam.
+  \end{enumerate}
+  \begin{block}{Critério de sucesso}
+    A frase final sobrevive à pergunta: ``quantos pedidos são?''
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 33: filtros com aviso}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+canal = st.multiselect("Canal", canais, canais)
+cidade = st.multiselect("Cidade", cids, cids)
+f = d[d["canal"].isin(canal)
+      & d["cidade"].isin(cidade)]
+
+n, k = len(f), int(f["atrasou"].sum())
+if n == 0:
+    st.info("Nenhum pedido neste filtro."); st.stop()
+if n < 30:
+    st.warning(f"Grupo pequeno: {k} de {n}.")
+else:
+    st.metric("Taxa de atraso", f"{k/n:.1%}",
+              f"{k} de {n} pedidos",
+              delta_color="off")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab33\_filtros}.
+          \item Ache o pior recorte.
+          \item Ligue o aviso e o intervalo.
+          \item Sorteie dados sem diferença real: qual o pior?
+          \item Ponha filtros no painel do grupo.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Um painel tem filtros de 4 regiões, 6 produtos e 12 meses. Quantos recortes há com um valor de cada?
+    \item Com 2.400 vendas divididas por igual entre eles, quantas por recorte? O que você faria?
+    \item ``Do total de reclamações, 40\% são do SAC.'' O cartão deve obedecer ao filtro de setor?
+    \item Dê um exemplo de filtro cruzado que poderia confundir o usuário.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade IV, questão 28. No projeto, incluam ao menos dois filtros e o aviso.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Poucos filtros}
+        Cada um com sua pergunta e um padrão útil.
+      \end{block}
+      \begin{block}{Denominador à vista}
+        O filtro muda a base. Escreva qual é.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Grupo pequeno}
+        Aviso e contagem no lugar da taxa.
+      \end{block}
+      \begin{block}{Muitas tentativas}
+        O pior recorte sempre existe. Procure repetição.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} a diretora e o analista precisam do mesmo painel? E o que a IA pode fazer por nós aqui?}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Uma escola aparece em primeiro lugar no ranking com média 9,8. Que informação você pediria antes de comemorar?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Interatividade dá poder ao usuário. Que responsabilidade fica com quem construiu o painel?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{datastudio2026,shneiderman1996,anderson2020}.
+\end{frame}
+
+\encerramento
+\end{document}

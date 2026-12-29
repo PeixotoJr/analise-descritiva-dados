@@ -1,0 +1,364 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 12 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{12}{Assimetria, Curtose e Parecer Descritivo}{Forma e parecer}{Unidade II}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Quatro bases ``iguais''}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{tikzpicture}
+        \pgfplotsset{ans/.style={width=5.1cm, height=3.4cm, xmin=2, xmax=20, ymin=2, ymax=14, xtick=\empty, ytick=\empty, }}
+        \begin{axis}[ans, name=a, title={I}] \addplot[blue_theme, only marks, mark=*, mark size=1.3pt] coordinates {(10,8.04)(8,6.95)(13,7.58)(9,8.81)(11,8.33)(14,9.96)(6,7.24)(4,4.26)(12,10.84)(7,4.82)(5,5.68)}; \addplot[red, no marks, domain=3:19] {3+0.5*x}; \end{axis}
+        \begin{axis}[ans, name=b, at={(a.south east)}, xshift=0.5cm, title={II}] \addplot[blue_theme, only marks, mark=*, mark size=1.3pt] coordinates {(10,9.14)(8,8.14)(13,8.74)(9,8.77)(11,9.26)(14,8.10)(6,6.13)(4,3.10)(12,9.13)(7,7.26)(5,4.74)}; \addplot[red, no marks, domain=3:19] {3+0.5*x}; \end{axis}
+        \begin{axis}[ans, name=c, at={(a.south west)}, anchor=north west, yshift=-0.75cm, title={III}] \addplot[blue_theme, only marks, mark=*, mark size=1.3pt] coordinates {(10,7.46)(8,6.77)(13,12.74)(9,7.11)(11,7.81)(14,8.84)(6,6.08)(4,5.39)(12,8.15)(7,6.42)(5,5.73)}; \addplot[red, no marks, domain=3:19] {3+0.5*x}; \end{axis}
+        \begin{axis}[ans, at={(c.south east)}, xshift=0.5cm, title={IV}] \addplot[blue_theme, only marks, mark=*, mark size=1.3pt] coordinates {(8,6.58)(8,5.76)(8,7.71)(8,8.84)(8,8.47)(8,7.04)(8,5.25)(19,12.50)(8,5.56)(8,7.91)(8,6.89)}; \addplot[red, no marks, domain=3:19] {3+0.5*x}; \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small Nos quatro conjuntos de Anscombe \cite{anscombe1973}:
+      \begin{center}
+        \begin{tabular}{lr}\toprule Média de $x$ & 9,0\\ Média de $y$ & 7,5\\ Desvio-padrão de $y$ & 2,03\\ Correlação & 0,82\\\bottomrule\end{tabular}
+      \end{center}
+      \begin{itemize}
+        \item O resumo é o mesmo.
+        \item Você daria o mesmo parecer?
+        \item O que cada gráfico conta que a tabela omitiu?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Interpretar} assimetria e curtose sem decorar rótulos.
+    \item \textbf{Ligar} a forma da distribuição a uma decisão.
+    \item \textbf{Reconhecer} os limites de qualquer resumo numérico.
+    \item \textbf{Redigir} um parecer descritivo de uma página.
+  \end{enumerate}
+  \begin{block}{Avaliação}
+    Este encontro prepara a \textbf{AV1}: o parecer é a parte 2.
+  \end{block}
+\end{frame}
+
+\section{Assimetria}
+\begin{frame}{Assimetria: para que lado vai a cauda?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.7cm, ybar interval, ymin=0, xtick={15,30,45,60,75}, x tick label as interval=false, grid=none, title={Idade (anos): 0,18}, ytick=\empty]
+          \addplot[fill=blue_theme!70, draw=blue_theme] coordinates {(15,64)(20,58)(25,110)(30,145)(35,162)(40,188)(45,159)(50,141)(55,86)(60,44)(65,27)(70,9)(75,3)(80,4)(85,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.7cm, ybar interval, ymin=0, xtick={0,30,60,90,120}, x tick label as interval=false, grid=none, title={Meses como cliente: 1,46}, ytick=\empty]
+          \addplot[fill=red!60, draw=red] coordinates {(0,373)(10,271)(20,165)(30,128)(40,82)(50,63)(60,51)(70,20)(80,20)(90,7)(100,11)(110,9)(120,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item \textbf{Zero:} lados parecidos. \textbf{Positiva:} cauda à direita. \textbf{Negativa:} à esquerda.
+    \item É comum em dinheiro, tempo e contagem: há piso (zero), mas não teto.
+  \end{itemize}
+  \gestor{muita gente chegou há pouco tempo: média de 25 meses, mediana de 18. Ações de fidelização devem mirar o primeiro ano e meio.}
+\end{frame}
+
+\begin{frame}{Como se mede}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Coeficiente de Pearson (rápido)}
+        \[ A_P = \frac{3(\bar x - \text{mediana})}{s} \]
+        Usa o que você já calculou.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Coeficiente por momentos (programas)}
+        \[ g_1 = \frac{\frac1n\sum(x_i-\bar x)^3}{\left[\frac1n\sum(x_i-\bar x)^2\right]^{3/2}} \]
+        O cubo mantém o \textbf{sinal} do desvio.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}\centering\footnotesize
+  \begin{tabular}{lrrr}
+    \toprule Variável & Pearson & Momentos (pandas) & Leitura\\\midrule
+    Idade & 0,06 & 0,18 & quase simétrica\\ Prazo à distância & $-0{,}16$ & 0,44 & leve, à direita\\ Renda & 0,72 & 1,96 & forte, à direita\\ Valor do pedido & 0,45 & 2,14 & forte, à direita\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{itemize}
+    \item As escalas são \textbf{diferentes}: não compare 0,72 com 1,96. No prazo, até o sinal difere; o histograma desempata.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: assimetria à mão}
+  \begin{columns}[c]
+    \begin{column}{0.46\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{rrrr}
+        \toprule $x$ & $d=x-5$ & $d^2$ & $d^3$\\\midrule
+        2 & $-3$ & 9 & $-27$\\ 3 & $-2$ & 4 & $-8$\\ 3 & $-2$ & 4 & $-8$\\ 4 & $-1$ & 1 & $-1$\\ 13 & 8 & 64 & 512\\\midrule 25 & 0 & 82 & 468\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \small
+      \begin{enumerate}
+        \item<1-> \textbf{Média:} $25/5 = 5$.
+        \item<2-> \textbf{Momento 2:} $82/5 = 16{,}4$.
+        \item<3-> \textbf{Momento 3:} $468/5 = 93{,}6$.
+        \item<4-> $g_1 = 93{,}6/16{,}4^{1{,}5} = 93{,}6/66{,}4 = 1{,}41$.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \uncover<5->{\vspace{0.2cm}\small
+  \begin{block}{Interpretação}
+    Positiva: cauda à direita. O 13 contribui com $+512$; os outros quatro, com $-44$. \textbf{Um} valor decide o sinal.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} com poucos dados, ela só retrata o extremo. O pandas ajusta para amostra pequena e dá 2,10.}}
+\end{frame}
+
+\section{Curtose}
+\begin{frame}{Curtose: o peso das caudas}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4cm, domain=-5:5, samples=101, axis y line=none, xtick={-4,-2,0,2,4}, ymin=0, xlabel={Desvios-padrão}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}]
+          \addplot[blue_theme, very thick] {0.3989*exp(-x^2/2)};
+          \addplot[red, thick, dashed] {0.7071*exp(-1.4142*abs(x))};
+          \legend{normal: 0, caudas pesadas: 3}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Usa a \textbf{quarta} potência: só os muito distantes pesam.
+        \item A normal vale 0 (\textbf{excesso}).
+        \item \textbf{Positiva:} mais extremos que na normal. \textbf{Negativa:} menos.
+        \item Não mede ``pico''. A ideia é comum, mas errada \cite{westfall2014}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \small\centering
+  \begin{tabular}{lrrrr}\toprule & Idade & Consumo das lojas & Renda & Valor do pedido\\\midrule Excesso de curtose & $-0{,}26$ & $-0{,}93$ & 6,93 & 9,15\\\bottomrule\end{tabular}
+  \par\vspace{0.15cm}\raggedright
+  \gestor{curtose alta avisa: extremos virão mais vezes do que a normal prevê.}
+\end{frame}
+
+\begin{frame}{Da forma à decisão}
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule O que você vê & O que pode ser & O que fazer\\\midrule
+    Simétrica, um pico & processo estável & média e desvio-padrão\\
+    Cauda à direita & dinheiro, tempo, contagem & mediana, percentis, talvez log\\
+    Dois picos & dois processos & separar os grupos (aula 8)\\
+    Caudas pesadas & eventos raros e grandes & reservar folga; investigar extremos\\
+    Corte abrupto & limite de sistema ou meta & perguntar a quem registra\\
+    Vão no meio & classe vazia ou grupo ausente & conferir coleta\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Corte abrupto:} se muitas vendas param em R\$ 999, talvez exista aprovação obrigatória a partir de R\$ 1.000.
+    \item A forma levanta a hipótese. A conversa com a operação confirma.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dois perfis de loja num só gráfico?}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.7cm, xmin=400, xmax=1900, ymin=250, ymax=680, xlabel={Área da loja (m$^2$)}, ylabel={Receita média mensal (R\$ mil)}, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}, nodes near coords, point meta=explicit symbolic, every node near coord/.append style={font=\tiny}]
+          \addplot[only marks, mark=*, blue_theme, mark size=2pt] coordinates {(1771,606)[L01] (497,338)[L02] (1693,597)[] (968,417)[L04] (953,403)[] (1209,478)[L06] (525,342)[] (1053,436)[L08] (604,364)[] (1369,500)[L10] (1258,464)[] (665,377)[L12]};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{itemize}
+        \item Lojas maiores faturam mais. Previsível.
+        \item Por \textbf{metro quadrado}, a ordem inverte:\\ L01: $606{,}4/1.771 =$ R\$ 342/m$^2$;\\ L02: $337{,}8/497 =$ R\$ 680/m$^2$.
+        \item A menor loja rende o \textbf{dobro} por metro.
+      \end{itemize}
+      \begin{alertblock}{Não conclua ainda}
+        Faltam margem, aluguel e custo de pessoal.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  {\scriptsize Dados sintéticos. A relação entre as duas variáveis é o tema da Unidade III.}
+\end{frame}
+
+\section{Parecer}
+\begin{frame}{Do número ao parecer}
+  \centering
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[cg, text width=2.15cm] (a) {\textbf{1. Resposta}\\\scriptsize a conclusão primeiro};
+    \node[cx, text width=2.15cm, right=of a] (b) {\textbf{2. Dados}\\\scriptsize o quê, quando, quantos};
+    \node[cx, text width=2.15cm, right=of b] (c) {\textbf{3. Evidência}\\\scriptsize centro, dispersão, forma};
+    \node[cx, text width=2.15cm, right=of c] (d) {\textbf{4. Exceções}\\\scriptsize o que foge ao padrão};
+    \node[cr, text width=2.15cm, right=of d] (e) {\textbf{5. Limites}\\\scriptsize o que não se pode dizer};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[seta] (\x)--(\y);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Escreva para quem \textbf{decide}: sem código e com no máximo um gráfico e uma tabela.
+    \item Cada número vem com unidade, período e comparação.
+    \item Traduza: em vez de ``assimetria 0,85'', escreva ``há alguns meses muito acima dos demais''.
+    \item Separe o que os dados \textbf{mostram} do que você \textbf{supõe}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: um parecer curto}
+  \begin{exampleblock}{Receita das lojas, 2024--2025}
+    \footnotesize
+    \textbf{A receita da rede é estável fora do fim de ano; o risco está nas lojas menores.}
+
+    \vspace{0.1cm}Analisamos a receita mensal das 12 lojas em 24 meses (288 registros). A mediana é de R\$ 420 mil por loja e mês, e metade dos registros fica entre R\$ 359 mil e R\$ 518 mil.
+
+    \vspace{0.1cm}Novembro e dezembro concentram os valores mais altos, com receita da rede 45\% acima da média dos demais meses. Fora deles, a variação relativa vai de 8,6\% (L01) a 19,7\% (L09).
+
+    \vspace{0.1cm}A menor loja, L02, fatura R\$ 338 mil, mas rende o dobro da maior por metro quadrado.
+
+    \vspace{0.1cm}\textbf{Limites:} não temos margem nem custos; dois anos são pouco para medir tendência.
+  \end{exampleblock}
+  \small
+  \begin{itemize}
+    \item Ache as cinco partes. Que frase você cortaria? Que pergunta a diretora fará?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Mostrar, sugerir, provar}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Se os dados\dots & Escreva & Não escreva\\\midrule
+    mostram diferença & ``foi maior em'' & ``é melhor porque''\\
+    andam juntos & ``está associado a'' & ``causa'', ``gera''\\
+    vêm de uma amostra & ``entre os que responderam'' & ``os clientes acham''\\
+    são poucos & ``em 8 casos, sugere'' & ``comprova''\\
+    não existem & ``não temos dados sobre'' & silêncio\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \gestor{desconfie do parecer sem seção de limites. Quem não aponta nenhum não procurou.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Resumir sem olhar o gráfico. Lembre de Anscombe.
+      \item Chamar de ``assimétrica à direita'' a que tem o \textbf{pico} à direita.
+      \item Dizer que curtose alta é ``mais pontuda''.
+      \item Calcular forma com 10 observações e tirar conclusões.
+      \item Despejar todas as medidas no parecer. Escolha as que mudam a decisão.
+      \item Começar pelo método e deixar a resposta para o fim.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Se a diretora só ler a primeira frase, ela decide melhor? Se não, reescreva a primeira frase.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em trio (15 min)}
+  \small Ligue cada variável à forma esperada e justifique:
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{enumerate}
+        \item Altura de adultos de um mesmo sexo
+        \item Tempo de espera na fila do caixa
+        \item Nota em uma prova muito fácil
+        \item Horário de chegada a um restaurante
+        \item Algarismo final do CPF
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item[(a)] cauda à direita
+        \item[(b)] cauda à esquerda
+        \item[(c)] dois picos
+        \item[(d)] simétrica, um pico
+        \item[(e)] uniforme
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{block}{Depois}
+    Escrevam a \textbf{primeira frase} de um parecer sobre o tempo de espera, com base no $P_{90}$ que vocês calcularam na aula 10. Troquem com outro trio: a frase permite decidir?
+  \end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 12: a forma e o parecer}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+x = lojas["receita_mil"]
+x.describe()         # n, média, s, mín., quartis, máx.
+x.skew(), x.kurt()   # assimetria; excesso de curtose
+
+# resumo por loja, para o parecer
+(lojas.groupby("loja")["receita_mil"]
+      .agg(["median", "std", "skew"]).round(1))
+
+px.histogram(lojas, x="receita_mil", nbins=20)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab12\_forma}.
+          \item Gere distribuições e veja as medidas mudarem.
+          \item Some um extremo: qual medida reage mais?
+          \item Percorra os quatro conjuntos de Anscombe.
+          \item Monte o resumo e comece a AV1.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% O quadro com o enunciado da avaliação fica com o professor e só aparece quando o arquivo existe.
+\InputIfFileExists{avaliacoes/av1_slide.tex}{}{}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Uma base tem média 50, mediana 58 e $s=12$. Calcule o coeficiente de Pearson e descreva a cauda.
+    \item Duas ações têm mesma média e mesmo $s$, com excesso de curtose 0 e 8. Qual preocupa mais um investidor cauteloso? Por quê?
+    \item Reescreva para a diretoria: ``A distribuição do ticket apresenta assimetria de 2,14 e curtose de 9,15''.
+    \item Dê um exemplo da sua área para cauda à esquerda.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade II, questões 23 a 26, e AV1.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese da Unidade II}
+  \centering\footnotesize
+  \begin{tabular}{cll}
+    \toprule Aula & Ideia central & Pergunta que fica\\\midrule
+    7 & Amostra grande não corrige viés & Quem não respondeu?\\ 8 & A largura da classe muda a história & Testei três larguras?\\ 9 & A média pode não ser ninguém & Típico ou total?\\ 10 & Prometa um percentil, não a média & Quem fica de fora?\\ 11 & Variação é risco e custo & Previsível ou não?\\ 12 & Resumo sem gráfico engana & Que forma têm os dados?\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Já sabemos preparar e \textbf{descrever}. Ainda não sabemos \textbf{explicar}.
+    \item \textbf{Próxima unidade:} marketing e receita sobem juntos. Um causa o outro?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Você recebe só isto: média 80, desvio-padrão 20, $n=500$. Que três coisas pediria antes de recomendar qualquer decisão?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Um parecer honesto às vezes conclui ``não dá para saber''. Em que ambiente é seguro dizer isso?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{belfiore2015,anderson2020}.
+\end{frame}
+
+\encerramento
+\end{document}

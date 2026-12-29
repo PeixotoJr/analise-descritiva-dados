@@ -1,0 +1,377 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 32 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\input{comum/painel.tex}
+\dadosaula{32}{Dashboards no Data Studio (Looker Studio)}{Data Studio}{Unidade IV}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{O painel que discorda da planilha}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \cartao{0}{0}{2.7}{Planilha da diretoria}{10,7\%}{taxa de atraso}{gray} \cartao{3.1}{0}{2.7}{Painel novo}{13,6\%}{taxa de atraso}{red}
+        \cartao{0}{-1.5}{2.7}{Cadastro de clientes}{21,3\%}{cancelamento}{gray} \cartao{3.1}{-1.5}{2.7}{Painel novo}{22,2\%}{cancelamento}{red}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Mesma base, mesma semana, números diferentes. A diretora parou de confiar no painel.
+        \item A ferramenta não tem defeito. Ela fez exatamente o que mandaram.
+      \end{itemize}
+      \begin{block}{Pergunta da aula}
+        Como montar um painel cujos números \textbf{batem}?
+      \end{block}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Identificar} a granularidade de cada tabela.
+    \item \textbf{Conectar} um CSV ou uma planilha ao Data Studio.
+    \item \textbf{Criar} campos calculados com a agregação certa.
+    \item \textbf{Montar} a primeira página do painel.
+    \item \textbf{Conferir} os números e \textbf{compartilhar} com cuidado.
+  \end{enumerate}
+  \begin{block}{Projeto final, etapa 3}
+    Primeira página do grupo, funcionando e conferida.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Looker Studio agora é Data Studio}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}[every node/.append style={align=center}]
+        \draw[seta, thick] (0,0)--(6.6,0);
+        \foreach \x/\a/\n in {0.7/2016/Data Studio,3/out. 2022/Looker Studio,5.4/abr. 2026/Data Studio} {\fill[blue_theme] (\x,0) circle (3pt); \node[font=\scriptsize, above] at (\x,0.1) {\textbf{\n}}; \node[font=\scriptsize, below] at (\x,-0.1) {\a};}
+      \end{tikzpicture}
+      \par\vspace{0.3cm}{\footnotesize Endereço: \texttt{datastudio.google.com}}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Mesmo produto, nome antigo de volta \cite{datastudio2026}. Tutoriais e vagas ainda dizem ``Looker Studio''.
+        \item É gratuito, roda no navegador e exige conta Google. Há uma versão paga, a Pro.
+        \item Não confundir com o \textbf{Looker}, plataforma corporativa do Google Cloud.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{block}{O que não muda}
+    Menus e nomes mudam. Granularidade, agregação e conferência valem no Data Studio, no Power BI, no Tableau ou no Excel. Aprenda os \textbf{conceitos} pela ferramenta.
+  \end{block}
+\end{frame}
+
+\section{Dados}
+\begin{frame}{As peças do Data Studio}
+  \centering
+  \begin{tikzpicture}[every node/.append style={align=center}]
+    \node[cx, text width=2.3cm, minimum height=1.5cm] (a) at (0,0) {\textbf{Dados}\\\scriptsize CSV, Google Planilhas, BigQuery...}; \node[cx, text width=2.3cm, minimum height=1.5cm] (b) at (3.5,0) {\textbf{Conector}\\\scriptsize a ponte até os dados}; \node[cr, text width=2.3cm, minimum height=1.5cm] (c) at (7,0) {\textbf{Fonte de dados}\\\scriptsize campos, tipos, fórmulas}; \node[cg, text width=2.3cm, minimum height=1.5cm] (d) at (10.5,0) {\textbf{Relatório}\\\scriptsize páginas, gráficos, controles};
+    \draw[seta] (a)--(b); \draw[seta] (b)--(c); \draw[seta] (c)--(d);
+  \end{tikzpicture}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item \textbf{Dimensão:} o que separa (canal, mês). \textbf{Métrica:} o que se agrega (soma, média, contagem).
+    \item A \textbf{fonte de dados} é onde se acerta ou se erra: tipo do campo, agregação, fórmula.
+    \item Uma fonte pode servir a vários relatórios. Corrija nela, e todos se corrigem.
+  \end{itemize}
+  \gestor{guarde uma fonte oficial por assunto. Dez cópias geram dez verdades.}
+\end{frame}
+
+\begin{frame}{Granularidade: o que é uma linha?}
+  \small A pergunta mais importante antes de conectar qualquer tabela.
+  \begin{center}\footnotesize
+    \begin{tabular}{llrl}
+      \toprule Tabela & Uma linha é & Linhas & Conta sem erro\\\midrule
+      \texttt{pedidos} & um pedido & 3.000 & atraso, ticket\\
+      \texttt{clientes} & um cliente & 1.200 & cancelamento, satisfação\\
+      \texttt{lojas\_mensal} & uma loja em um mês & 288 & receita, energia\\
+      \texttt{pedidos + clientes} & um pedido & 3.000 & atraso; \textcolor{red}{cancelamento, não!}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{alertblock}{Por que o painel mostrou 22,2\%}
+    Ao juntar as tabelas, o cliente com cinco pedidos aparece cinco vezes. A média virou ``por pedido''. O certo é 21,3\%, ``por cliente''.
+  \end{alertblock}
+  \begin{itemize}
+    \item \textbf{Outra armadilha:} \texttt{pedidos} é uma amostra. Seu total não bate, nem deve bater, com \texttt{lojas\_mensal}.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conectar um CSV}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Passos}
+        \begin{enumerate}
+          \item Entrar em \texttt{datastudio.google.com}.
+          \item \textit{Criar} e depois \textit{Fonte de dados}.
+          \item Conector de \textit{upload de arquivo CSV}.
+          \item Enviar \texttt{painel\_pedidos.csv}.
+          \item \textit{Conectar} e revisar os tipos.
+        \end{enumerate}
+      \end{block}
+      {\footnotesize \textbf{Não apareceu o upload?} Suba o CSV no Google Planilhas e use o conector dele. Os nomes em português podem variar.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Regras do arquivo \cite{datastudio2026}}
+        \begin{itemize}
+          \item UTF-8, separado por vírgulas.
+          \item Cabeçalho só com letras, números e \texttt{\_}.
+          \item Até 100 MB por conjunto.
+          \item Novo arquivo é \textbf{somado} ao anterior, sem remover repetidos.
+        \end{itemize}
+      \end{alertblock}
+      \small \textbf{Confira os tipos:} \texttt{data} como data; \texttt{id\_pedido} como texto; \texttt{valor\_total} como número com ponto decimal.
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \gestor{enviar o mesmo arquivo duas vezes dobra a receita no painel.}
+\end{frame}
+
+\section{Fórmulas}
+\begin{frame}[fragile]{Campos calculados}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+\begin{lstlisting}[language={}]
+Taxa de atraso
+  SUM(atrasou) / COUNT(id_pedido)
+
+Ticket medio
+  SUM(valor_total) / COUNT(id_pedido)
+
+Entregue em ate 7 dias
+  SUM(CASE WHEN prazo_entrega_dias <= 7
+      THEN 1 ELSE 0 END) / COUNT(id_pedido)
+
+Faixa de prazo
+  CASE
+    WHEN prazo_entrega_dias <= 3 THEN "1. 0 a 3"
+    WHEN prazo_entrega_dias <= 7 THEN "2. 4 a 7"
+    ELSE "3. 8 ou mais"
+  END
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item As três primeiras \textbf{agregam}: são métricas e se recalculam a cada filtro.
+        \item A última é por \textbf{linha}: vira dimensão. O número na frente garante a ordem.
+        \item Crie na \textbf{fonte de dados} para reutilizar em todo o relatório.
+      \end{itemize}
+      \begin{exampleblock}{Regra}
+        Taxa é \textbf{soma sobre soma}. Escreva o \texttt{SUM} e o \texttt{COUNT} na fórmula.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: achar o erro dos 13,6\%}
+  \small O autor subiu uma tabela já resumida, com uma linha por canal, e pediu a média.
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrr}
+      \toprule Canal & Pedidos & Atrasos & Taxa\\\midrule Loja & 1.604 & 88 & 5,5\%\\ Site & 881 & 122 & 13,8\%\\ Aplicativo & 515 & 110 & 21,4\%\\\midrule \textbf{Rede} & \textbf{3.000} & \textbf{320} & \textbf{?}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{enumerate}
+    \item<1-> \textbf{O painel fez:} \texttt{AVG(taxa)} $= (5{,}5+13{,}8+21{,}4)/3 = 13{,}6\%$.
+    \item<2-> \textbf{O certo:} \texttt{SUM(atrasos)/SUM(pedidos)} $= 320/3.000 = 10{,}7\%$.
+    \item<3-> \textbf{Prevenir:} subir os dados no menor grão possível e nunca subir porcentagem pronta.
+  \end{enumerate}
+  \uncover<3->{%
+  \begin{block}{Interpretação}
+    O erro é o da aula 30, agora escondido em um menu: a agregação padrão do campo. Confira-a em cada métrica.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{A primeira página}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \draw[gray] (-0.1,-0.1) rectangle (7.3,4.5);
+        \bloco{0}{3.95}{4.4}{0.45}{\textbf{Entregas da Rede Aroeira, 2025}} \bloco{4.5}{3.95}{1.3}{0.45}{período} \bloco{5.9}{3.95}{1.3}{0.45}{canal}
+        \cartao{0}{2.8}{1.72}{Atraso}{10,7\%}{meta 8\%}{red} \cartao{1.82}{2.8}{1.72}{Até 7 dias}{89,3\%}{meta 90\%}{gray} \cartao{3.64}{2.8}{1.72}{Pedidos}{3.000}{ }{gray} \cartao{5.46}{2.8}{1.74}{Ticket}{R\$ 877}{meta 900}{gray}
+        \bloco{0}{1.1}{4.5}{1.6}{série temporal: taxa por mês} \bloco{4.6}{1.1}{2.6}{1.6}{barras: taxa por canal}
+        \bloco{0}{0}{7.2}{1}{tabela: canal, categoria, pedidos, atrasos, taxa}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \small
+      \begin{enumerate}
+        \item \textbf{Tema e grade} antes dos gráficos.
+        \item \textbf{Cartões} (\textit{scorecards}) com as métricas calculadas.
+        \item \textbf{Série temporal}, com linha de referência na meta.
+        \item \textbf{Barras} por canal, ordenadas pela taxa.
+        \item \textbf{Tabela} com a coluna de pedidos visível.
+        \item \textbf{Controles:} período e canal.
+        \item Texto com fonte, definição e data dos dados.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: conferir antes de publicar}
+  \small Compare o painel com uma conta independente (planilha ou Python).
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrl}
+      \toprule Verificação & Esperado & Painel & Se não bater\\\midrule
+      \uncover<1->{Número de pedidos & 3.000 & 3.000 & arquivo repetido ou filtro esquecido}\\
+      \uncover<2->{Soma de \texttt{valor\_total} & 2.630.385,50 & 2.630.385,50 & separador decimal lido errado}\\
+      \uncover<3->{Taxa geral & 10,7\% & 10,7\% & média de taxas}\\
+      \uncover<4->{Taxa, só aplicativo & 21,4\% & 21,4\% & filtro não alcança o cartão}\\
+      \uncover<5->{Pedidos em fevereiro & 231 & 231 & data lida como texto ou mês trocado}\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Um total, uma soma, uma taxa, um filtro e uma data. Cinco verificações pegam a maioria dos erros. O laboratório gera essa tabela.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} conferir a conta não confere a \textbf{coleta}. Um atraso não registrado continua invisível.}}
+\end{frame}
+
+\begin{frame}{Compartilhar com cuidado}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Duas permissões diferentes}
+        \begin{itemize}
+          \item \textbf{Relatório:} quem pode ver ou editar a tela.
+          \item \textbf{Dados:} com que credencial a tela lê a fonte.
+        \end{itemize}
+      \end{block}
+      \small Com a credencial do \textbf{proprietário}, quem abre o relatório vê os dados sem ter acesso à fonte. Com a do \textbf{leitor}, cada um precisa do seu acesso.
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Antes de enviar o link}
+        \begin{itemize}
+          \item Há nome, CPF, e-mail ou renda na tabela?
+          \item ``Qualquer pessoa com o link'' é mesmo a intenção?
+          \item Quem perdeu o cargo ainda tem acesso?
+          \item O leitor pode copiar ou exportar?
+        \end{itemize}
+      \end{alertblock}
+      \small LGPD \cite{lgpd2018}: use só o necessário. Para um painel de atrasos, o cliente \textbf{não} precisa aparecer.
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \gestor{link aberto é publicação. Trate-o como tal.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Conectar antes de dizer o que é uma linha.
+      \item Subir porcentagem pronta e tirar a média.
+      \item Somar um campo de identificação.
+      \item Reenviar o arquivo inteiro para ``atualizar''.
+      \item Combinar tabelas só porque a ferramenta permite.
+      \item Publicar sem conferir ao menos cinco números.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Preparar os dados \textbf{antes} (aulas 5 e 6) é mais seguro do que consertar com fórmulas no painel.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}[fragile]{Laboratório 32: preparar, montar, conferir}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+# cinco verificações para o painel
+c = painel["canal"] == "Aplicativo"
+fev = painel["data"].dt.month == 2
+
+confere = {
+  "pedidos": len(painel),
+  "valor": painel["valor_total"].sum(),
+  "taxa": painel["atrasou"].mean(),
+  "taxa_app": painel.loc[c, "atrasou"].mean(),
+  "fevereiro": fev.sum()}
+
+# sem dados pessoais, em UTF-8
+painel.to_csv("painel_pedidos.csv", index=False)
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (50 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab32\_data\_studio}.
+          \item Veja a junção errar o cancelamento.
+          \item Gere o CSV e as verificações.
+          \item Siga \texttt{guias/guia\_data\_studio.md}.
+          \item Digite os valores do painel no notebook: ele aponta o que não bate.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Projeto, etapa 3: primeira página}
+  \small
+  \begin{enumerate}
+    \item Escrevam a granularidade da base do grupo em uma frase.
+    \item Conectem os dados e revisem tipos e agregações.
+    \item Criem as métricas das três fichas (etapa 1).
+    \item Montem a primeira página conforme o protótipo (etapa 2).
+    \item Preencham a tabela das cinco verificações.
+  \end{enumerate}
+  \begin{block}{Entrega}
+    Link do painel com acesso de leitura ao professor, ou PDF exportado, e a tabela de verificação.
+  \end{block}
+  \begin{exampleblock}{Sem conta Google?}
+    O mesmo painel pode ser feito em Streamlit: use \texttt{laboratorios/unidade\_04/app\_painel\_aroeira.py} como ponto de partida.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Qual a granularidade: (a) notas por aluno e disciplina; (b) saldo diário por conta?
+    \item Escreva a fórmula da porcentagem de pedidos acima de R\$ 1.000.
+    \item O cartão ``pedidos'' mostra 6.000. Qual a causa mais provável?
+    \item Por que \texttt{id\_pedido} deve ser texto?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Projeto, etapa 3.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Uma linha é...}
+        A frase que evita metade dos erros.
+      \end{block}
+      \begin{block}{Soma sobre soma}
+        Taxa se calcula na métrica, não se sobe pronta.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Cinco verificações}
+        Total, soma, taxa, filtro e data.
+      \end{block}
+      \begin{block}{Acesso mínimo}
+        Só os dados necessários, só para quem precisa.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} o painel ganhou filtros. E com eles, novas maneiras de se enganar.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Descreva a granularidade da base do seu projeto e uma conta que ficaria errada se você a juntasse a outra tabela.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Se dois painéis da empresa discordam, quem decide qual está certo?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{datastudio2026,wickham2014,few2006}.
+\end{frame}
+
+\encerramento
+\end{document}

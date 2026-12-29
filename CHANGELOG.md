@@ -2,6 +2,16 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.9.0 – 29/12/2026 (Fase 6, preparação para publicar)
+
+### Acrescentado
+- Slides das 36 aulas, com o template da UNIFOR, e o fluxo que os compila. Os PDFs aparecem na página de cada aula do portal.
+- Licenças: MIT para o código e CC BY-NC-SA 4.0 para o material. Marca da UNIFOR, template e KaTeX ficam de fora; veja `LICENSE-CONTEUDO.md`.
+- Crédito a Maurício Moreira Neto, autor do template original.
+
+### Alterado
+- Os quadros das aulas 12 e 20 com o enunciado da AV1 e da AV2 ficam no repositório do professor até as avaliações serem aplicadas.
+
 ## 0.8.0 – 29/12/2026 (Fase 5, automação; não publicada)
 
 ### Acrescentado

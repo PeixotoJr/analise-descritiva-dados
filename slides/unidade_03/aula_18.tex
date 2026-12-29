@@ -1,0 +1,359 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 18 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{18}{Multicolinearidade e Escolha do Modelo}{Multicolinearidade}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Quanto vende um funcionário a mais?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering\footnotesize
+      \begin{tabular}{lrr}
+        \toprule & Modelo A & Modelo B\\\midrule
+        Marketing & 4,50 & 4,49\\ Funcionários & \textcolor{green_ufc}{\textbf{9,68}} & \textcolor{red}{\textbf{0,87}}\\ \quad erro-padrão & 0,29 & 0,78\\ Área (m$^2$) & -- & 0,188\\ Fim de ano & 173,1 & 173,1\\\midrule $R^2$ & 0,894 & 0,929\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.1cm}{\scriptsize Receita em R\$ mil; $n=288$. Rede Aroeira, dados sintéticos.}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small Dois analistas, a mesma base:
+      \begin{exampleblock}{Analista A}
+        ``Cada contratação traz R\$ 9,7 mil por mês. Contratem!''
+      \end{exampleblock}
+      \begin{alertblock}{Analista B}
+        ``Menos de R\$ 1 mil, e nem é significante. Não contratem.''
+      \end{alertblock}
+      \begin{itemize}
+        \item Nenhum errou a conta.
+        \item Em quem a diretoria acredita?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Reconhecer} a multicolinearidade e suas consequências.
+    \item \textbf{Calcular} e interpretar o VIF.
+    \item \textbf{Explicar} por que um coeficiente muda quando outra variável entra.
+    \item \textbf{Detectar} sobreajuste comparando treino e teste.
+    \item \textbf{Defender} a escolha de um modelo conforme o objetivo.
+  \end{enumerate}
+\end{frame}
+
+\section{Entender}
+\begin{frame}{Duas variáveis, uma só história}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, xmin=400, xmax=1900, ymin=8, ymax=44, xlabel={Área (m$^2$)}, ylabel={Funcionários}, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[only marks, mark=*, mark size=2pt, blue_theme] coordinates {(1771,40)(497,14)(1693,36)(968,22)(953,23)(1209,22)(525,13)(1053,26)(604,16)(1369,34)(1258,23)(665,17)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{itemize}
+        \item Correlação de \textbf{0,95}: loja maior tem mais gente.
+        \item A base quase não tem loja grande com equipe pequena, nem o contrário.
+        \item Pergunta do modelo B: o que muda com mais um funcionário, \textbf{mantida a área}?
+        \item Os dados quase não mostram esse caso. O modelo responde com enorme incerteza.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{é como avaliar dois vendedores que sempre atendem juntos. Dá para medir a dupla; separar o mérito de cada um, não.}
+\end{frame}
+
+\begin{frame}{Os dois analistas respondem a perguntas diferentes}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Modelo A: 9,68}
+        Compara lojas com um funcionário a mais, \textbf{e tudo o que costuma vir junto}, inclusive uns 40 m$^2$ de área.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Modelo B: 0,87}
+        Compara lojas com um funcionário a mais \textbf{na mesma área}.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item O 9,68 é, em grande parte, efeito da \textbf{área} disfarçado de funcionário: viés de variável omitida (aula 16).
+    \item A contratação não aumenta a loja. Para a decisão de contratar, a pergunta certa é a de B.
+    \item Mas o intervalo de B vai de $-0{,}7$ a 2,4: ele \textbf{não} prova que contratar é inútil. Diz que estes dados não respondem bem.
+  \end{itemize}
+  \gestor{para saber, varie a equipe sem mudar a loja: reforce algumas unidades sorteadas por três meses.}
+\end{frame}
+
+\begin{frame}{O coeficiente que balança}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=14, xmax=23.5, ymin=-1.6, ymax=3.2, xlabel={Coef. da área (R\$ mil por 100 m$^2$)}, ylabel={Coef. de funcionários}]
+          \addplot[only marks, mark=*, mark size=1pt, blue_theme, opacity=0.6] table[x=ba, y=bf] {slides/dados/boot_multicol.dat};
+          \draw[red, dashed, thick] (axis cs:14,0)--(axis cs:23.5,0);
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \begin{itemize}
+        \item Refizemos o modelo B em 200 reamostragens.
+        \item Quando um coeficiente sobe, o outro desce: $r=-0{,}94$ entre eles.
+        \item Em 12\% das vezes, ``contratar'' teria efeito \textbf{negativo}.
+        \item O efeito \textbf{conjunto} é estável. A repartição, não.
+      \end{itemize}
+      \begin{block}{Por isso a previsão não sofre}
+        Prever usa o conjunto. Interpretar usa cada parcela.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{VIF: o fator de inflação da variância}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \[ VIF_j = \frac{1}{1-R_j^2} \]
+      \small $R_j^2$: ajuste da regressão de $x_j$ contra as \textbf{outras} explicativas.
+      \begin{itemize}
+        \item $VIF=1$: a variável traz informação própria.
+        \item $VIF=4$: erro-padrão \textbf{dobrado}, pois ele cresce com $\sqrt{VIF}$.
+        \item Acima de 5 ou 10: sinal de alerta. São convenções, não leis.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\small
+      \begin{tabular}{lrr}
+        \toprule Variável & VIF & $\sqrt{VIF}$\\\midrule Marketing & 1,0 & 1,0\\ Fim de ano & 1,0 & 1,0\\ \rowcolor{red!15} Área & 11,1 & 3,3\\ \rowcolor{red!15} Funcionários & 11,1 & 3,3\\\bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}
+      \raggedright\small O marketing não tem parentesco com as outras: seu coeficiente é confiável \textbf{mesmo} no modelo B.
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \simplebox{\small Matriz de correlação só vê pares. O VIF também pega uma variável que é a \textbf{soma} de várias outras.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: VIF à mão}
+  \small Área contra funcionários: $r=0{,}954$. Com as demais, a correlação é quase nula.
+  \begin{enumerate}
+    \item<1-> \textbf{$R^2$ auxiliar:} $0{,}954^2 = 0{,}910$.
+    \item<2-> \textbf{VIF:} $1/(1-0{,}910) = 1/0{,}090 = 11{,}1$.
+    \item<3-> \textbf{Inflação do erro-padrão:} $\sqrt{11{,}1} = 3{,}3$.
+    \item<4-> \textbf{Conferir:} o erro-padrão da área era 0,0048 sem funcionários. $0{,}0048\cdot3{,}3\approx0{,}016$, o do modelo B.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Para separar área de funcionários com a precisão que teríamos se fossem independentes, precisaríamos de cerca de \textbf{11 vezes} mais registros.
+  \end{block}}
+\end{frame}
+
+\begin{frame}{O que fazer}
+  \centering\scriptsize
+  \begin{tabular}{lll}
+    \toprule Situação & Saída & Cuidado\\\midrule
+    Só quero \textbf{prever} & nada: pode manter as duas & vale enquanto elas andarem juntas\\
+    Quero interpretar \textbf{outra} variável & nada: o marketing está a salvo & confira o VIF dela\\
+    Uma é retrato da outra & fique com a que o gestor controla & diga que ela representa as duas\\
+    As duas importam & combine: funcionários por 100 m$^2$ & o sentido da variável muda\\
+    Preciso separar os efeitos & colete casos diferentes, teste & leva tempo, mas responde\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright\small
+  \begin{itemize}
+    \item Remover uma variável relevante para ``limpar'' o VIF cria viés de omissão. Às vezes, é trocar um problema visível por um oculto.
+    \item Termo ao quadrado e interação sempre têm VIF alto. É normal.
+  \end{itemize}
+  \gestor{multicolinearidade não é erro do modelo. É falta de informação nos dados.}
+\end{frame}
+
+\section{Escolher}
+\begin{frame}{Decorar não é aprender}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.9cm, xmin=0, xmax=95, ymin=0, ymax=62, xtick={0,30,60,90}, xlabel={Variáveis de puro ruído acrescentadas}, ylabel={Erro típico (R\$ mil)}, legend pos=south west]
+          \addplot[blue_theme, very thick, mark=*] coordinates {(0,32.2)(10,31.3)(30,28.9)(60,24.3)(90,19.0)};
+          \addplot[red, very thick, mark=square*] coordinates {(0,36.0)(10,37.4)(30,39.1)(60,44.4)(90,56.6)};
+          \legend{2024 (treino), 2025 (teste)}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item Ajustamos com 2024 e testamos com 2025.
+        \item Cada variável inútil \textbf{melhora} o passado e \textbf{piora} o futuro.
+        \item Com 90, o $R^2$ de treino chega a 0,975. E erra 57\% mais no ano novo.
+      \end{itemize}
+      \begin{alertblock}{Sobreajuste}
+        O modelo aprendeu a sorte de 2024.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \gestor{desconfie do modelo apresentado só com o desempenho nos dados em que foi construído.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: escolher entre quatro}
+  \vspace{0.2cm}\centering\scriptsize
+  \begin{tabular}{lrrl}
+    \toprule Modelo (além de marketing e fim de ano) & Erro em 2024 & Erro em 2025 & VIF máximo\\\midrule
+    nada mais & 87,2 & 95,8 & 1,0\\ \rowcolor{green_ufc!20} + área & 32,6 & 36,0 & 1,0\\ + funcionários & 39,7 & 43,2 & 1,0\\ + área e funcionários & 32,7 & 35,9 & 11,1\\\bottomrule
+  \end{tabular}
+
+  {\scriptsize Erro típico, em R\$ mil.}
+  \par\vspace{0.2cm}\raggedright\small
+  \begin{enumerate}
+    \item \textbf{Descarte} o primeiro: erra quase três vezes mais.
+    \item \textbf{Área ou funcionários?} A área prevê melhor sozinha.
+    \item \textbf{As duas?} O ganho é de R\$ 0,1 mil: irrelevante, e a leitura fica instável.
+  \end{enumerate}
+  \begin{block}{Escolha}
+    Marketing, fim de ano e \textbf{área}. É o mais simples entre os que preveem bem, e a área é conhecida antes de abrir uma loja.
+  \end{block}
+  {\footnotesize\textbf{Limitação:} para dimensionar equipe, este modelo não serve.}
+\end{frame}
+
+\begin{frame}{Primeiro o objetivo, depois o modelo}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Quero prever}
+        \begin{itemize}
+          \item Importa: erro em dados novos.
+          \item Pode incluir variável sem sentido causal.
+          \item Multicolinearidade incomoda pouco.
+          \item Ex.: orçar a receita do mês que vem.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Quero entender um efeito}
+        \begin{itemize}
+          \item Importa: não omitir confundidor.
+          \item Escolha as variáveis \textbf{pelo negócio}, antes de olhar os resultados.
+          \item Multicolinearidade incomoda muito.
+          \item Ex.: decidir a verba de marketing.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item \textbf{Seleção automática} (incluir o que ``dá significante'') vicia os valores-p: é o problema das vinte variáveis da aula 13, em escala.
+    \item Entre modelos equivalentes, o mais simples: mais fácil de explicar, manter e contestar.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Concluir que ``funcionário não importa'' porque o valor-p subiu.
+      \item Excluir variável só porque o VIF passou de 10.
+      \item Achar que mais dados iguais resolvem: são precisos dados \textbf{diferentes}.
+      \item Usar o teste várias vezes até gostar do resultado. Ele vira treino.
+      \item Incluir receita e lucro para explicar venda: são quase a própria resposta.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Sintomas:} $R^2$ alto com coeficientes ``não significantes''; sinal estranho; coeficiente que muda muito ao tirar poucos dados.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Modelos para a nota de satisfação de hotéis ($n=60$):
+  \begin{center}\footnotesize
+    \begin{tabular}{lrrr}\toprule & Modelo 1 & Modelo 2 & Modelo 3\\\midrule Preço da diária (R\$ 100) & 0,40 (0,08) & -- & 0,05 (0,25)\\ Estrelas & -- & 0,62 (0,11) & 0,56 (0,33)\\ Limpeza (0 a 10) & 0,31 (0,05) & 0,30 (0,05) & 0,30 (0,05)\\ $\bar R^2$ & 0,58 & 0,61 & 0,60\\\bottomrule\end{tabular}
+
+    {\scriptsize Erro-padrão entre parênteses. Exemplo didático.}
+  \end{center}
+  \begin{enumerate}
+    \item Que par de variáveis é colinear? Que sinais você viu?
+    \item O VIF do preço no modelo 3 é cerca de $(0{,}25/0{,}08)^2$. Calcule e interprete.
+    \item O gerente quer saber se vale investir em limpeza. A multicolinearidade atrapalha?
+    \item Qual modelo você levaria à diretoria? Para que pergunta?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 18: a dupla inseparável}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+\begin{lstlisting}
+# VIF: regride cada explicativa contra as outras
+def vif(d, cols):
+    out = {}
+    for c in cols:
+        outras = " + ".join(k for k in cols if k != c)
+        r2 = smf.ols(f"{c} ~ {outras}", d).fit().rsquared
+        out[c] = 1 / (1 - r2)
+    return pd.Series(out)
+
+# treino e teste separados no tempo
+treino = lojas[lojas["mes"].dt.year == 2024]
+teste  = lojas[lojas["mes"].dt.year == 2025]
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab18\_multicolinearidade}.
+          \item Ajuste a correlação entre dois $x$ e veja os coeficientes balançarem.
+          \item Calcule o VIF de cada modelo.
+          \item Acrescente ruído e compare treino e teste.
+          \item Escolha e defenda um modelo.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item $R_j^2 = 0{,}75$. Calcule o VIF e a inflação do erro-padrão.
+    \item Um modelo tem $R^2=0{,}91$ e nenhum coeficiente significante. O que você verificaria primeiro?
+    \item Modelo P: erro de 10 no treino e 25 no teste. Modelo Q: 14 e 15. Qual usar no próximo mês? Por quê?
+    \item Para explicar a venda, uma equipe inclui ``temperatura em °C'' e ``em °F''. O que o programa fará?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 21 a 23.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Multicolinearidade}
+        Explicativas que andam juntas. Erros-padrão inflados, coeficientes instáveis, previsão intacta.
+      \end{block}
+      \begin{block}{VIF}
+        $1/(1-R_j^2)$. A raiz diz quanto o erro-padrão cresceu.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Sobreajuste}
+        Melhor no passado, pior no futuro. Julgue em dados novos.
+      \end{block}
+      \begin{block}{Escolha}
+        O objetivo manda. No empate, o mais simples.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \simplebox{\small \textbf{Próxima aula:} até aqui, a resposta era um valor em reais. E se for ``cancelou'' ou ``ficou''? A reta vai prever $-14\%$ de chance.}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Um modelo de preço de carro usado inclui idade e quilometragem. O coeficiente da quilometragem deu ``não significante''. O vendedor conclui que a quilometragem não afeta o preço. Responda.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quando duas características sempre aparecem juntas em um grupo social, o que um modelo consegue, ou não, dizer sobre cada uma?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{manly2019,doane2014}.
+\end{frame}
+
+\encerramento
+\end{document}

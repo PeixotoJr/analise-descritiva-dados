@@ -1,0 +1,348 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 14 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{14}{Regressão Linear Simples e Mínimos Quadrados}{Regressão simples}{Unidade III}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Quanto vem com cada mil reais?}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=5, xmax=47, ymin=150, ymax=950, xlabel={Marketing no mês (R\$ mil)}, ylabel={Receita no mês (R\$ mil)}]
+          \addplot[only marks, mark=*, mark size=0.9pt, blue_theme, opacity=0.45] table[x=mkt, y=rec] {slides/dados/lojas.dat};
+          \addplot[red, thick, domain=8:45] {303.2+5.215*x}; \addplot[green_ufc, thick, dashed, domain=8:45] {200+9*x}; \addplot[black, thick, dotted, domain=8:45] {420+1*x};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small A correlação é 0,45. O financeiro insiste:
+      \begin{alertblock}{``Mas quanto, em reais?''}
+        Se eu der mais R\$ 10 mil a uma loja, que receita devo esperar?
+      \end{alertblock}
+      \begin{itemize}
+        \item Três pessoas traçaram três retas.
+        \item Qual é a ``melhor''?
+        \item Melhor segundo \textbf{que critério}?
+      \end{itemize}
+      \sint
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Escrever} o modelo de regressão simples e nomear suas partes.
+    \item \textbf{Explicar} o critério de mínimos quadrados.
+    \item \textbf{Calcular} intercepto e inclinação à mão.
+    \item \textbf{Interpretar} os coeficientes com unidade e sem linguagem causal indevida.
+    \item \textbf{Reconhecer} quando a previsão é extrapolação.
+  \end{enumerate}
+\end{frame}
+
+\section{Modelo}
+\begin{frame}{O modelo: padrão mais ruído}
+  \[ \underbrace{y}_{\text{receita}} \;=\; \underbrace{\beta_0+\beta_1 x}_{\text{parte que o modelo explica}} \;+\; \underbrace{\varepsilon}_{\text{tudo o mais}} \]
+  \centering\footnotesize
+  \begin{tabular}{lll}
+    \toprule Símbolo & Nome & No problema\\\midrule
+    $y$ & variável resposta & receita mensal (R\$ mil)\\
+    $x$ & variável explicativa & marketing (R\$ mil)\\
+    $\beta_0$ & intercepto & receita esperada com $x=0$\\
+    $\beta_1$ & inclinação & diferença em $y$ para uma unidade a mais de $x$\\
+    $\varepsilon$ & erro & porte da loja, época, clima, sorte\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.3cm}\raggedright\small
+  \begin{itemize}
+    \item $\beta_0$ e $\beta_1$ são da população. Da amostra, estimamos $b_0$ e $b_1$.
+    \item ``Explicativa'' é nome técnico: \textbf{não} quer dizer causa.
+    \item $y$ é o que se quer prever. Trocar $x$ por $y$ dá outra reta.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Resíduo: o erro de cada ponto}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5.2cm, xmin=0.3, xmax=5.8, ymin=2.5, ymax=11, xtick={1,...,5}, xlabel={Marketing $x$ (R\$ 10 mil)}, ylabel={Receita $y$ (R\$ 10 mil)}]
+          \addplot[blue_theme, very thick, domain=0.5:5.6] {2.8+1.4*x};
+          \foreach \x/\y/\f in {1/4/4.2,2/5/5.6,3/8/7,4/9/8.4,5/9/9.8} {\edef\t{\noexpand\draw[red, thick] (axis cs:\x,\y) -- (axis cs:\x,\f);}\t}
+          \addplot[only marks, mark=*, blue_theme] coordinates {(1,4)(2,5)(3,8)(4,9)(5,9)};
+          \node[font=\scriptsize, red, anchor=west] at (axis cs:3.1,6.6) {$e=+1{,}0$}; \node[font=\scriptsize, red, anchor=west] at (axis cs:5.05,9.4) {$-0{,}8$};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small
+      \[ e_i = y_i - \hat y_i \]
+      \begin{itemize}
+        \item $\hat y$ (``y chapéu''): valor na reta.
+        \item $e>0$: a loja vendeu \textbf{mais} que o previsto. $e<0$: menos.
+        \item O resíduo é \textbf{vertical}: erramos a receita, não o marketing.
+      \end{itemize}
+      \begin{block}{Uso gerencial}
+        Compare lojas pelo resíduo: quem vende acima do esperado \textbf{para o que investe}?
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mínimos quadrados: o critério}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Escolha a reta que minimiza}
+        \[ \sum e_i^2 = \sum (y_i-b_0-b_1x_i)^2 \]
+      \end{block}
+      \small
+      \begin{itemize}
+        \item \textbf{Por que não somar os erros?} Positivos e negativos se anulam.
+        \item \textbf{Por que ao quadrado?} Erro grande pesa mais, e a conta tem solução única.
+        \item \textbf{Preço:} um ponto extremo puxa a reta com força.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, xmin=0, xmax=2.8, ymin=0, ymax=24, domain=0:2.8, samples=60, xlabel={Inclinação testada $b_1$}, ylabel={Soma dos quadrados}]
+          \addplot[blue_theme, very thick] {2.4+10*(x-1.4)^2}; \addplot[only marks, mark=*, red] coordinates {(1.4,2.4)};
+          \draw[red, dashed] (axis cs:1.4,0)--(axis cs:1.4,2.4); \node[font=\scriptsize, red] at (axis cs:1.4,9) {mínimo: $b_1=1{,}4$};
+        \end{axis}
+      \end{tikzpicture}
+
+      {\scriptsize Cinco lojas, reta passando pelo ponto médio.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{As fórmulas, e o que elas dizem}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Inclinação}
+        \[ b_1 = \frac{S_{xy}}{S_{xx}} = r\,\frac{s_y}{s_x} \]
+        Quanto variam \textbf{juntos}, por unidade de variação de $x$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Intercepto}
+        \[ b_0 = \bar y - b_1\bar x \]
+        Ajusta a altura para a reta passar por $(\bar x,\bar y)$.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item O sinal de $b_1$ é o de $r$. Mas $b_1$ tem \textbf{unidade}: R\$ de receita por R\$ de marketing.
+    \item A soma dos resíduos é zero: a reta erra para cima tanto quanto para baixo.
+    \item Uma reta íngreme não quer dizer relação forte. A força está em $r$; o tamanho, em $b_1$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: a reta à mão}
+  \small Dados da aula 13 (R\$ 10 mil): $\bar x=3$, $\bar y=7$, $S_{xy}=14$, $S_{xx}=10$.
+  \begin{enumerate}
+    \item<1-> \textbf{Inclinação:} $b_1 = 14/10 = 1{,}4$.
+    \item<2-> \textbf{Intercepto:} $b_0 = 7-1{,}4\cdot3 = 2{,}8$.
+    \item<3-> \textbf{Reta:} $\hat y = 2{,}8+1{,}4x$.
+    \item<4-> \textbf{Previsões e resíduos:}
+  \end{enumerate}
+  \uncover<4->{\centering\footnotesize
+    \begin{tabular}{lrrrrrr}\toprule $x$ & 1 & 2 & 3 & 4 & 5 & Soma\\\midrule $y$ & 4 & 5 & 8 & 9 & 9 & 35\\ $\hat y$ & 4,2 & 5,6 & 7,0 & 8,4 & 9,8 & 35\\ $e$ & $-0{,}2$ & $-0{,}6$ & 1,0 & 0,6 & $-0{,}8$ & 0\\ $e^2$ & 0,04 & 0,36 & 1,00 & 0,36 & 0,64 & \textbf{2,40}\\\bottomrule\end{tabular}\par}
+  \uncover<5->{\raggedright\vspace{0.1cm}
+  \begin{block}{Interpretação}
+    Cada R\$ 10 mil a mais de marketing vem com R\$ 14 mil a mais de receita, em média.
+  \end{block}}
+\end{frame}
+
+\section{Interpretar}
+\begin{frame}{A reta da Rede Aroeira}
+  \[ \widehat{\text{receita}} = 303{,}2 + 5{,}21\times\text{marketing} \qquad (\text{R\$ mil}, \; n=288) \]
+  \small
+  \begin{itemize}
+    \item \textbf{Inclinação, 5,21:} lojas e meses com R\$ 1 mil a mais em marketing têm, em média, R\$ 5,2 mil a mais de receita.
+    \item \textbf{Intercepto, 303,2:} receita esperada sem marketing. Mas ninguém gastou menos de R\$ 8 mil: é só o ponto de apoio da reta.
+  \end{itemize}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{exampleblock}{Pode escrever}
+        ``está associado a'', ``em média'', ``observamos''
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{Ainda não pode}
+        ``cada mil reais \textbf{geram} 5,2 mil''
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \gestor{receita não é lucro. Se o efeito fosse causal, a margem precisaria passar de $1/5{,}21=19{,}2\%$ para o anúncio se pagar.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: prever com a reta}
+  \small Uma loja planeja gastar R\$ 30 mil em marketing.
+  \begin{enumerate}
+    \item<1-> \textbf{Está na faixa observada?} De R\$ 8,1 mil a R\$ 44,8 mil. Sim.
+    \item<2-> \textbf{Substituir:} $303{,}2+5{,}21\cdot30 = 459{,}5$. Receita esperada: \textbf{R\$ 460 mil}.
+    \item<3-> \textbf{Erro típico:} os resíduos têm desvio-padrão de R\$ 112 mil.
+    \item<4-> \textbf{Realizado:} a loja faturou R\$ 390 mil. Resíduo: $390-459{,}5 = -69{,}5$.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    A loja ficou R\$ 70 mil abaixo do previsto, menos que um erro típico. Isso não a condena: o modelo ignora o tamanho dela.
+  \end{block}
+  \begin{alertblock}{Uma previsão sem margem de erro é um palpite}
+    ``R\$ 460 mil, com erro típico de R\$ 112 mil'' é a frase honesta.
+  \end{alertblock}}
+\end{frame}
+
+\begin{frame}{Extrapolar é sair do mapa}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.9cm, xmin=0, xmax=125, ymin=0, ymax=1000, xlabel={Marketing (R\$ mil)}, ylabel={Receita (R\$ mil)}]
+          \fill[yellow, opacity=0.3] (axis cs:8.1,0) rectangle (axis cs:44.8,1000);
+          \addplot[only marks, mark=*, mark size=0.7pt, blue_theme, opacity=0.35] table[x=mkt, y=rec] {slides/dados/lojas.dat};
+          \addplot[red, thick, domain=8:45] {303.2+5.215*x}; \addplot[red, thick, dashed, domain=45:120] {303.2+5.215*x};
+          \addplot[green_ufc, thick, dashed, domain=45:120] {538+110*(1-exp(-(x-45)/22))};
+          \node[font=\scriptsize, red] at (axis cs:92,890) {a reta promete}; \node[font=\scriptsize, green_ufc] at (axis cs:95,560) {o que pode ocorrer};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \small
+      \begin{itemize}
+        \item Faixa clara: onde temos dados.
+        \item Com R\$ 100 mil, a reta diz R\$ 825 mil. \textbf{Nenhum dado} sustenta isso.
+        \item Anúncio costuma saturar: o décimo comercial do dia rende menos que o primeiro.
+      \end{itemize}
+      \begin{alertblock}{Regra}
+        Preveja só dentro da faixa observada. Fora dela, faça um piloto.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+  {\scriptsize Curva verde ilustrativa.}
+\end{frame}
+
+\begin{frame}{De onde vem o nome ``regressão''}
+  \small
+  \begin{itemize}
+    \item Francis Galton, no século XIX, notou que filhos de pais muito altos eram altos, porém \textbf{mais próximos da média} que os pais.
+  \end{itemize}
+  \begin{block}{Regressão à média}
+    Resultado extremo costuma ter um pouco de sorte. Na próxima medida, a sorte muda, e o valor tende a voltar para perto da média.
+  \end{block}
+  \begin{alertblock}{A armadilha do gestor}
+    \begin{itemize}
+      \item A pior loja do mês recebe uma bronca e melhora. ``Bronca funciona!''
+      \item A melhor recebe um prêmio e piora. ``Prêmio acomoda!''
+      \item As duas talvez só tenham voltado ao seu normal.
+    \end{itemize}
+  \end{alertblock}
+  \gestor{para avaliar uma ação dirigida aos piores, compare com um grupo parecido que \textbf{não} a recebeu.}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Interpretar o intercepto quando $x=0$ não ocorre nos dados.
+      \item Esquecer a unidade: 5,21 o quê, por quê?
+      \item Prever fora da faixa.
+      \item Inverter a equação para achar $x$ a partir de $y$. É outra regressão.
+      \item Achar que inclinação grande é relação forte: em centavos, ela seria 100 vezes maior.
+      \item Ajustar reta em nuvem curva.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small \textbf{Frase-modelo:} ``Entre [quem], cada [unidade] a mais de $x$ está associada, em média, a [valor e unidade] de $y$.''}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em dupla (15 min)}
+  \small Área ($x$, em 100 m$^2$) e consumo de energia ($y$, em mil kWh por mês) de cinco lojas:
+  \begin{center}
+    $x$: 4, 6, 8, 10, 12 \qquad $y$: 8, 11, 13, 14, 19
+  \end{center}
+  \begin{enumerate}
+    \item Monte a tabela e calcule $b_1$ e $b_0$.
+    \item Escreva a interpretação da inclinação, com unidade.
+    \item Preveja o consumo de uma loja de 900 m$^2$ e de uma de 3.000 m$^2$. As duas previsões merecem a mesma confiança?
+    \item Calcule os resíduos. Que loja você visitaria primeiro para procurar desperdício?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 14: ache a reta}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+import statsmodels.formula.api as smf
+
+# resposta ~ explicativa
+m = smf.ols("receita_mil ~ marketing_mil",
+            data=lojas).fit()
+m.params                     # b0 e b1
+
+# conferindo com a fórmula da aula
+x, y = lojas["marketing_mil"], lojas["receita_mil"]
+b1 = x.cov(y) / x.var()
+b0 = y.mean() - b1 * x.mean()
+
+lojas["residuo"] = m.resid   # observado - previsto
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab14\_mqo}.
+          \item Mova a reta e tente vencer os mínimos quadrados.
+          \item Arraste um ponto extremo.
+          \item Preveja dentro e fora da faixa.
+          \item Classifique as lojas pelo resíduo.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item $\bar x=10$, $\bar y=50$, $S_{xy}=120$, $S_{xx}=40$. Escreva a reta e preveja $y$ para $x=12$.
+    \item Em $\hat y = 1.200 - 35x$, $y$ é a venda semanal (unidades) e $x$, o preço (R\$). Interprete $-35$. Faz sentido prever para $x=40$?
+    \item Uma loja tem resíduo $+80$ e outra, $-80$ (R\$ mil). O que isso diz? O que não diz?
+    \item O vendedor do mês sempre vende menos no mês seguinte. Explique sem falar em acomodação.
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade III, questões 5 a 8.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Elemento & Como se obtém & O que diz\\\midrule
+    $b_1$ & $S_{xy}/S_{xx}$ & quanto muda $y$, em média, por unidade de $x$\\
+    $b_0$ & $\bar y-b_1\bar x$ & altura da reta\\
+    $\hat y$ & $b_0+b_1x$ & previsão, dentro da faixa\\
+    $e$ & $y-\hat y$ & acima ou abaixo do esperado\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Mínimos quadrados: a reta com a menor soma de erros ao quadrado.
+    \item Resíduo é informação gerencial, não lixo.
+    \item \textbf{Próxima aula:} outra amostra daria outra reta. Quanto podemos confiar nos 5,21?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até quatro linhas}
+    Um modelo prevê salário (R\$) por anos de estudo: $\hat y = 400 + 310x$. Interprete o 310 em uma frase correta e diga por que ela não garante aumento a quem voltar a estudar.
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Se um modelo prevê o seu desempenho, você gostaria de ser tratado como a previsão ou como o resíduo?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{levine2016,doane2014}.
+\end{frame}
+
+\encerramento
+\end{document}

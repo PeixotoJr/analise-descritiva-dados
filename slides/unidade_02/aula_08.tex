@@ -1,0 +1,371 @@
+%% ANÁLISE DESCRITIVA DE DADOS -- AULA 08 -- compilar a partir da raiz do repositório
+\documentclass{libs/unifor_format}
+\input{comum/config.tex}
+\dadosaula{08}{Tabelas e Gráficos da Distribuição}{Gráficos da distribuição}{Unidade II}
+\begin{document}
+\abertura
+
+\section{Problema}
+\begin{frame}{Qual é o pedido típico?}
+  \small O mesmo dado, 3.000 pedidos de 2025, com duas larguras de classe:
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.3cm, ybar interval, ymin=0, xmin=0, xmax=4000, xtick={0,1000,...,4000}, x tick label as interval=false, grid=none, title={Classes de R\$ 1.000}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}, yticklabel style={/pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[fill=blue_theme!70, draw=blue_theme] coordinates {(0,1971)(1000,852)(2000,136)(3000,24)(4000,0)};
+        \end{axis}
+      \end{tikzpicture}
+
+      ``Quase tudo é pedido pequeno.''
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.3cm, ybar interval, ymin=0, xmin=0, xmax=4000, xtick={0,1000,...,4000}, x tick label as interval=false, grid=none, title={Classes de R\$ 100}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(0,119)(100,300)(200,259)(300,154)(400,147)(500,177)(600,191)(700,209)(800,221)(900,194)(1000,175)(1100,139)(1200,122)(1300,109)(1400,74)(1500,57)(1600,47)(1700,51)(1800,43)(1900,35)(2000,26)(2100,23)(2200,17)(2300,12)(2400,18)(2500,11)(2600,10)(2700,9)(2800,7)(2900,3)(3000,6)(3100,1)(3200,2)(3300,4)(3400,1)(3500,3)(3600,1)(3700,3)(3800,1)(3900,2)(4000,0)};
+        \end{axis}
+      \end{tikzpicture}
+
+      ``Há \textbf{dois} grupos: perto de 150 e de 850.''
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{itemize}
+    \item Nenhum dos dois está errado. Qual ajuda a decidir a política de frete?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Objetivos de aprendizagem}
+  Ao final da aula, você deverá ser capaz de:
+  \begin{enumerate}
+    \item \textbf{Diferenciar} gráfico de barras e histograma.
+    \item \textbf{Escolher} o número de classes e testar o efeito da escolha.
+    \item \textbf{Corrigir} histogramas com classes desiguais, usando densidade.
+    \item \textbf{Ler} porcentagens em uma ogiva.
+    \item \textbf{Interpretar} tabelas cruzadas de duas variáveis.
+  \end{enumerate}
+\end{frame}
+
+\section{Histograma}
+\begin{frame}{Barras não são histograma}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.6cm, ybar, bar width=16pt, ymin=0, ymax=1050, enlarge x limits=0.18, symbolic x coords={Util.,Eletro,Móveis,Inform.}, xtick=data, ylabel={Pedidos}]
+          \addplot[fill=blue_theme, draw=blue_theme] coordinates {(Util.,916)(Eletro,912)(Móveis,602)(Inform.,570)};
+        \end{axis}
+      \end{tikzpicture}
+      \begin{block}{Barras: categorias}
+        Espaço entre barras. A ordem é escolha sua. A \textbf{altura} é a frequência.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.6cm, ybar interval, ymin=0, ymax=1050, xtick={0,1000,2000,3000}, x tick label as interval=false, grid=none, ylabel={Pedidos}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(0,979)(500,992)(1000,619)(1500,233)(2000,96)(2500,40)(3000,14)(3500,0)};
+        \end{axis}
+      \end{tikzpicture}
+      \begin{exampleblock}{Histograma: quantidades}
+        Barras coladas. A ordem é a do número. A \textbf{área} é a frequência.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \small
+  \begin{itemize}
+    \item No histograma, um vão quer dizer ``não houve casos aqui''.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Quantas classes?}
+  \small Não existe número certo. Existem \textbf{pontos de partida}:
+  \begin{center}
+    \begin{tabular}{llr}
+      \toprule Regra & Conta & Nos 3.000 pedidos\\\midrule
+      Raiz & $k = \sqrt n$ & 55 classes\\
+      Sturges & $k = 1+\log_2 n$ & 13 classes\\
+      Freedman--Diaconis & largura $= 2\,IQR/\sqrt[3]{n}$ & largura de R\$ 115\\\bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item \textbf{Poucas classes} escondem grupos. \textbf{Classes demais} mostram ruído.
+    \item Sturges supõe forma parecida com a normal. Em dados assimétricos, costuma dar poucas.
+    \item Prefira limites \textbf{redondos}: 100, 250, 500. Ninguém lê ``de 117,3 a 234,6''.
+  \end{itemize}
+  \simplebox{\small \textbf{Teste de honestidade:} desenhe com três larguras. Se a história muda, mostre a que revela a estrutura e avise.}
+\end{frame}
+
+\begin{frame}{O que os dois grupos escondiam}
+  \begin{tikzpicture}
+    \begin{axis}[width=\textwidth, height=4.1cm, ymin=0, ymax=600, xmin=0, xmax=4000, xtick={0,500,...,4000}, ylabel={Pedidos}, xlabel={Valor do pedido (R\$)}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}, legend pos=north east, legend cell align=left, area legend]
+      \addplot[const plot, fill=red!60, draw=red, fill opacity=0.6] coordinates {(0,559)(250,298)(500,49)(750,9)(1000,1)(1250,0)} \closedcycle;
+      \addplot[const plot, fill=blue_theme!60, draw=blue_theme, fill opacity=0.45] coordinates {(250,122)(500,423)(750,511)(1000,368)(1250,250)(1500,130)(1750,103)(2000,58)(2250,38)(2500,25)(2750,15)(3000,9)(3250,5)(3500,7)(3750,3)(4000,0)} \closedcycle;
+      \legend{Utilidades (916 pedidos), Demais categorias (2.084)}
+    \end{axis}
+  \end{tikzpicture}
+  \small
+  \begin{itemize}
+    \item Dois picos quase sempre querem dizer \textbf{dois processos} misturados. Aqui, utensílio barato e bem durável.
+  \end{itemize}
+  \gestor{frete grátis acima de R\$ 500 premia 99\% dos pedidos de móveis e só 6\% dos de utilidades. Uma regra só não serve.}
+\end{frame}
+
+\begin{frame}{Classes desiguais exigem densidade}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.4cm, ybar interval, ymin=0, xtick={0,1000,2000,7000}, x tick label as interval=false, grid=none, title={\textcolor{red}{Errado}: altura = contagem}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[fill=red!60, draw=red] coordinates {(0,979)(500,992)(1000,852)(2000,177)(7000,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=3.4cm, ybar interval, ymin=0, xtick={0,1000,2000,7000}, x tick label as interval=false, grid=none, title={\textcolor{green_ufc}{Certo}: pedidos por R\$ 100}, scaled ticks=false, xticklabel style={/pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[fill=green_ufc!60, draw=green_ufc] coordinates {(0,195.8)(500,198.4)(1000,85.2)(2000,3.5)(7000,0)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \centering\footnotesize
+  \begin{tabular}{lrrr}
+    \toprule Classe (R\$) & Pedidos & Largura & Pedidos por R\$ 100\\\midrule
+    0 $\vdash$ 500 & 979 & 500 & 195,8\\ 500 $\vdash$ 1.000 & 992 & 500 & 198,4\\ 1.000 $\vdash$ 2.000 & 852 & 1.000 & 85,2\\ 2.000 $\vdash$ 7.000 & 177 & 5.000 & 3,5\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.15cm}\raggedright\small
+  \textbf{Densidade} = frequência $\div$ largura: 177 pedidos em R\$ 5.000 são poucos.
+\end{frame}
+
+\section{Ogiva}
+\begin{frame}{Ogiva: a curva do ``até quanto''}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=5cm, xmin=0, xmax=3600, ymin=0, ymax=108, xtick={0,500,...,3500}, ytick={0,25,50,75,100}, xlabel={Valor do pedido (R\$)}, ylabel={\% acumulada}, scaled ticks=false, xticklabel style={font=\tiny, /pgf/number format/.cd, 1000 sep={.}}]
+          \addplot[blue_theme, very thick, mark=*, mark size=1.4pt] coordinates {(0,0)(500,32.6)(1000,65.7)(1500,86.3)(2000,94.1)(2500,97.3)(3000,98.6)(3500,99.1)};
+          \draw[red, dashed, thick] (axis cs:0,50) -- (axis cs:763,50) -- (axis cs:763,0);
+          \node[font=\scriptsize, red, anchor=west] at (axis cs:800,12) {metade até $\approx$ 763};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item No eixo vertical, a soma até aquele valor.
+        \item \textbf{Trecho inclinado:} muitos pedidos. \textbf{Trecho plano:} poucos.
+        \item 86,3\% dos pedidos ficam abaixo de R\$ 1.500.
+        \item Marque o \textbf{limite superior} de cada classe, não o meio.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \gestor{responde na hora: que parcela dos pedidos ganharia frete grátis com o corte em R\$ 1.000? $100-65{,}7 = 34{,}3\%$.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 1: metade vai até quanto?}
+  \small Só temos a tabela por classes. Queremos o valor que deixa 50\% abaixo.
+  \begin{enumerate}
+    \item<1-> \textbf{Posição:} metade de 3.000 são 1.500 pedidos.
+    \item<2-> \textbf{Classe:} até 500 há 979; até 1.000 há 1.971. O pedido 1.500 está entre 500 e 1.000.
+    \item<3-> \textbf{Quanto falta:} $1.500-979 = 521$ dos 992 pedidos da classe, ou 52,5\%.
+    \item<4-> \textbf{Avançar na classe:} $500 + 0{,}525\times500 = 763$.
+  \end{enumerate}
+  \uncover<5->{%
+  \begin{block}{Interpretação}
+    Metade dos pedidos custa até cerca de R\$ 763. O valor exato, com todos os dados, é R\$ 772,48.
+  \end{block}
+  \begin{alertblock}{Limitação}
+    Supõe pedidos espalhados por igual na classe. Com os dados originais, use-os.
+  \end{alertblock}}
+\end{frame}
+
+\section{Cruzar}
+\begin{frame}{Tabela cruzada: duas variáveis juntas}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \centering\footnotesize
+      \textbf{Contagem}\\[2pt]
+      \begin{tabular}{lrrr}
+        \toprule & App & Loja & Site\\\midrule
+        Eletro & 163 & 503 & 246\\ Informática & 89 & 307 & 174\\ Móveis & 103 & 311 & 188\\ Utilidades & 160 & 483 & 273\\\bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \centering\footnotesize
+      \textbf{\% da linha}\\[2pt]
+      \begin{tabular}{lrrrr}
+        \toprule & App & Loja & Site & Total\\\midrule
+        Eletro & 17,9 & 55,2 & 27,0 & 100\\ Informática & 15,6 & 53,9 & 30,5 & 100\\ Móveis & 17,1 & 51,7 & 31,2 & 100\\ Utilidades & 17,5 & 52,7 & 29,8 & 100\\\bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item Pela contagem, eletro ``vende mais na loja''. Pela porcentagem, \textbf{todas} vendem: de 52\% a 55\%.
+    \item As linhas são quase iguais: categoria e canal parecem \textbf{independentes} (aula 3).
+    \item Normalize pela variável que \textbf{explica}. Dado que é móvel, por onde se compra?
+  \end{itemize}
+  \gestor{não há motivo, nestes dados, para campanha de canal diferente por categoria. ``Sem diferença'' também é resultado.}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido 2: quem cancela?}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, xbar stacked, bar width=13pt, xmin=0, xmax=100, symbolic y coords={4 ou 5,3,1 ou 2}, ytick=data, enlarge y limits=0.3, xlabel={\% dos clientes da faixa}, legend style={at={(0.5,1.02)}, anchor=south, legend columns=2}, area legend]
+          \addplot[fill=red!80, draw=red] coordinates {(14.8,4 ou 5)(25.4,3)(43.1,1 ou 2)};
+          \addplot[fill=yellow!60, draw=blue_theme] coordinates {(85.2,4 ou 5)(74.6,3)(56.9,1 ou 2)};
+          \legend{Cancelou, Ficou}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{enumerate}
+        \item \textbf{Nota 1 ou 2:} $62/144 = 43{,}1\%$.
+        \item \textbf{Nota 3:} $89/351 = 25{,}4\%$.
+        \item \textbf{Nota 4 ou 5:} $104/705 = 14{,}8\%$.
+      \end{enumerate}
+      \begin{block}{Interpretação}
+        Quem dá nota baixa cancela quase \textbf{três vezes} mais: $43{,}1/14{,}8 = 2{,}9$.
+      \end{block}
+      \begin{alertblock}{Limitação}
+        Associação, não causa. E 104 cancelamentos vieram de satisfeitos.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Uma tabela que se lê sozinha}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{Difícil}
+        \centering\footnotesize
+        \begin{tabular}{|l|r|r|}\hline canal & media & tx\\\hline aplicativo & 861,5758 & 0,213592\\\hline loja & 880,0038 & 0,054863\\\hline site & 879,8499 & 0,138479\\\hline\end{tabular}
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \begin{exampleblock}{Fácil}
+        \centering\footnotesize
+        \begin{tabular}{lrr}\toprule Canal & Valor médio (R\$) & Atrasos (\%)\\\midrule Aplicativo & 862 & \textbf{21,4}\\ Site & 880 & 13,8\\ Loja & 880 & 5,5\\\bottomrule\end{tabular}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}\small
+  \begin{itemize}
+    \item \textbf{Unidade} no cabeçalho; nome por extenso.
+    \item Casas decimais só até onde a decisão muda.
+    \item Números à direita, texto à esquerda.
+    \item Ordem com sentido: aqui, do pior atraso para o melhor.
+    \item Diga a fonte, o período e o $n$: 3.000 pedidos, 2025, dados sintéticos.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Erros comuns}
+  \begin{alertblock}{Evite}
+    \begin{itemize}
+      \item Aceitar o número de classes que o programa escolheu.
+      \item Desenhar classes desiguais com altura igual à contagem.
+      \item Descrever a média de um histograma com dois picos.
+      \item Comparar grupos de tamanhos diferentes por contagem.
+      \item Usar pizza com muitas fatias parecidas: barras mostram a diferença.
+      \item Normalizar a tabela cruzada pelo lado errado.
+    \end{itemize}
+  \end{alertblock}
+  \simplebox{\small Diante de um histograma, descreva nesta ordem: \textbf{centro, espalhamento, forma, pontos estranhos}.}
+\end{frame}
+
+\section{Prática}
+\begin{frame}{Atividade em trio (15 min)}
+  \small Tempo de atendimento, em minutos, de 24 clientes:
+  \begin{center}
+    2\quad 3\quad 3\quad 4\quad 4\quad 4\quad 5\quad 5\quad 5\quad 6\quad 6\quad 7\\ 14\quad 15\quad 15\quad 16\quad 16\quad 17\quad 17\quad 17\quad 18\quad 18\quad 19\quad 21
+  \end{center}
+  \begin{enumerate}
+    \item Cada pessoa desenha um histograma: classes de largura \textbf{2}, \textbf{5} e \textbf{12}, a partir de 0.
+    \item Comparem. Qual revela que há dois tipos de atendimento?
+    \item A média é 10,7 minutos. Quantos clientes esperaram entre 8 e 13?
+    \item Que pergunta vocês fariam ao gerente da loja?
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[fragile]{Laboratório 8: o controle das classes}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+\begin{lstlisting}
+import plotly.express as px
+
+fig = px.histogram(ped, x="valor_total")
+# largura da classe: experimente 100, 250, 1000
+fig.update_traces(xbins=dict(start=0, size=250))
+fig.show()
+
+# ogiva: proporção acumulada
+px.ecdf(ped, x="valor_total")
+
+# tabela cruzada em % da linha
+pd.crosstab(ped["categoria"], ped["canal"],
+            normalize="index")
+\end{lstlisting}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Roteiro (30 min)}
+        \begin{enumerate}
+          \item Abra \texttt{lab08\_histogramas}.
+          \item Mova a largura: quando surge o segundo pico?
+          \item Separe por categoria.
+          \item Use a ogiva para propor um corte de frete grátis.
+          \item Cruze duas variáveis e escreva a conclusão.
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exercícios de fixação}
+  \small
+  \begin{enumerate}
+    \item Barras ou histograma: (a) reclamações por loja; (b) idade dos clientes; (c) nota de 1 a 5; (d) consumo em kWh?
+    \item Classes 0--10 com 30 casos e 10--50 com 40. Calcule as densidades. Onde os dados estão mais concentrados?
+    \item Pela ogiva da aula, que parcela dos pedidos fica entre R\$ 1.000 e R\$ 2.000?
+    \item Para 200 observações, quantas classes sugere Sturges?
+  \end{enumerate}
+  \begin{block}{Para casa}
+    Lista da Unidade II, questões 5 a 8.
+  \end{block}
+\end{frame}
+
+\section{Síntese}
+\begin{frame}{Síntese}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule Pergunta & Ferramenta & Cuidado\\\midrule
+    Que forma têm os dados? & histograma & testar larguras\\
+    Quantos ficam até este valor? & ogiva & marcar o limite superior\\
+    Qual categoria é maior? & barras & ordenar\\
+    Os grupos diferem? & tabela cruzada & normalizar pelo lado certo\\\bottomrule
+  \end{tabular}
+  \par\vspace{0.4cm}\raggedright
+  \begin{itemize}
+    \item Dois picos: procure dois processos.
+    \item Classes desiguais: compare densidades.
+    \item \textbf{Próxima aula:} resumir tudo em um número. Se 61\% dos clientes ganham menos que a média, a média representa quem?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Questão de saída (5 min)}
+  \begin{block}{Responda em até três linhas}
+    Um colega mostra um histograma de salários com 4 classes e diz que ``a distribuição é uniforme''. O que você pediria para ver antes de concordar?
+  \end{block}
+  \begin{exampleblock}{Reflexão}
+    Quem escolhe a largura da classe escolhe a história. Que responsabilidade isso traz?
+  \end{exampleblock}
+  \small Base conceitual desta aula: \cite{levine2016,doane2014}.
+\end{frame}
+
+\encerramento
+\end{document}
