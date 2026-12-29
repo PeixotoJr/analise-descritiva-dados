@@ -2,6 +2,12 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 1.0.0 – 29/12/2026 (primeira versão pública)
+
+### Acrescentado
+- Portal publicado em <https://peixotojr.github.io/analise-descritiva-dados/>.
+- A tabela do README leva à página de cada aula, ao PDF dos slides e ao laboratório pronto para usar.
+
 ## 0.9.2 – 29/12/2026
 
 ### Corrigido

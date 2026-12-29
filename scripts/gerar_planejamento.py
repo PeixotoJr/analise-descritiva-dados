@@ -4,6 +4,7 @@ Uso: python scripts/gerar_planejamento.py             grava
      python scripts/gerar_planejamento.py --conferir  só verifica se está tudo em dia
 """
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -140,15 +141,17 @@ def materiais(i):
 
 def navegacao():
     """Tabela do README."""
+    portal = json.loads((RAIZ / "site/config.json").read_text(encoding="utf-8"))["portal"]  # vazio: os links apontam para os arquivos
     linhas = ["| Aula | Unidade | Conteúdo | Slides | Nota de aula | Notebook | Laboratório web |", "|---|---|---|---|---|---|---|"]
     for i, a in enumerate(AULAS, 1):
         m = materiais(i)
         slide = f"slides/unidade_0{unidade(i)}/aula_{i:02d}.tex"
-        sl = f"[fonte]({slide})" if (RAIZ / slide).is_file() else "em desenvolvimento"
+        pdf = f"[PDF]({portal}/slides/aula_{i:02d}.pdf) · " if portal else ""
+        sl = f"{pdf}[fonte]({slide})" if (RAIZ / slide).is_file() else "em desenvolvimento"
         nota = f"[nota]({m['nota']})" if m["nota"] else "em desenvolvimento"
         nb = f"[{Path(m['notebook']).stem}]({m['notebook']})" if m["notebook"] else "— (banca)"
-        web = f"[{WEB[i]}]({m['web']})" if m["web"] else "em desenvolvimento" if i in WEB else "—"
-        linhas.append(f"| A{i:02d} | {ROMANO[unidade(i) - 1]} | {barra(a[0])} | {sl} | {nota} | {nb} | {web} |")
+        web = f"[{WEB[i]}]({portal + '/' if portal else ''}{m['web']})" if m["web"] else "em desenvolvimento" if i in WEB else "—"
+        linhas.append(f"| A{i:02d} | {ROMANO[unidade(i) - 1]} | {f"[{barra(a[0])}]({portal}/aulas/aula_{i:02d}.html)" if portal else barra(a[0])} | {sl} | {nota} | {nb} | {web} |")
     return "\n".join(linhas)
 
 

@@ -144,7 +144,7 @@ def test_so_entra_o_que_esta_no_repositorio_publico(portal):
 
 
 def test_colab_so_com_endereco(monkeypatch, portal):
-    assert json.loads((RAIZ / "site/config.json").read_text(encoding="utf-8")).keys() == {"repositorio", "ramo"}
+    assert json.loads((RAIZ / "site/config.json").read_text(encoding="utf-8")).keys() == {"repositorio", "ramo", "portal"}
     monkeypatch.setattr(g, "config", lambda: {"repositorio": "", "ramo": "main"})
     assert "colab" not in g.cartao_notebook(1, "aulas/aula_01.html")
     monkeypatch.setattr(g, "config", lambda: {"repositorio": "fulano/curso", "ramo": "main"})

@@ -1,6 +1,6 @@
 # Automação
 
-Cinco fluxos do GitHub Actions cuidam deste repositório. Eles estão em `.github/workflows/`. Só o do portal publica, e a publicação **começa desligada**.
+Cinco fluxos do GitHub Actions cuidam deste repositório. Eles estão em `.github/workflows/`. Só o do portal publica, e está **ligado** desde 29/12/2026, em <https://peixotojr.github.io/analise-descritiva-dados/>.
 
 | Fluxo | Quando roda | O que faz |
 |---|---|---|
@@ -14,7 +14,7 @@ O portal só é publicado se todos os anteriores passarem. No GitHub, teste pula
 
 A comparação com os gabaritos fica no repositório do professor, que tem os arquivos necessários. Lá também ficam os quadros das aulas 12 e 20 com o enunciado da AV1 e da AV2; os slides daqui são compilados sem eles.
 
-## Antes de ligar a publicação
+## Antes de cada envio
 
 A segurança roda **depois** do envio. Se o repositório já for público, um arquivo indevido fica exposto assim que é enviado, mesmo que o fluxo o acuse. Por isso, rode a trava no computador antes de cada envio:
 
@@ -22,12 +22,12 @@ A segurança roda **depois** do envio. Se o repositório já for público, um ar
 python scripts/verificar_publicacao.py
 ```
 
-Antes da primeira publicação:
+Se o endereço mudar:
 
 1. Preencha `site/config.json` com o endereço do repositório e gere de novo os notebooks, no repositório do professor.
 2. Confira se os fluxos passaram na `main`.
 
-## Ligar
+## Ligar de novo, ou em uma cópia
 
 No GitHub, em *Settings*:
 
