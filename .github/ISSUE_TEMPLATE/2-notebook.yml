@@ -1,0 +1,28 @@
+name: "Problema em notebook"
+description: "Um laboratório em Python não funciona como deveria."
+labels: ["notebook"]
+body:
+  - type: markdown
+    attributes:
+      value: "Não publique gabaritos, soluções, provas ou dados pessoais. Nesses casos, avise o professor em particular."
+  - type: input
+    id: lab
+    attributes:
+      label: "Laboratório e atividade"
+      placeholder: "lab05_qualidade, atividade 2"
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: "Onde você executou"
+      placeholder: "Google Colab, ou Python 3.13 no Windows"
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: "O que aconteceu"
+      placeholder: "Cole a mensagem de erro inteira"
+    validations:
+      required: true

@@ -1,0 +1,28 @@
+name: "Problema em laboratório web"
+description: "Um módulo interativo no navegador não funciona ou calcula errado."
+labels: ["web"]
+body:
+  - type: markdown
+    attributes:
+      value: "Não publique gabaritos, soluções, provas ou dados pessoais. Nesses casos, avise o professor em particular."
+  - type: input
+    id: modulo
+    attributes:
+      label: "Módulo"
+      placeholder: "boxplot"
+    validations:
+      required: true
+  - type: input
+    id: navegador
+    attributes:
+      label: "Navegador e aparelho"
+      placeholder: "Chrome, celular Android"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: "O que você fez, o que viu e o que esperava"
+      placeholder: "Inclua os valores digitados"
+    validations:
+      required: true

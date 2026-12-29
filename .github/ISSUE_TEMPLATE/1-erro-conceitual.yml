@@ -1,0 +1,28 @@
+name: "Erro conceitual ou de cálculo"
+description: "Um conceito, número, fórmula ou gráfico está errado."
+labels: ["erro"]
+body:
+  - type: markdown
+    attributes:
+      value: "Não publique gabaritos, soluções, provas ou dados pessoais. Nesses casos, avise o professor em particular."
+  - type: input
+    id: onde
+    attributes:
+      label: "Onde está"
+      placeholder: "Aula 10, slide 6"
+    validations:
+      required: true
+  - type: textarea
+    id: atual
+    attributes:
+      label: "O que está escrito"
+      placeholder: "Copie o trecho ou o número"
+    validations:
+      required: true
+  - type: textarea
+    id: certo
+    attributes:
+      label: "O que deveria ser, e como você sabe"
+      placeholder: "Mostre a conta ou cite a fonte"
+    validations:
+      required: true

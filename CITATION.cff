@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Se usar este material, cite-o assim."
+title: "Análise Descritiva de Dados: do dado bruto à decisão"
+type: software
+abstract: "Slides, notebooks em Python, bases sintéticas e laboratórios da disciplina Análise Descritiva de Dados, da Universidade de Fortaleza."
+authors:
+  - family-names: "Silva Júnior"
+    given-names: "Júlio Peixoto da"
+    affiliation: "Universidade de Fortaleza (UNIFOR)"
+version: 0.1.0
+date-released: 2026-12-29
+keywords:
+  - estatística descritiva
+  - visualização de dados
+  - ensino
+  - Python

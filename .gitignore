@@ -1,0 +1,29 @@
+# Material do professor: mora no repositório privado. Esta lista ajuda, mas quem garante é scripts/verificar_publicacao.py
+*_professor.*
+*_solucao.*
+solucoes_professor/
+gerar_laboratorios_u*.py
+lab_base.py
+avaliacoes/av[123]_*
+
+# Compilação e cache
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+node_modules/
+.venv/
+venv/
+
+# Arquivos criados pelos laboratórios
+pedidos_preparado.csv
+painel_pedidos_envio.csv
+registro_validacao.md
+
+# Segredos e sistema
+.env
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db

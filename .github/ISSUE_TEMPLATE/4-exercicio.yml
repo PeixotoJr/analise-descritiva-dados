@@ -1,0 +1,28 @@
+name: "Sugestão de exercício"
+description: "Proponha um exercício novo, de sua autoria."
+labels: ["exercício"]
+body:
+  - type: markdown
+    attributes:
+      value: "Não publique gabaritos, soluções, provas ou dados pessoais. Nesses casos, avise o professor em particular."
+  - type: input
+    id: aula
+    attributes:
+      label: "Aula relacionada"
+      placeholder: "Aula 13"
+    validations:
+      required: true
+  - type: textarea
+    id: enunciado
+    attributes:
+      label: "Enunciado, sem a resposta"
+      placeholder: "Situação, dados e pergunta"
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "O que o exercício ensina"
+      placeholder: "Reconhecer um confundidor"
+    validations:
+      required: false
