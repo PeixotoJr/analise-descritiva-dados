@@ -7,8 +7,7 @@ authors:
   - family-names: "Silva Júnior"
     given-names: "Júlio Peixoto da"
     affiliation: "Universidade de Fortaleza (UNIFOR)"
-version: 0.1.0
-date-released: 2026-12-29
+version: 0.2.0
 keywords:
   - estatística descritiva
   - visualização de dados

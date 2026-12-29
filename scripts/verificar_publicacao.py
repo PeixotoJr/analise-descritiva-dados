@@ -1,5 +1,6 @@
 """Trava de publicação: procura material do professor, dados pessoais e chaves nos arquivos e em todo o histórico do Git.
 Uso: python scripts/verificar_publicacao.py [pasta]. Termina com código 1 se encontrar algo."""
+
 import io
 import re
 import subprocess
@@ -7,9 +8,26 @@ import sys
 from fnmatch import fnmatch
 from pathlib import Path
 
-NOMES_PROIBIDOS = ["*_professor.*", "*solucoes_professor/*", "*_solucao.*", "*gabarito*", "*av1_*", "*av2_*", "*av3_*",
-                   "*gerar_laboratorios_u*", "*lab_base*", "*diagnostico_fase1*", "*__pycache__*", "*.pyc",
-                   "*.zip", "*.7z", "*.tar*", "*.rar", "*.env", "*secrets.toml"]
+NOMES_PROIBIDOS = [
+    "*_professor.*",
+    "*solucoes_professor/*",
+    "*_solucao.*",
+    "*gabarito*",
+    "*av1_*",
+    "*av2_*",
+    "*av3_*",
+    "*gerar_laboratorios_u*",
+    "*lab_base*",
+    "*diagnostico_fase1*",
+    "*__pycache__*",
+    "*.pyc",
+    "*.zip",
+    "*.7z",
+    "*.tar*",
+    "*.rar",
+    "*.env",
+    "*secrets.toml",
+]
 # Os textos são montados em partes para que este arquivo não acuse a si mesmo.
 TEXTOS_PROIBIDOS = ["solução de " + "referência", "(uso do " + "professor)", "prova " + "escrita – gabarito", "duração sugerida:** " + "100 min"]
 PADROES = {
@@ -30,6 +48,7 @@ def examinar(nome, dados):
     if dados[:5] == b"%PDF-":
         try:
             from pypdf import PdfReader
+
             texto = "\n".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(dados)).pages)
         except Exception as e:  # um PDF que não se consegue ler não pode ser aprovado
             return [*p, f"{nome}: PDF não verificado ({type(e).__name__})"]
@@ -40,7 +59,7 @@ def examinar(nome, dados):
     if nome.endswith(".ipynb"):
         texto = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), texto)
     baixo = re.sub(r"\s+", " ", texto.lower())
-    p += [f"{nome}: contém \"{t}\"" for t in TEXTOS_PROIBIDOS if t in baixo]
+    p += [f'{nome}: contém "{t}"' for t in TEXTOS_PROIBIDOS if t in baixo]
     for tipo, r in PADROES.items():
         if any(tipo != "e-mail" or a.lower() not in EMAILS_ACEITOS for a in re.findall(r, texto)):
             p.append(f"{nome}: possível {tipo}")

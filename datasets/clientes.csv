@@ -1,0 +1,1201 @@
+id_cliente,idade,cidade,canal_preferido,renda_mensal,meses_relacionamento,satisfacao,reclamacoes,cancelou
+10001,31,Caucaia,Loja,15242.07,52,3,2,1
+10002,44,Caucaia,Site,4610.76,28,3,0,0
+10003,18,Fortaleza,Site,5393.1,10,4,0,0
+10004,59,Fortaleza,Site,3493.94,16,2,2,0
+10005,49,Juazeiro do Norte,Site,9123.5,8,3,0,1
+10006,37,Fortaleza,Site,3468.39,11,4,0,0
+10007,37,Fortaleza,Aplicativo,4870.46,16,4,0,0
+10008,45,Caucaia,Loja,2088.19,47,4,0,0
+10009,38,Caucaia,Site,866.12,15,3,0,0
+10010,38,Maracanaú,Aplicativo,12722.88,21,4,0,0
+10011,50,Maracanaú,Loja,6607.8,33,4,0,0
+10012,48,Fortaleza,Site,6089.27,62,4,0,0
+10013,40,Fortaleza,Loja,2225.14,67,4,0,0
+10014,40,Fortaleza,Loja,1521.45,27,4,0,0
+10015,43,Caucaia,Loja,3248.1,12,3,0,0
+10016,33,Fortaleza,Aplicativo,3942.02,25,5,0,0
+10017,36,Sobral,Site,5477.32,41,5,0,0
+10018,48,Sobral,Site,3721.3,23,3,0,0
+10019,39,Juazeiro do Norte,Loja,7427.77,28,1,1,1
+10020,23,Maracanaú,Loja,4469.15,6,3,1,1
+10021,35,Fortaleza,Loja,4378.96,47,4,0,0
+10022,50,Caucaia,Aplicativo,6966.23,69,3,1,0
+10023,38,Fortaleza,Loja,2573.02,14,4,0,0
+10024,39,Fortaleza,Site,4563.33,10,2,0,0
+10025,49,Fortaleza,Loja,2736.03,5,4,1,0
+10026,65,Caucaia,Site,2563.49,3,4,1,1
+10027,32,Sobral,Aplicativo,8429.8,1,4,1,0
+10028,59,Juazeiro do Norte,Loja,6709.48,8,3,1,0
+10029,25,Maracanaú,Site,4956.7,26,4,0,0
+10030,43,Maracanaú,Loja,7549.97,10,3,0,1
+10031,26,Juazeiro do Norte,Aplicativo,4544.49,22,4,0,1
+10032,59,Fortaleza,Aplicativo,7737.23,4,3,0,0
+10033,52,Caucaia,Loja,2339.5,120,5,0,0
+10034,56,Juazeiro do Norte,Loja,3424.96,2,2,2,1
+10035,29,Sobral,Site,4568.85,55,4,0,0
+10036,50,Fortaleza,Aplicativo,2146.28,26,3,1,0
+10037,34,Sobral,Site,2575.6,8,4,0,0
+10038,35,Fortaleza,Aplicativo,1890.62,7,5,0,1
+10039,48,Fortaleza,Aplicativo,5368.4,38,2,1,0
+10040,52,Juazeiro do Norte,Loja,2887.69,16,5,0,0
+10041,44,Juazeiro do Norte,Loja,4301.58,28,3,3,1
+10042,33,Juazeiro do Norte,Loja,4941.91,25,3,0,0
+10043,30,Caucaia,Loja,3411.7,59,3,2,1
+10044,60,Fortaleza,Loja,3764.96,9,1,1,0
+10045,49,Fortaleza,Aplicativo,4006.64,31,3,0,0
+10046,50,Sobral,Aplicativo,4685.31,1,2,2,0
+10047,69,Fortaleza,Aplicativo,7708.91,30,2,2,1
+10048,30,Fortaleza,Loja,2048.17,48,5,0,0
+10049,74,Maracanaú,Loja,3905.87,9,5,0,1
+10050,82,Fortaleza,Loja,1940.53,3,4,2,0
+10051,62,Fortaleza,Loja,8162.94,19,3,1,1
+10052,52,Fortaleza,Aplicativo,1378.2,8,5,0,0
+10053,32,Juazeiro do Norte,Site,4072.03,38,4,0,0
+10054,54,Fortaleza,Site,2967.85,37,3,1,0
+10055,35,Fortaleza,Aplicativo,2724.34,20,3,0,0
+10056,41,Caucaia,Loja,5478.47,2,4,0,0
+10057,37,Caucaia,Aplicativo,4960.49,11,3,0,0
+10058,45,Juazeiro do Norte,Aplicativo,2213.87,33,3,0,0
+10059,58,Fortaleza,Loja,4779.63,12,3,1,1
+10060,34,Caucaia,Site,4345.41,33,4,1,0
+10061,28,Fortaleza,Site,2481.73,9,4,1,0
+10062,28,Juazeiro do Norte,Loja,1686.94,7,5,0,0
+10063,28,Caucaia,Loja,5706.02,5,3,0,0
+10064,22,Fortaleza,Loja,5415.1,7,2,2,1
+10065,29,Juazeiro do Norte,Aplicativo,4917.66,8,4,0,0
+10066,58,Maracanaú,Loja,2790.18,5,2,1,1
+10067,33,Caucaia,Loja,7156.34,9,3,0,1
+10068,44,Caucaia,Loja,23943.21,35,5,0,0
+10069,25,Sobral,Aplicativo,4044.27,11,5,0,0
+10070,43,Juazeiro do Norte,Loja,4940.84,60,4,1,0
+10071,18,Caucaia,Loja,2377.87,75,4,0,0
+10072,32,Juazeiro do Norte,Loja,2388.99,8,3,0,0
+10073,70,Juazeiro do Norte,Loja,9591.4,6,4,0,0
+10074,33,Fortaleza,Site,12688.14,34,4,0,0
+10075,56,Maracanaú,Loja,3229.49,70,4,0,0
+10076,47,Juazeiro do Norte,Loja,2585.51,45,3,1,0
+10077,39,Fortaleza,Loja,2235.97,63,4,0,0
+10078,33,Fortaleza,Loja,2646.1,10,2,1,0
+10079,58,Fortaleza,Site,3791.28,80,2,0,0
+10080,39,Caucaia,Site,1868.0,82,5,0,0
+10081,61,Fortaleza,Loja,2500.76,120,5,0,0
+10082,32,Fortaleza,Site,6152.84,6,4,0,1
+10083,42,Fortaleza,Site,3351.23,15,4,0,0
+10084,47,Maracanaú,Loja,2395.98,45,5,1,1
+10085,46,Fortaleza,Site,1932.56,4,2,2,1
+10086,25,Juazeiro do Norte,Loja,6559.45,33,2,0,0
+10087,32,Fortaleza,Site,2066.79,32,4,0,0
+10088,38,Caucaia,Site,3383.05,13,5,0,0
+10089,30,Fortaleza,Site,6309.92,7,4,0,0
+10090,50,Fortaleza,Loja,4906.09,64,3,0,0
+10091,49,Fortaleza,Aplicativo,4284.74,6,5,0,0
+10092,18,Maracanaú,Loja,4307.31,1,3,1,1
+10093,18,Caucaia,Loja,2178.61,20,4,0,0
+10094,24,Fortaleza,Aplicativo,2466.7,79,3,0,0
+10095,43,Fortaleza,Loja,2836.07,45,3,0,0
+10096,67,Fortaleza,Aplicativo,762.02,52,3,0,0
+10097,36,Fortaleza,Loja,2912.14,60,4,1,0
+10098,44,Fortaleza,Aplicativo,3461.99,21,4,1,0
+10099,27,Fortaleza,Loja,3493.79,1,4,0,0
+10100,27,Fortaleza,Aplicativo,3418.19,7,3,0,0
+10101,18,Maracanaú,Loja,4088.12,69,5,0,0
+10102,41,Fortaleza,Site,4238.12,5,3,1,0
+10103,53,Maracanaú,Site,8937.22,49,3,0,0
+10104,36,Fortaleza,Loja,3983.5,55,3,1,0
+10105,59,Juazeiro do Norte,Loja,5837.7,19,3,1,1
+10106,44,Fortaleza,Loja,2646.93,31,3,1,0
+10107,41,Caucaia,Site,4381.24,8,4,0,1
+10108,48,Maracanaú,Loja,4299.98,1,4,1,0
+10109,47,Fortaleza,Loja,3240.66,15,5,1,1
+10110,56,Fortaleza,Site,1441.91,2,3,0,0
+10111,31,Caucaia,Site,1760.31,8,4,0,1
+10112,18,Sobral,Site,4701.47,9,4,0,0
+10113,42,Fortaleza,Loja,3576.35,10,4,0,0
+10114,33,Fortaleza,Site,3216.43,83,3,0,0
+10115,41,Maracanaú,Site,2539.71,42,5,1,0
+10116,63,Fortaleza,Site,3870.3,2,3,0,0
+10117,27,Maracanaú,Site,5043.88,53,5,1,0
+10118,51,Fortaleza,Loja,10219.1,12,2,4,1
+10119,53,Fortaleza,Site,3668.03,49,3,0,0
+10120,47,Fortaleza,Loja,3361.57,16,4,1,0
+10121,56,Fortaleza,Loja,4299.23,4,5,1,1
+10122,35,Caucaia,Loja,7019.77,55,5,0,0
+10123,32,Fortaleza,Loja,13141.7,12,3,0,1
+10124,55,Sobral,Loja,5049.69,22,5,0,0
+10125,50,Maracanaú,Loja,1690.43,1,2,1,1
+10126,59,Fortaleza,Loja,3774.11,9,5,0,0
+10127,44,Fortaleza,Site,1999.0,13,3,1,0
+10128,62,Fortaleza,Loja,2198.05,16,4,0,1
+10129,37,Fortaleza,Site,10062.24,9,4,0,1
+10130,27,Sobral,Aplicativo,3085.03,6,3,1,0
+10131,18,Fortaleza,Loja,2524.62,10,4,0,0
+10132,27,Caucaia,Loja,7933.13,13,4,1,0
+10133,52,Caucaia,Site,3907.59,9,3,1,0
+10134,22,Fortaleza,Loja,2012.81,14,4,0,0
+10135,35,Caucaia,Site,3875.8,29,4,0,0
+10136,68,Sobral,Loja,1745.4,9,3,1,0
+10137,52,Caucaia,Aplicativo,2344.26,20,5,0,0
+10138,64,Maracanaú,Aplicativo,4165.03,25,3,0,1
+10139,28,Juazeiro do Norte,Loja,928.79,50,2,1,0
+10140,18,Caucaia,Loja,5571.71,65,4,0,0
+10141,61,Fortaleza,Site,4329.42,29,3,0,1
+10142,23,Fortaleza,Site,5978.08,66,4,1,0
+10143,42,Fortaleza,Aplicativo,3042.8,25,3,0,1
+10144,44,Caucaia,Aplicativo,4756.86,5,5,0,0
+10145,29,Juazeiro do Norte,Aplicativo,2195.61,21,4,2,0
+10146,61,Fortaleza,Loja,2275.8,12,4,1,0
+10147,61,Fortaleza,Site,3999.15,100,3,0,0
+10148,48,Fortaleza,Loja,3837.51,2,3,0,1
+10149,41,Fortaleza,Aplicativo,3762.56,2,4,0,1
+10150,43,Fortaleza,Loja,7942.65,7,4,0,0
+10151,27,Fortaleza,Site,3255.91,2,4,1,0
+10152,38,Maracanaú,Loja,4844.07,22,5,0,0
+10153,40,Fortaleza,Aplicativo,4572.82,16,4,1,0
+10154,30,Maracanaú,Site,4129.71,35,5,0,0
+10155,52,Caucaia,Site,4749.15,23,3,1,0
+10156,22,Fortaleza,Loja,1462.46,4,3,0,0
+10157,35,Juazeiro do Norte,Loja,2793.41,32,3,1,0
+10158,18,Fortaleza,Site,6941.33,14,4,0,0
+10159,47,Maracanaú,Loja,3224.03,12,3,1,0
+10160,51,Maracanaú,Site,5557.85,24,4,1,0
+10161,49,Fortaleza,Site,4908.73,12,4,1,0
+10162,79,Maracanaú,Loja,711.7,10,4,0,0
+10163,53,Fortaleza,Loja,1844.33,7,4,0,0
+10164,29,Fortaleza,Site,2628.12,35,3,1,0
+10165,76,Juazeiro do Norte,Loja,2605.79,87,5,0,0
+10166,29,Fortaleza,Loja,2959.79,29,5,0,0
+10167,51,Maracanaú,Site,2987.17,14,4,0,0
+10168,51,Sobral,Aplicativo,2420.16,18,4,0,0
+10169,30,Fortaleza,Site,2625.36,4,4,1,0
+10170,59,Fortaleza,Site,1293.87,6,3,0,0
+10171,46,Sobral,Site,10980.96,55,3,0,0
+10172,48,Maracanaú,Aplicativo,8116.63,9,3,0,0
+10173,32,Caucaia,Aplicativo,6115.12,15,4,0,0
+10174,58,Fortaleza,Site,3608.95,59,4,0,1
+10175,30,Maracanaú,Site,2289.71,26,5,0,0
+10176,18,Maracanaú,Loja,14414.67,1,2,3,1
+10177,60,Fortaleza,Site,2249.13,18,4,1,1
+10178,35,Fortaleza,Site,8288.37,29,5,0,0
+10179,42,Sobral,Site,4472.9,7,3,0,0
+10180,66,Juazeiro do Norte,Aplicativo,2285.87,22,5,0,0
+10181,56,Caucaia,Aplicativo,2407.82,6,4,0,0
+10182,49,Fortaleza,Loja,2992.92,59,4,0,0
+10183,55,Caucaia,Site,2674.59,62,2,0,0
+10184,32,Fortaleza,Site,1732.16,28,3,1,0
+10185,51,Caucaia,Loja,4760.23,38,5,0,0
+10186,55,Fortaleza,Aplicativo,2274.69,32,5,0,0
+10187,51,Fortaleza,Aplicativo,5733.04,11,4,0,0
+10188,38,Fortaleza,Loja,3416.14,67,3,0,1
+10189,18,Fortaleza,Loja,4075.05,12,5,1,0
+10190,48,Sobral,Aplicativo,4015.72,46,4,0,1
+10191,42,Juazeiro do Norte,Loja,3044.1,82,4,0,0
+10192,36,Fortaleza,Loja,3570.56,16,4,0,0
+10193,51,Maracanaú,Loja,4143.12,51,2,1,0
+10194,44,Fortaleza,Aplicativo,13418.93,23,5,0,0
+10195,44,Fortaleza,Loja,1856.82,7,4,0,0
+10196,22,Fortaleza,Site,2557.74,21,5,1,1
+10197,22,Caucaia,Loja,3040.57,21,3,1,0
+10198,46,Sobral,Loja,1881.27,14,2,2,0
+10199,42,Fortaleza,Site,1803.6,14,4,1,0
+10200,43,Sobral,Site,1596.58,25,2,0,0
+10201,43,Maracanaú,Loja,3614.37,1,3,0,0
+10202,46,Caucaia,Loja,2775.95,3,4,0,0
+10203,41,Caucaia,Loja,4083.57,20,2,1,1
+10204,43,Fortaleza,Site,1695.64,11,4,0,0
+10205,44,Juazeiro do Norte,Site,2275.92,37,4,2,0
+10206,53,Caucaia,Site,6131.41,87,3,0,0
+10207,34,Juazeiro do Norte,Loja,5610.63,10,3,1,0
+10208,51,Caucaia,Site,1573.46,24,5,0,0
+10209,49,Fortaleza,Loja,5838.51,8,4,0,0
+10210,42,Caucaia,Loja,2738.86,1,4,1,0
+10211,35,Fortaleza,Loja,2012.18,79,4,0,0
+10212,46,Fortaleza,Loja,5516.19,14,3,1,0
+10213,52,Fortaleza,Loja,6056.97,8,3,2,1
+10214,27,Fortaleza,Loja,937.71,6,5,0,0
+10215,42,Sobral,Loja,5926.58,1,3,1,0
+10216,42,Fortaleza,Aplicativo,2794.78,69,5,0,0
+10217,32,Maracanaú,Aplicativo,2751.37,39,2,1,1
+10218,33,Caucaia,Site,2984.27,83,4,0,0
+10219,21,Maracanaú,Loja,6586.76,40,3,0,0
+10220,27,Fortaleza,Loja,7284.17,9,4,0,0
+10221,21,Fortaleza,Site,4371.93,18,4,0,0
+10222,33,Caucaia,Loja,5564.09,27,4,0,0
+10223,34,Caucaia,Loja,11650.92,1,3,0,0
+10224,34,Fortaleza,Loja,3569.09,33,3,0,1
+10225,46,Fortaleza,Loja,2065.03,33,4,0,0
+10226,39,Fortaleza,Loja,4805.18,4,5,2,0
+10227,32,Fortaleza,Aplicativo,5303.6,57,4,1,0
+10228,32,Fortaleza,Loja,3305.55,6,5,2,1
+10229,26,Juazeiro do Norte,Site,3245.86,46,3,0,0
+10230,38,Caucaia,Site,11728.91,11,3,0,0
+10231,38,Fortaleza,Site,3133.98,40,3,0,0
+10232,62,Caucaia,Loja,2211.68,3,5,0,0
+10233,61,Juazeiro do Norte,Loja,827.53,2,3,1,1
+10234,60,Caucaia,Site,5669.59,36,3,0,0
+10235,68,Fortaleza,Loja,7279.49,5,5,2,1
+10236,25,Fortaleza,Loja,1904.0,7,3,0,1
+10237,50,Maracanaú,Site,4988.16,25,3,0,0
+10238,51,Fortaleza,Aplicativo,3010.12,56,2,1,0
+10239,47,Fortaleza,Site,3762.89,8,4,1,0
+10240,69,Fortaleza,Loja,2629.23,12,4,0,0
+10241,74,Fortaleza,Aplicativo,3613.16,1,5,1,0
+10242,54,Juazeiro do Norte,Aplicativo,5851.36,6,3,1,1
+10243,49,Maracanaú,Site,2752.36,57,4,0,0
+10244,26,Fortaleza,Loja,2510.49,11,5,0,1
+10245,26,Juazeiro do Norte,Loja,2094.78,7,3,0,0
+10246,50,Sobral,Site,6764.41,82,5,0,0
+10247,40,Juazeiro do Norte,Loja,2307.59,14,4,1,0
+10248,24,Maracanaú,Loja,5134.33,1,4,1,0
+10249,39,Fortaleza,Site,1842.85,11,4,2,0
+10250,46,Caucaia,Site,1132.74,33,4,0,1
+10251,53,Fortaleza,Aplicativo,2682.04,23,3,0,0
+10252,40,Maracanaú,Loja,4151.73,26,4,0,0
+10253,38,Fortaleza,Site,6618.44,3,5,2,1
+10254,41,Maracanaú,Site,5651.14,17,5,0,0
+10255,43,Juazeiro do Norte,Loja,4356.62,34,5,2,0
+10256,26,Juazeiro do Norte,Site,930.36,34,5,0,0
+10257,52,Fortaleza,Site,4756.82,15,5,0,0
+10258,69,Fortaleza,Aplicativo,1623.58,5,4,1,0
+10259,52,Sobral,Loja,2491.8,5,3,0,0
+10260,22,Sobral,Loja,9744.56,15,4,1,0
+10261,42,Fortaleza,Loja,6336.85,14,3,0,0
+10262,18,Maracanaú,Loja,2024.54,22,4,0,0
+10263,18,Maracanaú,Site,3027.9,2,1,0,0
+10264,50,Fortaleza,Loja,5641.97,53,3,1,0
+10265,42,Juazeiro do Norte,Site,3381.67,4,4,1,1
+10266,32,Fortaleza,Site,3258.01,10,4,1,0
+10267,18,Fortaleza,Loja,1982.33,2,4,1,0
+10268,25,Maracanaú,Site,4928.4,15,4,1,0
+10269,43,Sobral,Loja,5302.84,3,2,0,1
+10270,41,Maracanaú,Loja,2371.94,6,5,1,0
+10271,50,Juazeiro do Norte,Loja,1208.26,17,5,0,0
+10272,61,Maracanaú,Aplicativo,9908.01,28,5,0,0
+10273,37,Fortaleza,Site,2504.1,22,4,0,0
+10274,47,Caucaia,Loja,4627.11,15,3,0,1
+10275,39,Fortaleza,Loja,2304.32,16,5,0,0
+10276,35,Sobral,Loja,2448.56,7,3,1,1
+10277,38,Fortaleza,Loja,6229.37,19,3,0,0
+10278,53,Fortaleza,Site,3099.06,40,2,1,0
+10279,28,Caucaia,Loja,5631.86,1,3,1,0
+10280,56,Fortaleza,Site,5706.58,49,4,0,0
+10281,60,Caucaia,Loja,2785.4,55,2,0,0
+10282,41,Sobral,Site,4339.1,73,2,2,0
+10283,44,Fortaleza,Loja,5648.71,5,3,2,0
+10284,23,Caucaia,Loja,7305.46,11,5,1,1
+10285,72,Fortaleza,Aplicativo,3194.38,8,3,0,1
+10286,54,Caucaia,Loja,3720.56,27,4,0,1
+10287,43,Juazeiro do Norte,Aplicativo,2212.15,4,3,1,0
+10288,42,Fortaleza,Loja,5688.41,4,4,0,0
+10289,47,Fortaleza,Site,3917.67,32,4,0,0
+10290,33,Fortaleza,Aplicativo,1785.38,50,2,0,0
+10291,45,Caucaia,Loja,3063.09,52,3,1,0
+10292,29,Fortaleza,Site,3485.79,66,3,0,0
+10293,47,Caucaia,Site,2688.96,2,4,1,1
+10294,32,Caucaia,Loja,2504.12,4,3,1,0
+10295,53,Fortaleza,Site,1517.39,37,2,2,1
+10296,39,Fortaleza,Aplicativo,3924.23,8,3,1,0
+10297,44,Caucaia,Aplicativo,2948.44,2,5,3,0
+10298,79,Fortaleza,Site,6150.99,32,5,0,0
+10299,51,Maracanaú,Loja,3517.48,4,3,0,0
+10300,44,Caucaia,Loja,5896.34,53,3,0,0
+10301,42,Caucaia,Loja,1937.11,113,3,0,0
+10302,27,Fortaleza,Site,4583.56,24,3,0,0
+10303,55,Juazeiro do Norte,Loja,5553.37,16,4,0,0
+10304,62,Juazeiro do Norte,Site,5603.14,69,4,0,0
+10305,42,Maracanaú,Site,3209.39,13,5,0,0
+10306,63,Fortaleza,Site,2298.75,35,4,0,0
+10307,40,Maracanaú,Site,9326.42,43,5,0,0
+10308,18,Fortaleza,Aplicativo,3364.19,2,5,0,1
+10309,33,Maracanaú,Aplicativo,1948.37,40,3,0,1
+10310,27,Fortaleza,Loja,3339.85,36,2,2,0
+10311,37,Caucaia,Aplicativo,4493.22,16,4,0,0
+10312,49,Juazeiro do Norte,Aplicativo,2542.39,48,5,0,0
+10313,29,Fortaleza,Loja,4708.43,8,4,0,0
+10314,40,Caucaia,Loja,6149.86,34,5,0,0
+10315,44,Fortaleza,Loja,3676.64,7,3,1,0
+10316,31,Juazeiro do Norte,Loja,6557.19,28,5,0,0
+10317,29,Juazeiro do Norte,Site,3537.23,23,3,0,0
+10318,42,Fortaleza,Site,2917.42,13,3,0,0
+10319,52,Maracanaú,Loja,8987.5,23,3,1,0
+10320,33,Fortaleza,Loja,5333.21,50,3,1,0
+10321,31,Caucaia,Loja,4012.05,6,2,1,0
+10322,39,Maracanaú,Site,1411.55,2,3,1,0
+10323,45,Maracanaú,Site,1775.06,4,1,2,1
+10324,34,Juazeiro do Norte,Loja,1516.67,48,5,1,0
+10325,37,Caucaia,Site,3691.88,39,4,1,0
+10326,38,Fortaleza,Loja,3716.92,11,3,0,1
+10327,27,Caucaia,Site,4738.61,27,3,0,0
+10328,39,Fortaleza,Loja,6656.4,29,5,0,0
+10329,34,Juazeiro do Norte,Site,1637.72,18,3,1,0
+10330,62,Sobral,Loja,1807.3,107,5,0,0
+10331,34,Fortaleza,Site,2286.85,3,5,0,0
+10332,47,Caucaia,Aplicativo,4849.08,3,4,0,1
+10333,46,Fortaleza,Loja,4424.14,17,4,0,0
+10334,26,Caucaia,Site,2137.25,15,4,0,0
+10335,25,Juazeiro do Norte,Loja,2569.45,12,4,0,0
+10336,35,Sobral,Loja,4648.32,32,5,0,0
+10337,50,Caucaia,Loja,3918.43,112,3,2,0
+10338,34,Juazeiro do Norte,Site,6583.77,1,5,0,1
+10339,32,Caucaia,Aplicativo,2418.21,10,5,1,0
+10340,18,Sobral,Loja,3499.4,12,4,2,0
+10341,36,Juazeiro do Norte,Loja,2192.25,7,5,1,0
+10342,45,Fortaleza,Loja,7083.44,4,5,0,0
+10343,47,Maracanaú,Loja,6616.11,9,3,0,1
+10344,47,Caucaia,Aplicativo,4927.43,84,3,1,0
+10345,37,Juazeiro do Norte,Site,6438.55,3,2,1,1
+10346,38,Juazeiro do Norte,Site,8037.31,22,3,0,0
+10347,52,Juazeiro do Norte,Site,8392.31,36,3,1,0
+10348,39,Fortaleza,Site,9596.16,12,4,0,0
+10349,18,Fortaleza,Site,2562.87,11,5,0,0
+10350,54,Maracanaú,Aplicativo,2454.65,27,4,1,0
+10351,27,Fortaleza,Aplicativo,7689.16,16,4,0,0
+10352,59,Sobral,Site,3018.25,30,3,0,0
+10353,63,Fortaleza,Site,1448.38,17,5,0,0
+10354,51,Fortaleza,Loja,2972.13,35,2,1,1
+10355,53,Sobral,Aplicativo,6671.01,14,4,0,0
+10356,65,Juazeiro do Norte,Loja,2957.3,36,4,0,1
+10357,27,Fortaleza,Site,5800.91,3,4,0,0
+10358,44,Juazeiro do Norte,Aplicativo,4513.82,7,4,0,1
+10359,44,Caucaia,Loja,1828.02,19,3,1,0
+10360,28,Juazeiro do Norte,Loja,4893.72,23,3,2,1
+10361,67,Fortaleza,Loja,3843.02,13,5,0,0
+10362,33,Fortaleza,Aplicativo,2829.1,12,5,1,1
+10363,31,Fortaleza,Loja,1744.3,19,4,2,0
+10364,44,Maracanaú,Loja,9195.26,10,5,0,0
+10365,54,Fortaleza,Loja,2317.84,50,4,0,0
+10366,33,Fortaleza,Aplicativo,1249.32,35,2,2,0
+10367,33,Sobral,Site,6039.64,9,3,0,1
+10368,48,Fortaleza,Site,2991.74,23,4,0,0
+10369,22,Fortaleza,Site,7324.25,21,1,2,0
+10370,31,Fortaleza,Site,3608.41,31,4,1,0
+10371,30,Fortaleza,Aplicativo,3790.55,4,4,0,0
+10372,35,Fortaleza,Loja,5273.05,4,4,3,0
+10373,39,Juazeiro do Norte,Aplicativo,4074.38,25,3,0,0
+10374,65,Fortaleza,Loja,4065.13,14,3,3,0
+10375,53,Fortaleza,Loja,6922.86,18,3,2,0
+10376,41,Fortaleza,Aplicativo,2327.43,29,4,0,0
+10377,38,Caucaia,Loja,5186.76,9,3,0,1
+10378,52,Fortaleza,Loja,4476.4,20,2,1,0
+10379,47,Fortaleza,Loja,1584.61,3,5,0,1
+10380,53,Maracanaú,Aplicativo,7029.52,12,4,0,0
+10381,59,Caucaia,Aplicativo,5833.2,12,4,0,1
+10382,28,Juazeiro do Norte,Site,8898.97,13,3,0,1
+10383,18,Fortaleza,Aplicativo,3011.71,49,5,0,0
+10384,41,Maracanaú,Aplicativo,2092.97,1,4,0,0
+10385,42,Fortaleza,Loja,20655.31,69,4,0,0
+10386,45,Caucaia,Site,2188.82,34,2,5,0
+10387,33,Sobral,Site,2475.65,11,2,2,1
+10388,38,Fortaleza,Aplicativo,5189.45,10,5,0,0
+10389,48,Juazeiro do Norte,Site,3017.16,23,4,1,0
+10390,49,Caucaia,Loja,4799.5,11,4,2,0
+10391,58,Fortaleza,Site,1847.49,34,5,0,1
+10392,18,Caucaia,Site,1505.27,1,3,1,0
+10393,20,Fortaleza,Loja,2832.73,1,4,0,0
+10394,60,Maracanaú,Loja,5542.15,32,2,1,0
+10395,49,Fortaleza,Loja,3758.84,4,4,0,0
+10396,51,Juazeiro do Norte,Aplicativo,7381.79,10,4,0,0
+10397,37,Sobral,Loja,3313.11,30,5,0,0
+10398,35,Sobral,Loja,4244.64,120,3,1,0
+10399,44,Caucaia,Site,2324.32,18,5,0,0
+10400,29,Juazeiro do Norte,Site,1715.27,9,1,2,1
+10401,21,Fortaleza,Loja,1965.13,14,5,0,0
+10402,27,Fortaleza,Loja,2473.3,33,2,0,0
+10403,43,Fortaleza,Aplicativo,11259.32,3,5,0,0
+10404,49,Maracanaú,Loja,1888.13,5,5,1,0
+10405,62,Fortaleza,Aplicativo,2357.97,32,3,1,0
+10406,46,Fortaleza,Loja,8123.85,12,3,1,0
+10407,47,Caucaia,Loja,2654.72,16,4,0,0
+10408,63,Fortaleza,Loja,5288.29,58,5,1,0
+10409,31,Fortaleza,Loja,1094.52,20,3,2,0
+10410,29,Caucaia,Site,2243.92,7,4,0,0
+10411,34,Maracanaú,Site,5068.19,29,4,1,0
+10412,40,Fortaleza,Loja,1504.39,6,4,0,0
+10413,67,Maracanaú,Loja,4220.43,27,4,0,0
+10414,36,Fortaleza,Site,3897.73,24,4,1,0
+10415,58,Sobral,Aplicativo,2807.17,9,5,0,0
+10416,35,Caucaia,Loja,3287.69,70,4,0,0
+10417,47,Maracanaú,Site,5630.71,107,4,1,0
+10418,50,Fortaleza,Site,3713.49,17,4,0,1
+10419,48,Caucaia,Loja,6560.5,2,4,1,1
+10420,51,Fortaleza,Loja,5867.07,56,3,0,0
+10421,32,Maracanaú,Site,8896.93,4,4,1,0
+10422,60,Fortaleza,Aplicativo,3026.52,11,3,0,0
+10423,54,Maracanaú,Site,4191.51,40,4,0,0
+10424,32,Juazeiro do Norte,Site,2138.97,8,4,0,0
+10425,48,Fortaleza,Loja,5365.83,36,4,0,0
+10426,27,Fortaleza,Loja,2582.81,3,4,0,0
+10427,42,Maracanaú,Site,5356.98,1,4,0,0
+10428,26,Fortaleza,Loja,3275.82,7,4,0,0
+10429,50,Fortaleza,Loja,3475.08,16,2,3,0
+10430,80,Fortaleza,Loja,4330.13,16,3,0,0
+10431,60,Fortaleza,Site,2538.85,13,4,0,0
+10432,51,Sobral,Loja,2642.62,12,4,0,0
+10433,29,Sobral,Aplicativo,2709.67,89,3,0,0
+10434,46,Caucaia,Loja,2832.85,5,3,0,0
+10435,56,Fortaleza,Loja,5363.92,48,4,0,0
+10436,40,Juazeiro do Norte,Loja,3077.43,8,3,0,0
+10437,43,Fortaleza,Loja,2777.69,64,4,0,1
+10438,19,Fortaleza,Loja,5973.89,60,5,0,0
+10439,30,Sobral,Loja,5558.9,14,3,0,0
+10440,18,Fortaleza,Loja,3487.06,9,2,0,0
+10441,66,Fortaleza,Site,14701.45,8,5,1,0
+10442,47,Juazeiro do Norte,Site,2137.75,7,4,0,0
+10443,50,Fortaleza,Loja,9184.21,120,5,0,0
+10444,38,Fortaleza,Aplicativo,4377.12,35,2,1,1
+10445,22,Sobral,Site,6593.68,4,5,1,0
+10446,43,Fortaleza,Site,3217.28,45,4,0,0
+10447,33,Fortaleza,Site,7207.22,41,3,1,0
+10448,28,Fortaleza,Loja,2207.77,15,4,0,0
+10449,42,Fortaleza,Site,5881.31,43,5,0,0
+10450,42,Caucaia,Site,4375.98,14,5,1,0
+10451,39,Juazeiro do Norte,Aplicativo,6225.98,42,4,0,0
+10452,31,Fortaleza,Site,2908.8,10,3,1,0
+10453,28,Fortaleza,Aplicativo,4786.79,93,2,0,0
+10454,41,Juazeiro do Norte,Site,2468.17,13,2,3,1
+10455,57,Juazeiro do Norte,Site,3117.44,6,3,1,0
+10456,20,Fortaleza,Loja,3313.1,14,5,1,0
+10457,32,Maracanaú,Aplicativo,2721.85,4,4,3,0
+10458,39,Juazeiro do Norte,Aplicativo,2899.54,46,5,0,0
+10459,39,Caucaia,Loja,1939.29,17,3,0,0
+10460,33,Juazeiro do Norte,Loja,3544.84,52,3,1,1
+10461,66,Juazeiro do Norte,Loja,8420.11,33,4,1,0
+10462,46,Juazeiro do Norte,Loja,18069.73,5,4,1,0
+10463,28,Juazeiro do Norte,Loja,2398.31,6,5,0,0
+10464,18,Maracanaú,Loja,2506.08,24,4,1,1
+10465,39,Fortaleza,Loja,4568.14,8,4,0,0
+10466,60,Fortaleza,Site,5003.2,44,3,2,0
+10467,44,Caucaia,Loja,1870.11,8,4,0,0
+10468,18,Caucaia,Site,1072.62,11,5,1,0
+10469,23,Fortaleza,Aplicativo,4386.51,62,4,0,0
+10470,43,Maracanaú,Loja,7924.61,22,3,2,0
+10471,55,Juazeiro do Norte,Loja,8306.98,10,2,0,0
+10472,43,Fortaleza,Site,3789.26,6,3,0,0
+10473,43,Juazeiro do Norte,Loja,8173.53,14,4,1,1
+10474,55,Caucaia,Site,3469.45,41,3,0,0
+10475,57,Juazeiro do Norte,Site,1767.81,60,3,0,1
+10476,32,Caucaia,Loja,3538.34,26,3,0,0
+10477,47,Sobral,Site,6724.22,2,5,2,0
+10478,29,Fortaleza,Site,4090.84,26,3,2,1
+10479,27,Fortaleza,Site,2790.46,107,3,0,0
+10480,49,Fortaleza,Aplicativo,3923.79,63,5,0,0
+10481,22,Maracanaú,Loja,4582.6,63,5,0,0
+10482,43,Fortaleza,Aplicativo,4111.3,26,3,0,0
+10483,45,Caucaia,Site,4500.83,83,4,0,0
+10484,52,Caucaia,Loja,4689.53,1,5,1,1
+10485,26,Juazeiro do Norte,Aplicativo,6854.49,14,5,1,0
+10486,46,Fortaleza,Site,4099.19,7,3,1,0
+10487,39,Fortaleza,Loja,3506.47,9,3,0,0
+10488,60,Fortaleza,Aplicativo,4642.67,38,4,0,0
+10489,31,Fortaleza,Site,5275.97,13,3,0,1
+10490,27,Maracanaú,Loja,1463.89,2,3,2,1
+10491,48,Sobral,Site,7161.3,74,4,0,0
+10492,30,Caucaia,Site,9689.22,64,2,4,0
+10493,24,Fortaleza,Site,3868.41,4,4,0,0
+10494,53,Fortaleza,Aplicativo,5346.15,19,4,0,0
+10495,47,Fortaleza,Aplicativo,2542.09,12,4,1,0
+10496,18,Caucaia,Loja,5523.0,25,5,0,1
+10497,29,Fortaleza,Site,2391.0,21,3,1,0
+10498,27,Fortaleza,Loja,4214.31,2,4,1,0
+10499,49,Fortaleza,Loja,5236.89,7,2,0,1
+10500,60,Caucaia,Loja,2477.0,20,1,1,0
+10501,68,Maracanaú,Loja,2076.39,11,3,0,1
+10502,50,Fortaleza,Aplicativo,3157.27,2,4,0,1
+10503,27,Fortaleza,Site,2799.39,21,4,3,1
+10504,26,Fortaleza,Loja,3195.36,1,3,1,0
+10505,29,Caucaia,Site,2085.5,7,4,0,0
+10506,47,Fortaleza,Site,6922.48,66,4,0,0
+10507,57,Maracanaú,Aplicativo,3288.67,19,4,1,0
+10508,18,Fortaleza,Loja,4863.17,43,3,0,0
+10509,49,Fortaleza,Loja,1560.3,8,2,1,1
+10510,53,Caucaia,Loja,2762.32,46,4,0,0
+10511,45,Fortaleza,Loja,9171.28,4,2,2,0
+10512,82,Juazeiro do Norte,Loja,2355.08,25,5,3,1
+10513,48,Fortaleza,Loja,4460.45,11,3,0,1
+10514,41,Fortaleza,Loja,12033.72,18,3,2,1
+10515,49,Caucaia,Loja,3809.79,12,5,0,0
+10516,34,Fortaleza,Loja,8724.11,10,3,0,0
+10517,27,Fortaleza,Site,2329.92,28,3,1,0
+10518,46,Fortaleza,Site,2931.28,3,4,0,0
+10519,56,Fortaleza,Loja,3688.78,62,5,0,0
+10520,38,Fortaleza,Loja,2831.76,13,4,0,0
+10521,53,Fortaleza,Site,4601.86,13,4,0,0
+10522,36,Maracanaú,Aplicativo,1435.57,27,4,0,0
+10523,62,Juazeiro do Norte,Loja,2126.74,16,5,0,0
+10524,44,Fortaleza,Site,7824.22,91,2,1,0
+10525,48,Fortaleza,Aplicativo,4068.71,1,4,1,1
+10526,51,Fortaleza,Site,4979.1,14,5,0,0
+10527,23,Fortaleza,Aplicativo,9602.08,44,4,0,0
+10528,39,Juazeiro do Norte,Aplicativo,1458.06,9,5,1,0
+10529,65,Fortaleza,Loja,737.32,19,3,1,1
+10530,41,Sobral,Aplicativo,10076.8,34,3,0,1
+10531,59,Caucaia,Loja,1790.39,120,4,1,0
+10532,52,Fortaleza,Site,3971.77,17,4,0,1
+10533,18,Fortaleza,Loja,1552.35,14,3,1,1
+10534,50,Fortaleza,Loja,930.31,33,5,0,0
+10535,27,Caucaia,Loja,3631.76,6,3,1,0
+10536,44,Fortaleza,Aplicativo,4891.2,18,4,0,0
+10537,36,Juazeiro do Norte,Loja,2404.26,40,4,0,0
+10538,41,Caucaia,Loja,935.67,10,5,0,0
+10539,40,Fortaleza,Site,4473.28,57,4,1,0
+10540,44,Fortaleza,Aplicativo,10731.43,41,3,0,0
+10541,35,Fortaleza,Loja,1458.03,30,5,0,0
+10542,23,Fortaleza,Site,5744.45,6,2,1,1
+10543,28,Fortaleza,Site,4393.39,80,3,3,0
+10544,53,Sobral,Aplicativo,1363.45,12,3,0,0
+10545,63,Sobral,Loja,6574.0,6,5,1,0
+10546,44,Fortaleza,Site,4175.37,27,4,1,0
+10547,52,Sobral,Loja,3491.58,61,4,1,0
+10548,54,Fortaleza,Aplicativo,7618.44,15,5,2,0
+10549,23,Fortaleza,Site,3843.56,1,4,1,0
+10550,18,Fortaleza,Loja,7632.59,21,2,1,0
+10551,40,Fortaleza,Aplicativo,15961.38,11,3,1,1
+10552,18,Maracanaú,Aplicativo,4259.2,35,2,0,0
+10553,37,Sobral,Loja,4825.89,61,4,0,0
+10554,22,Juazeiro do Norte,Loja,2769.85,14,4,0,1
+10555,33,Maracanaú,Loja,8837.01,9,4,1,0
+10556,31,Fortaleza,Loja,1935.74,18,4,1,0
+10557,48,Juazeiro do Norte,Loja,2874.39,1,4,0,0
+10558,33,Maracanaú,Aplicativo,3696.91,43,5,1,0
+10559,26,Maracanaú,Loja,3461.62,10,4,0,1
+10560,42,Fortaleza,Site,2585.4,1,3,0,0
+10561,80,Fortaleza,Site,6200.93,54,3,1,1
+10562,47,Caucaia,Aplicativo,3226.48,9,3,0,0
+10563,18,Sobral,Aplicativo,1171.74,40,4,0,0
+10564,42,Fortaleza,Site,7245.5,54,2,2,0
+10565,74,Fortaleza,Loja,9915.27,2,5,0,0
+10566,43,Fortaleza,Loja,2815.67,1,2,3,1
+10567,58,Fortaleza,Site,8077.16,36,4,0,0
+10568,55,Juazeiro do Norte,Loja,2854.28,10,5,0,0
+10569,56,Juazeiro do Norte,Loja,2215.76,14,4,1,0
+10570,55,Fortaleza,Loja,2305.22,2,4,0,0
+10571,45,Caucaia,Site,9418.98,39,4,0,0
+10572,39,Fortaleza,Loja,8120.71,37,5,0,0
+10573,37,Caucaia,Site,5610.42,25,4,0,0
+10574,43,Caucaia,Loja,2194.17,18,2,4,1
+10575,47,Fortaleza,Loja,5941.78,29,4,0,1
+10576,24,Juazeiro do Norte,Site,2106.23,13,3,0,0
+10577,37,Fortaleza,Site,5398.91,2,5,0,0
+10578,40,Fortaleza,Aplicativo,2835.4,7,5,0,0
+10579,42,Fortaleza,Site,2798.25,35,5,2,0
+10580,37,Fortaleza,Aplicativo,2871.04,1,4,2,0
+10581,51,Fortaleza,Site,1223.91,54,4,0,0
+10582,40,Fortaleza,Loja,1457.4,10,3,0,0
+10583,36,Juazeiro do Norte,Site,3524.35,76,4,1,0
+10584,25,Maracanaú,Site,2119.54,2,4,0,0
+10585,31,Fortaleza,Site,6016.02,15,4,0,0
+10586,44,Maracanaú,Loja,7303.42,6,5,0,0
+10587,43,Sobral,Site,1623.16,3,4,0,0
+10588,18,Fortaleza,Aplicativo,1670.38,31,2,0,0
+10589,53,Maracanaú,Loja,3485.99,13,3,0,0
+10590,32,Caucaia,Site,11151.54,18,4,2,1
+10591,29,Maracanaú,Loja,2478.87,49,4,0,0
+10592,55,Fortaleza,Loja,5021.95,23,3,0,0
+10593,56,Maracanaú,Aplicativo,1537.18,65,5,1,0
+10594,32,Fortaleza,Loja,2310.74,34,3,0,0
+10595,36,Maracanaú,Loja,4961.43,3,5,0,0
+10596,25,Maracanaú,Loja,3323.27,22,5,0,0
+10597,52,Fortaleza,Site,4993.27,81,3,1,1
+10598,53,Fortaleza,Site,4058.33,48,4,0,1
+10599,35,Caucaia,Site,3758.53,15,5,0,0
+10600,59,Juazeiro do Norte,Loja,3712.63,3,4,0,1
+10601,53,Fortaleza,Loja,8042.88,40,4,0,0
+10602,39,Fortaleza,Loja,3647.18,15,3,1,1
+10603,50,Fortaleza,Aplicativo,6066.38,17,3,0,1
+10604,19,Fortaleza,Loja,3261.29,40,4,0,0
+10605,38,Fortaleza,Loja,3968.06,3,2,3,1
+10606,44,Fortaleza,Site,2089.62,13,3,1,0
+10607,41,Juazeiro do Norte,Site,1188.18,7,4,0,0
+10608,68,Fortaleza,Site,2979.73,55,4,0,0
+10609,45,Maracanaú,Aplicativo,3966.24,22,5,0,1
+10610,46,Fortaleza,Loja,2887.79,13,5,0,0
+10611,24,Juazeiro do Norte,Aplicativo,5057.77,47,2,1,0
+10612,39,Sobral,Loja,2415.68,66,3,0,0
+10613,31,Fortaleza,Loja,1741.0,3,4,1,0
+10614,72,Juazeiro do Norte,Site,1664.02,15,3,1,0
+10615,36,Fortaleza,Site,5362.67,43,4,0,1
+10616,43,Fortaleza,Loja,2369.85,22,3,0,0
+10617,57,Caucaia,Aplicativo,3746.06,17,3,0,0
+10618,50,Sobral,Loja,1712.62,4,5,1,0
+10619,23,Juazeiro do Norte,Site,2307.29,31,3,0,0
+10620,49,Fortaleza,Loja,3664.88,44,4,0,0
+10621,50,Juazeiro do Norte,Loja,6700.59,27,5,1,0
+10622,39,Fortaleza,Loja,2053.94,29,4,1,0
+10623,47,Sobral,Site,1660.61,11,5,0,1
+10624,42,Caucaia,Loja,3658.42,54,5,0,0
+10625,23,Caucaia,Site,4003.61,7,4,0,0
+10626,34,Fortaleza,Site,2895.5,8,5,1,1
+10627,41,Fortaleza,Site,7181.96,16,3,0,0
+10628,33,Fortaleza,Loja,1426.41,14,1,1,1
+10629,48,Juazeiro do Norte,Loja,2332.29,36,4,1,0
+10630,54,Fortaleza,Loja,3668.03,1,4,1,0
+10631,45,Fortaleza,Aplicativo,2263.28,53,3,2,0
+10632,36,Fortaleza,Loja,4406.92,58,2,0,0
+10633,59,Caucaia,Site,3672.45,4,3,0,1
+10634,43,Sobral,Loja,3192.8,50,2,0,1
+10635,46,Maracanaú,Loja,13790.9,22,4,0,0
+10636,31,Fortaleza,Loja,2122.2,10,3,1,0
+10637,38,Fortaleza,Site,3168.89,28,5,0,0
+10638,54,Sobral,Loja,4792.05,4,5,0,0
+10639,51,Juazeiro do Norte,Aplicativo,2420.38,53,4,0,0
+10640,39,Caucaia,Aplicativo,3944.45,6,4,1,0
+10641,41,Fortaleza,Loja,5858.32,25,5,0,0
+10642,44,Maracanaú,Aplicativo,4124.37,1,5,0,1
+10643,29,Fortaleza,Loja,5508.94,42,2,2,0
+10644,39,Fortaleza,Loja,2978.85,3,4,0,0
+10645,34,Maracanaú,Site,3171.66,64,4,0,0
+10646,23,Caucaia,Loja,10547.66,28,4,2,0
+10647,43,Fortaleza,Site,4754.15,49,5,0,0
+10648,39,Fortaleza,Site,6236.61,18,3,0,1
+10649,22,Maracanaú,Aplicativo,2559.38,16,2,0,0
+10650,31,Juazeiro do Norte,Loja,3251.18,33,5,0,0
+10651,40,Caucaia,Aplicativo,6958.01,40,3,0,0
+10652,18,Fortaleza,Aplicativo,3859.24,49,3,0,1
+10653,43,Fortaleza,Site,1852.47,19,4,1,0
+10654,44,Juazeiro do Norte,Site,2237.66,37,2,2,1
+10655,49,Juazeiro do Norte,Site,3537.15,5,4,0,0
+10656,33,Maracanaú,Loja,8707.03,61,3,0,1
+10657,23,Sobral,Loja,4927.73,39,3,1,1
+10658,49,Fortaleza,Loja,2415.88,4,3,0,0
+10659,23,Fortaleza,Loja,3642.15,26,3,0,0
+10660,48,Sobral,Loja,3812.59,2,5,0,0
+10661,32,Fortaleza,Loja,1466.29,3,4,1,0
+10662,28,Fortaleza,Site,3616.19,37,4,0,0
+10663,45,Caucaia,Loja,3038.35,4,3,2,1
+10664,56,Fortaleza,Site,3391.48,28,2,2,0
+10665,39,Juazeiro do Norte,Loja,2252.53,4,1,4,0
+10666,38,Juazeiro do Norte,Loja,4530.58,19,3,0,1
+10667,19,Maracanaú,Loja,2937.42,4,3,1,0
+10668,52,Juazeiro do Norte,Aplicativo,2410.09,2,4,1,0
+10669,42,Fortaleza,Site,10221.33,45,5,2,0
+10670,37,Maracanaú,Aplicativo,3002.16,38,4,0,0
+10671,58,Sobral,Loja,1740.42,12,4,1,1
+10672,21,Juazeiro do Norte,Loja,7220.02,37,3,0,1
+10673,34,Sobral,Site,8020.35,30,4,0,1
+10674,41,Caucaia,Loja,2169.27,7,4,2,1
+10675,37,Juazeiro do Norte,Loja,2905.76,7,3,1,1
+10676,18,Juazeiro do Norte,Loja,3340.47,44,4,1,0
+10677,46,Caucaia,Loja,2952.4,34,4,1,1
+10678,41,Fortaleza,Loja,1719.06,8,3,1,0
+10679,54,Maracanaú,Aplicativo,2032.27,120,3,0,0
+10680,68,Fortaleza,Site,11930.88,12,5,0,0
+10681,39,Fortaleza,Aplicativo,2629.49,6,4,1,0
+10682,46,Maracanaú,Site,2743.0,42,3,1,0
+10683,44,Fortaleza,Loja,5622.03,33,4,0,0
+10684,43,Juazeiro do Norte,Aplicativo,2819.77,10,4,0,0
+10685,39,Juazeiro do Norte,Site,2538.95,7,3,1,0
+10686,46,Fortaleza,Aplicativo,2062.86,66,4,1,0
+10687,56,Fortaleza,Site,4914.94,77,5,2,0
+10688,30,Fortaleza,Loja,4101.55,16,3,0,0
+10689,66,Fortaleza,Aplicativo,6788.74,47,4,0,0
+10690,48,Caucaia,Loja,2898.54,58,2,1,1
+10691,45,Juazeiro do Norte,Loja,7500.88,50,4,2,1
+10692,18,Fortaleza,Loja,3984.46,26,4,2,0
+10693,41,Fortaleza,Loja,2737.73,7,5,1,0
+10694,28,Fortaleza,Site,4714.35,1,4,1,1
+10695,48,Maracanaú,Site,4438.15,3,3,1,0
+10696,53,Fortaleza,Aplicativo,4268.0,21,4,0,1
+10697,56,Sobral,Aplicativo,2422.22,102,4,1,0
+10698,39,Maracanaú,Site,3470.97,19,3,0,0
+10699,40,Fortaleza,Aplicativo,3293.65,8,4,1,0
+10700,47,Fortaleza,Aplicativo,5487.49,17,5,0,0
+10701,18,Fortaleza,Site,7435.41,54,4,0,0
+10702,35,Sobral,Loja,5797.81,2,2,2,1
+10703,34,Caucaia,Loja,5535.37,6,3,0,0
+10704,48,Juazeiro do Norte,Loja,6738.53,33,4,0,0
+10705,35,Caucaia,Site,7233.59,5,4,2,0
+10706,51,Fortaleza,Aplicativo,2965.83,9,5,0,0
+10707,38,Fortaleza,Site,1935.37,18,3,1,0
+10708,52,Fortaleza,Site,4013.39,39,5,1,0
+10709,70,Caucaia,Aplicativo,8430.04,38,3,0,0
+10710,61,Juazeiro do Norte,Site,1844.55,5,4,0,0
+10711,53,Maracanaú,Loja,2170.81,10,5,0,1
+10712,56,Juazeiro do Norte,Aplicativo,3804.06,5,2,2,1
+10713,36,Fortaleza,Site,2712.02,37,3,2,1
+10714,31,Fortaleza,Aplicativo,6351.92,68,4,0,0
+10715,30,Caucaia,Aplicativo,3841.83,21,5,0,0
+10716,44,Fortaleza,Loja,5847.42,1,3,0,0
+10717,60,Caucaia,Aplicativo,4339.78,11,4,1,0
+10718,32,Juazeiro do Norte,Site,4602.46,7,3,0,0
+10719,47,Sobral,Loja,1926.76,7,4,0,0
+10720,25,Maracanaú,Site,2581.4,13,5,0,0
+10721,25,Maracanaú,Loja,1250.25,45,3,1,0
+10722,52,Fortaleza,Loja,2410.84,35,3,0,0
+10723,32,Fortaleza,Site,2725.31,43,5,0,0
+10724,32,Sobral,Site,4447.51,19,4,1,0
+10725,67,Fortaleza,Loja,1956.08,42,5,1,0
+10726,42,Fortaleza,Loja,9786.53,16,5,0,1
+10727,40,Fortaleza,Site,7207.18,2,4,1,1
+10728,38,Caucaia,Site,2106.29,11,5,0,0
+10729,46,Caucaia,Loja,1340.56,27,5,1,0
+10730,32,Fortaleza,Loja,1528.04,18,3,0,0
+10731,42,Fortaleza,Site,4366.43,104,5,0,0
+10732,55,Caucaia,Aplicativo,1868.04,12,3,0,0
+10733,37,Fortaleza,Site,3143.02,37,5,0,0
+10734,18,Sobral,Site,5024.05,20,4,1,0
+10735,32,Sobral,Loja,4574.94,4,2,3,0
+10736,51,Fortaleza,Loja,5528.07,59,4,0,0
+10737,56,Caucaia,Loja,1817.7,25,3,0,0
+10738,46,Fortaleza,Loja,5303.14,35,5,0,0
+10739,60,Fortaleza,Site,5400.34,4,4,1,0
+10740,27,Fortaleza,Site,6226.74,30,4,0,0
+10741,58,Fortaleza,Site,5820.18,26,4,1,0
+10742,44,Fortaleza,Site,1833.91,6,3,0,0
+10743,50,Fortaleza,Loja,965.75,5,1,2,1
+10744,18,Fortaleza,Loja,4522.5,2,3,0,0
+10745,53,Fortaleza,Aplicativo,8903.33,13,3,0,0
+10746,44,Fortaleza,Aplicativo,2422.33,28,5,2,1
+10747,66,Caucaia,Loja,2408.16,2,2,2,0
+10748,43,Juazeiro do Norte,Loja,4074.16,101,5,0,0
+10749,28,Juazeiro do Norte,Site,6713.51,69,4,0,1
+10750,31,Juazeiro do Norte,Loja,5546.33,15,4,0,1
+10751,46,Sobral,Loja,1933.76,30,4,1,1
+10752,45,Fortaleza,Aplicativo,2918.13,3,4,1,0
+10753,33,Juazeiro do Norte,Loja,2719.54,9,3,0,0
+10754,27,Fortaleza,Site,5083.21,72,5,0,0
+10755,61,Juazeiro do Norte,Loja,5619.17,4,3,2,1
+10756,38,Juazeiro do Norte,Aplicativo,2284.09,48,4,0,0
+10757,40,Fortaleza,Aplicativo,2377.45,44,4,0,0
+10758,34,Caucaia,Site,4349.09,22,4,1,0
+10759,59,Juazeiro do Norte,Aplicativo,3293.82,17,5,0,0
+10760,56,Maracanaú,Aplicativo,2432.99,58,4,0,0
+10761,28,Caucaia,Site,2897.55,26,2,2,0
+10762,40,Fortaleza,Site,5177.37,4,2,2,1
+10763,29,Maracanaú,Aplicativo,3061.96,35,3,0,1
+10764,65,Fortaleza,Site,3478.37,1,5,0,0
+10765,47,Juazeiro do Norte,Site,2427.86,7,5,0,0
+10766,37,Fortaleza,Site,5156.61,9,3,1,1
+10767,37,Fortaleza,Site,2796.09,1,4,0,0
+10768,48,Juazeiro do Norte,Loja,4298.2,20,3,1,0
+10769,38,Maracanaú,Loja,4084.01,1,4,0,0
+10770,61,Fortaleza,Loja,3004.32,22,4,0,0
+10771,29,Fortaleza,Loja,2350.13,9,3,0,0
+10772,25,Fortaleza,Loja,3565.93,54,4,0,1
+10773,59,Fortaleza,Site,3142.14,16,4,1,0
+10774,35,Fortaleza,Site,6496.27,3,5,0,0
+10775,59,Fortaleza,Aplicativo,2335.1,6,5,0,0
+10776,52,Maracanaú,Site,5647.03,21,5,0,0
+10777,23,Fortaleza,Loja,7238.08,38,3,0,0
+10778,33,Juazeiro do Norte,Site,5352.73,91,1,3,0
+10779,42,Fortaleza,Loja,5617.53,9,4,0,0
+10780,38,Fortaleza,Loja,3250.65,2,3,0,0
+10781,45,Juazeiro do Norte,Loja,4796.49,13,4,0,0
+10782,33,Sobral,Aplicativo,4822.07,55,3,0,0
+10783,40,Caucaia,Site,1548.14,18,3,1,0
+10784,54,Fortaleza,Loja,3142.87,18,4,0,0
+10785,58,Juazeiro do Norte,Aplicativo,1935.92,11,5,0,0
+10786,31,Fortaleza,Loja,1352.2,61,4,0,1
+10787,38,Caucaia,Loja,3724.13,33,4,1,0
+10788,39,Fortaleza,Site,4803.56,42,3,0,0
+10789,23,Sobral,Site,2621.2,54,3,0,0
+10790,53,Fortaleza,Loja,5025.24,38,4,1,0
+10791,48,Sobral,Site,5180.71,14,3,0,0
+10792,48,Fortaleza,Site,3994.75,7,3,0,0
+10793,40,Fortaleza,Aplicativo,2889.4,32,4,0,0
+10794,52,Fortaleza,Site,5496.82,19,4,1,0
+10795,54,Juazeiro do Norte,Loja,10022.17,12,3,0,0
+10796,56,Caucaia,Loja,1232.59,86,5,1,0
+10797,39,Caucaia,Loja,5684.76,24,3,2,0
+10798,46,Fortaleza,Loja,2017.98,19,5,0,0
+10799,36,Juazeiro do Norte,Loja,6068.76,20,4,0,0
+10800,37,Sobral,Loja,6589.5,15,4,0,0
+10801,54,Caucaia,Site,3054.83,3,4,0,0
+10802,42,Maracanaú,Aplicativo,3011.58,5,5,0,0
+10803,39,Fortaleza,Aplicativo,3782.17,25,5,0,0
+10804,49,Sobral,Loja,4085.0,14,2,2,0
+10805,50,Maracanaú,Loja,3423.23,1,5,1,0
+10806,31,Fortaleza,Loja,7157.83,65,3,0,0
+10807,33,Fortaleza,Aplicativo,1615.24,18,4,1,1
+10808,50,Juazeiro do Norte,Site,2902.55,19,4,0,0
+10809,48,Fortaleza,Aplicativo,5474.38,6,3,0,0
+10810,38,Juazeiro do Norte,Aplicativo,3267.57,10,3,1,0
+10811,57,Maracanaú,Loja,3338.22,35,4,1,1
+10812,40,Sobral,Site,3241.72,14,3,1,0
+10813,18,Juazeiro do Norte,Loja,6458.69,7,4,0,0
+10814,31,Sobral,Aplicativo,5607.16,30,2,2,1
+10815,22,Sobral,Site,1845.79,60,4,0,1
+10816,56,Caucaia,Loja,2046.66,10,5,1,0
+10817,48,Juazeiro do Norte,Site,3046.76,14,4,0,1
+10818,43,Fortaleza,Loja,3547.7,9,3,0,0
+10819,18,Fortaleza,Loja,6301.9,36,4,0,1
+10820,22,Fortaleza,Aplicativo,3588.76,43,3,0,1
+10821,39,Sobral,Site,7918.05,2,4,0,0
+10822,18,Fortaleza,Aplicativo,10677.25,3,4,0,0
+10823,53,Juazeiro do Norte,Loja,2374.86,37,3,0,0
+10824,40,Fortaleza,Aplicativo,4206.73,2,4,1,0
+10825,39,Caucaia,Loja,6754.99,26,4,0,0
+10826,40,Fortaleza,Loja,4360.16,43,3,3,1
+10827,29,Fortaleza,Aplicativo,4636.22,3,3,0,0
+10828,27,Fortaleza,Loja,2984.96,6,3,0,0
+10829,18,Maracanaú,Loja,2834.51,57,3,1,0
+10830,41,Fortaleza,Loja,4299.08,5,4,0,0
+10831,46,Sobral,Aplicativo,6645.01,31,3,2,1
+10832,38,Fortaleza,Site,2156.77,12,3,0,0
+10833,37,Fortaleza,Aplicativo,3555.22,16,5,0,0
+10834,29,Fortaleza,Site,10357.79,45,2,1,1
+10835,44,Fortaleza,Aplicativo,3456.57,5,3,0,1
+10836,18,Fortaleza,Aplicativo,4219.97,32,3,0,0
+10837,27,Juazeiro do Norte,Site,5978.61,14,5,0,0
+10838,32,Maracanaú,Aplicativo,5278.82,58,4,2,0
+10839,34,Caucaia,Aplicativo,3534.51,13,4,0,0
+10840,44,Caucaia,Loja,3417.64,20,4,0,0
+10841,38,Fortaleza,Site,8917.63,95,2,0,0
+10842,43,Fortaleza,Loja,2292.9,18,4,0,0
+10843,57,Maracanaú,Loja,1830.92,42,5,0,0
+10844,59,Fortaleza,Loja,7113.06,7,5,0,0
+10845,49,Juazeiro do Norte,Loja,7725.16,38,4,0,0
+10846,57,Sobral,Loja,2271.07,30,4,1,0
+10847,63,Fortaleza,Loja,6273.77,33,5,0,0
+10848,46,Fortaleza,Aplicativo,4730.98,6,4,0,0
+10849,23,Maracanaú,Loja,3649.88,38,5,0,0
+10850,54,Sobral,Loja,4129.39,18,5,0,0
+10851,28,Juazeiro do Norte,Aplicativo,10762.12,30,5,0,0
+10852,65,Maracanaú,Loja,5879.46,25,2,1,0
+10853,63,Fortaleza,Loja,5405.82,66,3,0,0
+10854,34,Fortaleza,Loja,5214.61,23,4,1,0
+10855,27,Fortaleza,Site,2822.89,37,4,2,0
+10856,32,Fortaleza,Site,3291.73,6,2,2,0
+10857,40,Sobral,Loja,3621.22,4,4,1,1
+10858,58,Juazeiro do Norte,Aplicativo,2417.41,53,5,0,0
+10859,25,Caucaia,Loja,5246.94,13,5,1,0
+10860,52,Fortaleza,Site,7386.48,9,5,0,0
+10861,18,Fortaleza,Loja,3723.47,103,4,0,0
+10862,57,Sobral,Site,2500.81,66,4,0,0
+10863,40,Fortaleza,Aplicativo,2541.49,24,4,1,0
+10864,44,Fortaleza,Loja,9439.75,6,3,0,1
+10865,40,Fortaleza,Site,2842.48,1,3,1,0
+10866,53,Caucaia,Site,2004.12,41,4,1,0
+10867,46,Fortaleza,Aplicativo,1731.55,29,5,2,0
+10868,63,Fortaleza,Site,3024.98,21,4,1,1
+10869,18,Juazeiro do Norte,Loja,7655.86,40,4,0,0
+10870,29,Sobral,Loja,7806.59,6,5,0,0
+10871,24,Fortaleza,Loja,5433.05,15,5,0,1
+10872,50,Sobral,Loja,2613.77,2,5,1,0
+10873,19,Fortaleza,Loja,6183.61,2,3,0,1
+10874,73,Juazeiro do Norte,Site,3532.13,2,5,0,0
+10875,42,Maracanaú,Aplicativo,5501.64,22,5,1,0
+10876,57,Fortaleza,Aplicativo,13049.41,4,3,0,0
+10877,28,Fortaleza,Loja,3480.79,31,3,0,1
+10878,44,Fortaleza,Loja,1864.17,8,2,1,1
+10879,49,Fortaleza,Aplicativo,11280.78,6,3,0,0
+10880,32,Juazeiro do Norte,Loja,3619.6,28,4,0,0
+10881,38,Fortaleza,Loja,3582.35,3,4,0,0
+10882,61,Fortaleza,Loja,1607.77,39,3,1,0
+10883,57,Maracanaú,Aplicativo,5983.21,14,4,0,1
+10884,49,Fortaleza,Site,7091.2,7,3,0,0
+10885,67,Caucaia,Site,4575.62,33,4,0,0
+10886,18,Maracanaú,Aplicativo,7267.21,19,4,0,1
+10887,45,Fortaleza,Loja,3204.75,1,4,1,0
+10888,36,Fortaleza,Loja,8382.27,11,5,0,0
+10889,60,Maracanaú,Aplicativo,6117.84,9,4,1,0
+10890,55,Fortaleza,Site,10553.52,1,3,1,0
+10891,56,Fortaleza,Site,1595.0,10,2,0,0
+10892,33,Maracanaú,Loja,2010.64,21,4,0,0
+10893,48,Fortaleza,Aplicativo,6528.72,71,2,5,0
+10894,55,Fortaleza,Aplicativo,4928.54,24,5,0,1
+10895,58,Fortaleza,Site,2420.93,15,5,0,0
+10896,29,Maracanaú,Loja,4229.12,56,5,0,0
+10897,32,Fortaleza,Loja,6701.69,18,5,0,0
+10898,44,Fortaleza,Aplicativo,7533.89,7,5,0,0
+10899,59,Caucaia,Loja,4665.8,26,3,1,0
+10900,49,Fortaleza,Site,4250.62,6,2,0,0
+10901,59,Caucaia,Loja,5232.58,2,2,0,0
+10902,18,Fortaleza,Loja,3937.26,56,4,1,0
+10903,37,Maracanaú,Loja,11565.61,46,4,0,0
+10904,47,Sobral,Site,3195.19,51,4,2,0
+10905,45,Sobral,Site,4077.9,9,4,1,0
+10906,18,Maracanaú,Site,3638.47,6,5,0,0
+10907,55,Fortaleza,Site,9486.65,16,4,1,0
+10908,45,Fortaleza,Loja,3012.47,11,2,2,0
+10909,35,Juazeiro do Norte,Loja,6566.24,3,2,2,1
+10910,57,Fortaleza,Loja,3911.54,4,5,1,0
+10911,19,Sobral,Loja,3142.44,2,4,0,0
+10912,34,Caucaia,Loja,1278.17,6,2,1,1
+10913,52,Maracanaú,Loja,3894.64,10,5,0,0
+10914,46,Caucaia,Aplicativo,10130.25,59,3,0,0
+10915,38,Fortaleza,Loja,2742.66,10,5,0,0
+10916,39,Fortaleza,Loja,803.6,25,3,1,0
+10917,38,Maracanaú,Aplicativo,4716.58,13,5,1,0
+10918,52,Fortaleza,Loja,2069.48,25,4,1,0
+10919,37,Sobral,Loja,1499.67,61,3,1,1
+10920,50,Fortaleza,Loja,2982.31,33,3,0,0
+10921,18,Caucaia,Aplicativo,1898.66,5,5,1,1
+10922,57,Maracanaú,Loja,7042.47,71,4,0,0
+10923,73,Fortaleza,Loja,4430.14,13,3,1,0
+10924,47,Fortaleza,Site,5531.32,39,3,0,1
+10925,40,Caucaia,Site,2772.82,29,3,0,1
+10926,34,Fortaleza,Loja,3701.92,1,4,1,0
+10927,50,Caucaia,Loja,2872.66,11,2,3,1
+10928,33,Fortaleza,Loja,4499.35,14,5,1,0
+10929,30,Fortaleza,Site,1130.53,120,3,1,0
+10930,18,Fortaleza,Site,3773.22,10,3,3,1
+10931,44,Juazeiro do Norte,Site,6769.36,1,2,3,1
+10932,37,Fortaleza,Loja,9780.71,30,4,0,0
+10933,38,Fortaleza,Loja,6054.22,48,3,0,0
+10934,41,Fortaleza,Site,4146.66,83,4,0,0
+10935,32,Fortaleza,Aplicativo,1498.91,38,3,0,0
+10936,43,Juazeiro do Norte,Aplicativo,4159.45,18,4,0,0
+10937,27,Maracanaú,Loja,1298.67,4,4,1,0
+10938,39,Fortaleza,Aplicativo,2332.45,76,4,0,0
+10939,37,Fortaleza,Aplicativo,3402.54,2,3,0,1
+10940,19,Fortaleza,Aplicativo,3281.57,1,3,0,1
+10941,25,Fortaleza,Loja,6206.38,35,4,0,0
+10942,33,Juazeiro do Norte,Loja,3265.51,6,5,0,1
+10943,34,Fortaleza,Site,1903.88,35,5,0,0
+10944,44,Fortaleza,Site,2915.04,6,3,0,1
+10945,36,Fortaleza,Loja,2507.6,20,3,0,1
+10946,40,Fortaleza,Loja,6908.53,13,4,1,1
+10947,36,Sobral,Aplicativo,1693.84,7,5,0,0
+10948,18,Fortaleza,Loja,2903.77,14,4,1,1
+10949,39,Fortaleza,Loja,6290.46,55,3,0,0
+10950,30,Caucaia,Loja,2370.87,3,5,0,0
+10951,39,Maracanaú,Site,4691.0,3,2,1,1
+10952,31,Fortaleza,Loja,3862.53,26,3,0,0
+10953,50,Fortaleza,Site,3149.83,9,3,0,0
+10954,40,Caucaia,Loja,1445.17,1,3,1,1
+10955,50,Caucaia,Loja,3864.33,5,2,1,0
+10956,51,Fortaleza,Loja,2855.7,44,3,0,0
+10957,34,Maracanaú,Loja,4439.45,13,3,1,0
+10958,52,Fortaleza,Loja,1705.61,4,2,1,0
+10959,44,Fortaleza,Site,5072.86,22,2,3,1
+10960,27,Maracanaú,Site,5465.95,14,3,0,0
+10961,39,Caucaia,Loja,8229.32,8,4,1,0
+10962,42,Fortaleza,Loja,2915.89,2,2,0,0
+10963,58,Fortaleza,Aplicativo,2594.22,2,4,0,1
+10964,36,Fortaleza,Site,6258.28,10,4,1,0
+10965,61,Maracanaú,Loja,2140.0,31,4,0,0
+10966,51,Fortaleza,Site,2374.22,1,2,1,0
+10967,18,Juazeiro do Norte,Loja,3213.21,10,3,0,0
+10968,28,Caucaia,Site,2040.21,22,4,0,0
+10969,49,Maracanaú,Loja,8411.68,5,5,1,0
+10970,22,Fortaleza,Aplicativo,6465.88,7,3,1,0
+10971,47,Fortaleza,Loja,1153.74,14,2,3,1
+10972,59,Fortaleza,Loja,1172.88,6,4,1,0
+10973,38,Caucaia,Loja,2670.42,22,5,0,0
+10974,59,Juazeiro do Norte,Site,5027.24,37,4,0,0
+10975,58,Fortaleza,Site,5561.59,1,3,0,0
+10976,40,Fortaleza,Loja,8302.59,21,3,0,0
+10977,41,Fortaleza,Site,4471.73,102,5,2,0
+10978,43,Caucaia,Site,2123.31,72,5,0,0
+10979,47,Fortaleza,Loja,4816.66,23,5,0,0
+10980,21,Fortaleza,Site,2022.17,11,4,0,0
+10981,39,Fortaleza,Site,2413.46,84,4,0,0
+10982,19,Fortaleza,Site,1579.69,51,4,1,0
+10983,37,Fortaleza,Loja,2327.94,8,4,0,0
+10984,38,Fortaleza,Aplicativo,2712.6,16,4,1,1
+10985,18,Fortaleza,Site,2787.87,17,2,2,1
+10986,25,Sobral,Loja,10130.66,24,1,3,1
+10987,36,Sobral,Site,4035.63,1,4,1,1
+10988,69,Caucaia,Site,4634.26,26,4,1,0
+10989,23,Fortaleza,Site,4170.74,44,3,0,0
+10990,43,Sobral,Loja,9145.44,53,4,2,0
+10991,29,Caucaia,Loja,2268.05,11,4,1,0
+10992,36,Fortaleza,Site,5782.47,26,3,0,1
+10993,54,Sobral,Loja,2391.7,40,2,1,1
+10994,45,Fortaleza,Site,3546.49,10,4,0,0
+10995,47,Fortaleza,Aplicativo,5025.5,34,3,0,0
+10996,47,Fortaleza,Loja,1821.4,46,4,1,0
+10997,48,Fortaleza,Loja,3094.54,19,4,0,0
+10998,18,Juazeiro do Norte,Loja,3839.62,6,3,0,0
+10999,46,Fortaleza,Aplicativo,5051.69,13,3,0,0
+11000,40,Fortaleza,Loja,3383.84,6,4,1,0
+11001,46,Fortaleza,Aplicativo,18051.81,10,4,2,0
+11002,52,Maracanaú,Loja,10776.09,12,2,3,1
+11003,46,Fortaleza,Site,1139.97,71,3,0,0
+11004,50,Fortaleza,Loja,4084.06,53,4,1,0
+11005,26,Sobral,Site,5190.92,35,5,0,0
+11006,47,Caucaia,Loja,4619.91,9,5,2,0
+11007,40,Fortaleza,Site,8224.03,17,1,1,1
+11008,40,Fortaleza,Site,793.62,40,5,0,0
+11009,58,Maracanaú,Loja,2119.6,15,4,0,0
+11010,35,Fortaleza,Loja,8940.13,61,3,1,0
+11011,32,Fortaleza,Site,7466.78,26,3,0,1
+11012,24,Fortaleza,Loja,13453.74,24,5,0,0
+11013,37,Fortaleza,Site,9510.68,8,4,0,0
+11014,55,Fortaleza,Loja,1889.27,16,3,0,0
+11015,19,Fortaleza,Site,6762.8,69,3,0,0
+11016,44,Maracanaú,Loja,3276.32,9,3,0,0
+11017,18,Fortaleza,Loja,4293.31,22,3,1,0
+11018,32,Fortaleza,Loja,3947.44,6,3,0,1
+11019,47,Fortaleza,Loja,2961.11,56,2,1,0
+11020,34,Maracanaú,Site,2901.85,6,3,0,0
+11021,25,Fortaleza,Loja,5861.97,38,4,0,0
+11022,36,Maracanaú,Loja,2837.35,56,1,1,1
+11023,54,Fortaleza,Loja,4309.68,26,3,0,0
+11024,60,Fortaleza,Site,4998.21,16,5,0,0
+11025,61,Caucaia,Loja,2854.63,2,4,0,0
+11026,50,Fortaleza,Aplicativo,3271.63,46,5,0,0
+11027,46,Maracanaú,Loja,7208.91,22,5,0,0
+11028,54,Caucaia,Loja,1502.76,38,5,2,0
+11029,26,Maracanaú,Site,2643.97,1,4,0,1
+11030,28,Fortaleza,Loja,1833.19,10,3,0,0
+11031,58,Caucaia,Loja,4312.92,65,4,1,0
+11032,52,Juazeiro do Norte,Loja,16934.7,1,5,0,1
+11033,52,Juazeiro do Norte,Loja,1947.22,19,4,0,0
+11034,44,Juazeiro do Norte,Aplicativo,7515.32,28,3,0,1
+11035,30,Fortaleza,Aplicativo,8359.96,50,4,1,0
+11036,27,Maracanaú,Loja,1181.05,30,5,1,1
+11037,53,Fortaleza,Site,1829.54,6,2,3,1
+11038,55,Fortaleza,Site,3783.35,40,5,0,0
+11039,26,Fortaleza,Site,2223.52,5,3,0,0
+11040,31,Caucaia,Site,4460.34,58,3,1,0
+11041,40,Fortaleza,Loja,8114.62,20,3,1,0
+11042,52,Fortaleza,Site,5639.11,83,4,0,0
+11043,37,Fortaleza,Loja,3435.0,19,4,1,1
+11044,30,Fortaleza,Loja,5229.35,21,4,1,0
+11045,54,Sobral,Loja,4644.78,8,3,0,0
+11046,49,Caucaia,Loja,1906.41,46,3,1,0
+11047,32,Fortaleza,Site,2748.66,2,3,2,0
+11048,32,Fortaleza,Aplicativo,4950.81,10,3,0,1
+11049,55,Juazeiro do Norte,Aplicativo,3686.14,77,2,2,0
+11050,24,Fortaleza,Loja,4570.42,8,4,0,1
+11051,37,Juazeiro do Norte,Loja,6245.06,103,4,0,0
+11052,47,Caucaia,Site,1011.8,6,2,1,0
+11053,43,Caucaia,Site,8646.75,8,2,2,0
+11054,53,Caucaia,Site,1340.46,19,5,0,0
+11055,19,Caucaia,Loja,3852.23,65,4,0,0
+11056,41,Caucaia,Site,4163.88,31,5,0,0
+11057,45,Juazeiro do Norte,Aplicativo,3531.68,13,3,1,1
+11058,45,Caucaia,Loja,4243.95,26,1,0,1
+11059,48,Caucaia,Aplicativo,2808.43,14,2,1,1
+11060,26,Fortaleza,Loja,2560.18,12,4,0,0
+11061,60,Fortaleza,Site,3611.73,3,2,0,0
+11062,47,Fortaleza,Aplicativo,4205.84,26,5,0,0
+11063,48,Fortaleza,Aplicativo,2618.59,27,4,0,0
+11064,34,Sobral,Loja,4555.45,3,4,1,0
+11065,43,Fortaleza,Aplicativo,2373.01,42,4,1,0
+11066,58,Sobral,Loja,2762.16,8,5,0,1
+11067,41,Fortaleza,Loja,3340.26,4,4,0,0
+11068,44,Fortaleza,Loja,4872.36,51,4,0,0
+11069,45,Fortaleza,Site,3210.56,2,2,0,0
+11070,20,Maracanaú,Loja,4722.91,22,3,1,1
+11071,39,Sobral,Loja,9237.96,47,4,0,0
+11072,50,Caucaia,Aplicativo,2927.77,20,4,1,0
+11073,35,Juazeiro do Norte,Loja,7783.78,62,3,1,0
+11074,40,Maracanaú,Aplicativo,1837.71,23,3,1,0
+11075,41,Juazeiro do Norte,Site,5427.64,32,4,2,0
+11076,20,Juazeiro do Norte,Loja,3418.74,3,4,0,0
+11077,51,Juazeiro do Norte,Aplicativo,12124.91,22,3,0,1
+11078,23,Caucaia,Loja,2872.68,28,5,0,0
+11079,46,Fortaleza,Loja,2403.42,8,3,0,0
+11080,39,Caucaia,Aplicativo,6779.96,13,3,0,0
+11081,37,Juazeiro do Norte,Loja,4762.03,4,5,0,0
+11082,42,Fortaleza,Site,3959.16,3,3,0,0
+11083,51,Caucaia,Site,1005.53,65,3,0,0
+11084,52,Fortaleza,Site,4714.85,27,4,0,0
+11085,35,Fortaleza,Loja,3573.95,4,5,2,0
+11086,39,Fortaleza,Loja,3970.92,39,3,0,0
+11087,30,Sobral,Loja,2466.61,28,2,2,0
+11088,22,Maracanaú,Site,7758.05,4,5,0,0
+11089,53,Fortaleza,Site,3751.95,35,4,0,0
+11090,27,Maracanaú,Site,3301.36,56,5,0,0
+11091,31,Juazeiro do Norte,Site,1602.4,14,4,0,1
+11092,46,Fortaleza,Aplicativo,3383.38,63,5,0,0
+11093,23,Maracanaú,Loja,2065.81,7,4,0,0
+11094,47,Juazeiro do Norte,Loja,7991.8,8,2,2,1
+11095,30,Fortaleza,Aplicativo,4316.16,8,4,1,1
+11096,26,Fortaleza,Site,2698.06,13,5,1,0
+11097,33,Caucaia,Site,3403.33,10,5,1,0
+11098,30,Fortaleza,Loja,8353.71,29,5,0,0
+11099,44,Juazeiro do Norte,Site,4061.75,3,4,3,0
+11100,59,Fortaleza,Site,3733.31,15,3,0,0
+11101,50,Fortaleza,Site,10440.58,11,5,0,0
+11102,47,Fortaleza,Site,4610.04,88,3,0,0
+11103,33,Fortaleza,Loja,6183.85,52,4,0,0
+11104,38,Juazeiro do Norte,Loja,3098.18,3,3,0,0
+11105,42,Maracanaú,Site,3048.69,45,4,0,0
+11106,40,Maracanaú,Loja,5978.82,2,4,0,0
+11107,43,Fortaleza,Aplicativo,3661.6,43,5,0,0
+11108,25,Sobral,Site,4578.89,5,5,0,0
+11109,64,Caucaia,Loja,3626.8,94,4,0,0
+11110,23,Fortaleza,Loja,3758.63,2,3,0,0
+11111,39,Juazeiro do Norte,Aplicativo,3492.57,20,2,0,0
+11112,51,Fortaleza,Loja,1823.39,96,4,2,0
+11113,31,Sobral,Aplicativo,7699.8,39,2,1,0
+11114,54,Caucaia,Site,2702.88,66,2,3,0
+11115,22,Fortaleza,Aplicativo,1946.07,46,4,1,0
+11116,31,Fortaleza,Loja,3928.23,73,4,0,0
+11117,18,Fortaleza,Loja,2619.32,14,3,1,0
+11118,54,Fortaleza,Loja,7519.33,2,4,1,1
+11119,25,Caucaia,Site,5345.03,22,3,0,0
+11120,31,Fortaleza,Loja,2721.23,24,5,0,0
+11121,50,Fortaleza,Loja,2309.87,21,4,0,0
+11122,45,Fortaleza,Loja,5353.53,5,3,1,0
+11123,54,Sobral,Aplicativo,2562.8,98,3,0,0
+11124,49,Caucaia,Loja,1768.96,18,5,0,0
+11125,52,Fortaleza,Loja,1507.12,1,3,0,1
+11126,34,Maracanaú,Aplicativo,5542.53,1,2,0,0
+11127,39,Fortaleza,Aplicativo,1592.38,20,4,0,0
+11128,50,Juazeiro do Norte,Site,1963.43,8,3,1,1
+11129,50,Sobral,Loja,5487.78,18,5,1,0
+11130,52,Sobral,Site,5843.79,2,3,0,0
+11131,30,Fortaleza,Aplicativo,1972.62,7,2,2,0
+11132,26,Sobral,Site,2681.97,7,2,3,1
+11133,24,Fortaleza,Aplicativo,6413.34,7,2,1,1
+11134,34,Juazeiro do Norte,Loja,4212.23,17,4,0,0
+11135,39,Sobral,Aplicativo,2908.42,46,5,0,0
+11136,25,Maracanaú,Loja,4001.58,13,4,1,0
+11137,38,Caucaia,Site,4719.46,1,3,1,0
+11138,48,Fortaleza,Aplicativo,2047.41,27,3,0,0
+11139,53,Fortaleza,Aplicativo,2144.73,105,4,0,0
+11140,33,Juazeiro do Norte,Loja,6921.04,9,2,0,1
+11141,48,Juazeiro do Norte,Site,9847.11,76,3,1,0
+11142,24,Fortaleza,Site,6175.88,9,3,2,0
+11143,32,Maracanaú,Site,3385.1,61,5,0,0
+11144,42,Caucaia,Loja,2583.94,7,4,0,0
+11145,32,Fortaleza,Site,3879.21,22,5,1,0
+11146,30,Fortaleza,Site,6698.78,14,5,1,0
+11147,44,Fortaleza,Site,7513.34,19,4,0,0
+11148,27,Juazeiro do Norte,Loja,3739.88,42,5,0,0
+11149,42,Maracanaú,Loja,4688.47,37,5,0,1
+11150,39,Fortaleza,Loja,1700.62,36,4,0,0
+11151,47,Fortaleza,Site,3491.0,22,5,0,0
+11152,50,Fortaleza,Loja,8401.07,14,5,0,0
+11153,42,Maracanaú,Aplicativo,3482.82,10,5,0,0
+11154,34,Caucaia,Site,4837.15,23,1,0,0
+11155,53,Sobral,Site,6162.73,14,3,0,0
+11156,43,Sobral,Loja,5900.37,17,2,3,0
+11157,29,Juazeiro do Norte,Aplicativo,3971.17,84,4,1,0
+11158,42,Fortaleza,Loja,2763.92,4,4,1,0
+11159,32,Juazeiro do Norte,Loja,1145.8,15,2,2,1
+11160,18,Juazeiro do Norte,Loja,1989.13,1,3,0,1
+11161,28,Fortaleza,Site,3174.77,2,4,0,0
+11162,35,Fortaleza,Site,5576.34,2,4,0,1
+11163,34,Fortaleza,Aplicativo,4210.04,1,4,0,0
+11164,20,Fortaleza,Loja,7054.29,17,3,0,0
+11165,36,Fortaleza,Aplicativo,1926.19,1,2,1,1
+11166,46,Maracanaú,Loja,1416.68,31,4,0,0
+11167,25,Fortaleza,Aplicativo,5233.62,15,2,1,0
+11168,43,Fortaleza,Loja,10004.13,67,5,0,0
+11169,18,Caucaia,Site,4193.31,36,4,0,0
+11170,47,Caucaia,Site,2785.64,44,5,0,0
+11171,33,Fortaleza,Loja,6121.04,30,5,0,0
+11172,23,Juazeiro do Norte,Aplicativo,8153.21,82,2,1,1
+11173,55,Fortaleza,Loja,1932.52,57,2,1,0
+11174,46,Sobral,Aplicativo,3118.53,26,1,1,0
+11175,52,Fortaleza,Loja,6548.75,24,2,2,1
+11176,44,Juazeiro do Norte,Loja,4311.32,26,3,1,0
+11177,45,Juazeiro do Norte,Site,2432.14,4,5,0,0
+11178,35,Caucaia,Loja,3198.85,25,4,0,0
+11179,46,Juazeiro do Norte,Site,2319.61,3,2,1,0
+11180,39,Fortaleza,Loja,1690.59,3,4,0,0
+11181,32,Sobral,Site,4474.1,8,3,0,0
+11182,38,Fortaleza,Loja,1851.17,35,4,0,0
+11183,24,Fortaleza,Site,3525.05,8,4,0,0
+11184,40,Fortaleza,Aplicativo,2252.39,66,3,1,0
+11185,46,Fortaleza,Aplicativo,4764.24,79,5,0,1
+11186,42,Maracanaú,Loja,3085.74,9,2,1,1
+11187,47,Maracanaú,Loja,3253.05,12,4,0,0
+11188,36,Fortaleza,Aplicativo,1607.99,75,5,0,0
+11189,40,Caucaia,Site,4249.08,33,3,1,0
+11190,40,Sobral,Site,2936.61,7,3,0,1
+11191,65,Caucaia,Site,2407.87,6,3,0,0
+11192,23,Fortaleza,Loja,4684.32,24,4,0,0
+11193,66,Fortaleza,Site,6113.11,52,4,1,0
+11194,31,Maracanaú,Site,9350.19,19,4,0,0
+11195,36,Fortaleza,Site,4130.69,30,1,0,0
+11196,44,Fortaleza,Loja,4221.32,18,5,0,0
+11197,48,Juazeiro do Norte,Loja,2224.79,21,5,0,0
+11198,40,Fortaleza,Site,2572.36,39,3,0,0
+11199,43,Sobral,Site,7041.11,33,4,1,0
+11200,58,Sobral,Aplicativo,2917.78,9,2,0,0

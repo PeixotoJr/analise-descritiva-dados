@@ -1,12 +1,23 @@
 [project]
 name = "analise-descritiva-dados"
-version = "0.1.0"
+version = "0.2.0"
 description = "Material da disciplina Análise Descritiva de Dados: do dado bruto à decisão."
 readme = "README.md"
 # NumPy 2.5.3 e SciPy 1.18.1, as versões testadas, exigem Python 3.12 ou superior.
 requires-python = ">=3.12"
 authors = [{ name = "Júlio Peixoto da Silva Júnior" }]
-# As dependências com versão fixa entram na Fase 2, junto com o requirements.txt.
+dynamic = ["dependencies"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+packages = ["analise"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
 
 [tool.ruff]
 target-version = "py312"
@@ -15,6 +26,11 @@ extend-exclude = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/gerar_planejamento.py" = ["E501"]
+"tests/notebooks/casos.py" = ["E501"]
+"laboratorios/unidade_01/app_unidade_01.py" = ["E731"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
