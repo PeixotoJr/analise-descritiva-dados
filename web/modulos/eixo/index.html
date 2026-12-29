@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto um eixo cortado exagera? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 24</p>
+<h1>Quanto um eixo cortado exagera?</h1>
+</div></header>
+<main>
+<p class="abre">A receita da Rede Aroeira subiu 3,9% de 2024 para 2025. Um slide mostra a barra de 2025 quase cinco vezes maior. Os números estão certos; o <strong>eixo começa em 62</strong>. Mova o início e meça a distorção.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div class="principal"><div class="linha-nome"><label for="inicio">Início do eixo</label><output for="inicio"></output></div><input type="range" id="inicio" min="0" max="99" step="1" value="99" data-unidade="% do 1º valor"></div><fieldset><legend>Desenho</legend><label class="opcao"><input type="radio" name="tipo" value="barras" checked><span>Barras</span></label><label class="opcao"><input type="radio" name="tipo" value="linha"><span>Linha</span></label></fieldset><fieldset><legend>Valores</legend><div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem"><div><label class="nome" for="v1">Primeiro</label><input type="text" id="v1" value="62,66" inputmode="decimal"></div><div><label class="nome" for="v2">Segundo</label><input type="text" id="v2" value="65,08" inputmode="decimal"></div></div><p class="dica">Receita em R$ milhões, 2024 e 2025. Troque pelos seus, desde que positivos.</p></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><dl class="numeros"><div><dt>Variação real</dt><dd id="n_real"></dd></div><div><dt>Barra 2 ÷ barra 1</dt><dd id="n_vis"></dd></div><div><dt>Fator de distorção</dt><dd id="n_f"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>O fator depende só do primeiro valor e do início do eixo. Com o eixo no zero, ele é 1: o desenho não exagera nada.</p>
+<h2>Barra e linha seguem regras diferentes</h2><p>Na barra, lemos o <strong>comprimento</strong>, então o eixo precisa começar no zero. Na linha, lemos a <strong>inclinação</strong>: cortar o eixo pode ser legítimo para mostrar variação pequena, desde que o corte esteja avisado e a escala, visível.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Um concorrente corta o eixo e parece crescer mais que você. Você cortaria também? Como mostrar um crescimento pequeno, mas importante, sem distorcer?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_04/lab24_barras_linhas.ipynb" download>Notebook da aula 24</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

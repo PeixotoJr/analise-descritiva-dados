@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem está fora da curva? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 6</p>
+<h1>Quem está fora da curva?</h1>
+</div></header>
+<main>
+<p class="abre">Dois critérios procuram valores atípicos (<em>outliers</em>): as <strong>cercas</strong>, que usam quartis, e o <strong>escore z</strong>, que usa média e desvio-padrão. Arraste qualquer entrega para longe e veja quando eles discordam.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Dados</label><select id="base"><option value="aula" selected>11 entregas da aula (horas)</option><option value="dois">Dois valores extremos</option><option value="seus">Seus dados</option></select></div><div id="c_seus" hidden><label class="nome" for="valores">Valores</label><textarea id="valores" rows="3" aria-describedby="v_dica">31, 35, 36, 38, 40, 41, 44, 47, 80</textarea><p class="dica" id="v_dica">De 5 a 40 números, separados por vírgula e espaço.</p></div><div><div class="linha-nome"><label for="k">Multiplicador das cercas</label><output for="k"></output></div><input type="range" id="k" min="1" max="3" step="0.5" value="1.5" data-unidade=""></div><div><div class="linha-nome"><label for="lim">Limite do escore z</label><output for="lim"></output></div><input type="range" id="lim" min="2" max="3.5" step="0.5" value="3" data-unidade=""></div><fieldset><legend>Quartis</legend><label class="opcao"><input type="radio" name="metodo" value="metades" checked><span>Metades, como na conta à mão</span></label><label class="opcao"><input type="radio" name="metodo" value="interpolacao"><span>Interpolação, como no pandas</span></label></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><dl class="numeros"><div><dt>Média</dt><dd id="n_media"></dd></div><div><dt>Mediana</dt><dd id="n_md"></dd></div><div><dt>Desvio-padrão</dt><dd id="n_s"></dd></div><div><dt>Maior |z|</dt><dd id="n_z"></dd></div><div><dt>Teto de |z|</dt><dd id="n_zmax"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>O valor extremo puxa a média para perto de si e aumenta o desvio-padrão. Ele se esconde na própria régua: é o <strong>mascaramento</strong>. Além disso, com <em>n</em> valores o |z| nunca passa de (<em>n</em> − 1)/√<em>n</em>, por mais absurdo que seja o número.</p>
+<h2>Marcado não é errado</h2><p>O critério aponta suspeitos. Quem julga é o conhecimento do negócio: erro de digitação se corrige, outro processo se analisa à parte e extremo legítimo se mantém.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Leve o maior valor até o fim do eixo. O escore z chega a marcá-lo com limite 3? O que aconteceria com uma base de 10 mil pedidos? Que evidência você pediria antes de excluir esse valor?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_01/lab06_outliers_transformacao.ipynb" download>Notebook da aula 6</a> · <a href="../../../notas/aula_06.md">Nota da aula 6</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

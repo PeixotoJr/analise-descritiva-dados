@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para quem ligar? Escolha o corte – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 20</p>
+<h1>Para quem ligar? Escolha o corte</h1>
+</div></header>
+<main>
+<p class="abre">O modelo dá a cada um dos 360 clientes de teste uma <strong>probabilidade de cancelar</strong>. Alguém precisa decidir a partir de que valor vale a pena agir. Mova o corte, veja quem o modelo acerta e quanto cada erro custa.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div class="principal"><div class="linha-nome"><label for="corte">Corte</label><output for="corte"></output></div><input type="range" id="corte" min="0.05" max="0.8" step="0.01" value="0.5" data-unidade=""></div><fieldset><legend>Hipóteses de dinheiro</legend><div><div class="linha-nome"><label for="custo">Custo do cupom</label><output for="custo"></output></div><input type="range" id="custo" min="5" max="100" step="5" value="30" data-unidade="" data-antes="R$ "></div><div><div class="linha-nome"><label for="valor">Valor do cliente mantido</label><output for="valor"></output></div><input type="range" id="valor" min="50" max="1000" step="50" value="150" data-unidade="" data-antes="R$ "></div><div><div class="linha-nome"><label for="reducao">Cancelamentos evitados</label><output for="reducao"></output></div><input type="range" id="reducao" min="10" max="100" step="5" value="50" data-unidade="%"></div></fieldset><div class="botoes"><button type="button" id="ir">Ir ao melhor corte</button></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><div class="rolar"><table><thead><tr><td></td><th scope="col">Apontados</th><th scope="col">Não apontados</th></tr></thead><tbody><tr><th scope="row">Cancelaram</th><td id="m_vp"></td><td id="m_fn"></td></tr><tr><th scope="row">Ficaram</th><td id="m_fp"></td><td id="m_vn"></td></tr></tbody></table></div><dl class="numeros"><div><dt>Acurácia</dt><dd id="n_ac"></dd></div><div><dt>Precisão</dt><dd id="n_pr"></dd></div><div><dt>Sensibilidade</dt><dd id="n_se"></dd></div><div><dt>Especificidade</dt><dd id="n_es"></dd></div></dl><h2 class="sub">Resultado do programa em cada corte</h2><svg id="curva"></svg>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>Precisão e sensibilidade têm o mesmo numerador e denominadores diferentes. É a mesma troca da aula 3: <em>P</em>(cancela | apontado) não é <em>P</em>(apontado | cancela).</p>
+<h2>O corte pelo dinheiro</h2><div class="equacao" id="eq2"></div><p id="teorico"></p><p>Aqui o melhor corte foi procurado nos próprios clientes de teste, para fins didáticos. Em projeto real, escolha o corte em outro conjunto e só depois avalie no teste.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Com qual corte a acurácia fica maior? Quantos dos 75 cancelamentos o modelo encontra nesse ponto? E se o erro fosse pago pelo cliente, e não pela empresa, o dinheiro bastaria como critério?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_03/lab20_matriz_confusao.ipynb" download>Notebook da aula 20</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

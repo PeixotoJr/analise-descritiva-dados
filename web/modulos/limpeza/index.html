@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que cada defeito faz com o resultado – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 5</p>
+<h1>O que cada defeito faz com o resultado</h1>
+</div></header>
+<main>
+<p class="abre">Esta é a base bruta da Rede Aroeira, com 3.060 linhas e defeitos plantados. O programa calcula tudo sem reclamar e entrega números <strong>plausíveis e falsos</strong>. Ligue uma correção de cada vez e veja que indicador ela conserta.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<fieldset><legend>Correções</legend><label class="opcao"><input type="checkbox" id="dup"><span>Remover linhas idênticas</span></label><label class="opcao"><input type="checkbox" id="graf"><span>Padronizar o nome do canal</span></label><label class="opcao"><input type="checkbox" id="tot"><span>Recalcular o total: quantidade sem sinal × preço</span></label></fieldset><div><label class="nome" for="prazo">Prazo ausente</label><select id="prazo"><option value="vazio" selected>Deixar vazio</option><option value="zero">Preencher com zero</option><option value="geral">Mediana de todos</option><option value="canal">Mediana do canal</option></select></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<div class="rolar"><table><thead><tr><td></td><th scope="col">Calculado</th><th scope="col">Correto</th><th scope="col">Erro</th></tr></thead><tbody id="ind"></tbody></table></div><h2 class="sub">Oito linhas da base</h2><div class="rolar"><table id="amostra"><thead><tr><th scope="col">Pedido</th><th scope="col">Canal</th><th scope="col">Qtd.</th><th scope="col">Preço</th><th scope="col">Total</th><th scope="col">Prazo</th></tr></thead><tbody id="linhas"></tbody></table></div><p class="dica">Fundo azul: valor corrigido. Riscado: linha removida. Vazio: dado ausente.</p>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>A coluna “Correto” só existe porque a base é sintética. Na vida real, compare tratamentos: se a conclusão muda, avise.</p>
+<h2>A ordem importa</h2><p id="ordem"></p><h2>Preencher é estimar</h2><p>O total ausente volta exato, porque há uma fórmula entre os campos. O prazo ausente, não: qualquer preenchimento é uma suposição. Marque cada valor estimado e diga quantos foram.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Escolha “Preencher com zero” e olhe o prazo do aplicativo. Quem ganharia com esse tratamento? Como você evitaria que alguém escolhesse a limpeza pelo resultado que ela dá?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_01/lab05_qualidade.ipynb" download>Notebook da aula 5</a> · <a href="../../../notas/aula_05.md">Nota da aula 5</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados_pedidos_bruto.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

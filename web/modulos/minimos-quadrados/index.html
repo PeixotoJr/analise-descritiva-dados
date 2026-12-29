@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Você consegue vencer os mínimos quadrados? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 14</p>
+<h1>Você consegue vencer os mínimos quadrados?</h1>
+</div></header>
+<main>
+<p class="abre">Cada quadrado é um erro da reta, elevado ao quadrado. A melhor reta, por este critério, é a que tem a <strong>menor área somada</strong>. Arraste as duas pontas da reta e tente chegar ao mínimo.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Dados</label><select id="base"><option value="cinco" selected>Cinco lojas da aula</option><option value="rede">Rede: 288 lojas e meses</option><option value="seus">Seus dados</option></select></div><div id="c_seus" hidden><label class="nome" for="sx">x</label><input type="text" id="sx" value="4, 6, 8, 10"><label class="nome" for="sy" style="margin-top:.6rem">y</label><input type="text" id="sy" value="10, 9, 14, 15"><p class="dica">De 3 a 40 pares, na mesma ordem.</p></div><fieldset><legend>Sua reta</legend><div><div class="linha-nome"><label for="b0">Intercepto (b₀)</label><output for="b0"></output></div><input type="range" id="b0" min="0" max="10" step="0.1" value="5" data-unidade=""></div><div><div class="linha-nome"><label for="b1">Inclinação (b₁)</label><output for="b1"></output></div><input type="range" id="b1" min="-1" max="3" step="0.05" value="0.5" data-unidade=""></div></fieldset><label class="opcao"><input type="checkbox" id="quadrados" checked><span>Mostrar os quadrados</span></label><label class="opcao"><input type="checkbox" id="melhor"><span>Mostrar a reta de mínimos quadrados</span></label>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><dl class="numeros"><div><dt>Sua soma</dt><dd id="n_sq"></dd></div><div><dt>Menor possível</dt><dd id="n_min"></dd></div><div><dt>Acima do mínimo</dt><dd id="n_a"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>Elevar ao quadrado impede que erros para cima e para baixo se anulem, e faz o erro grande pesar mais. O preço é que um ponto extremo puxa a reta com força.</p>
+<h2>Como ler a inclinação</h2><p id="inclinacao"></p>
+<section class="pensar"><h2>Para pensar</h2><p>Escolha “Seus dados” e troque um dos valores de y por um número absurdo. Quanto a melhor reta muda? O que você faria antes de apresentar essa reta a um cliente?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_03/lab14_mqo.ipynb" download>Notebook da aula 14</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

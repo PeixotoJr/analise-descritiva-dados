@@ -1,0 +1,280 @@
+"""Cada laboratório abre, reage a todos os controles, reinicia, cabe no celular e passa na verificação de acessibilidade."""
+
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+from analise import descritiva
+from calculos import br
+from scipy import stats
+
+RAIZ = Path(__file__).resolve().parents[2]
+MODULOS = sorted(p.parent.name for p in (RAIZ / "web/modulos").glob("*/index.html"))
+
+
+@pytest.fixture
+def abrir(navegador):
+    paginas = []
+
+    def f(modulo, largura=1200):
+        pg = navegador.new_page(viewport={"width": largura, "height": 850}, reduced_motion="reduce")
+        pg.problemas = []
+        pg.on("pageerror", lambda e: pg.problemas.append(str(e)))
+        pg.on("console", lambda m: pg.problemas.append(m.text) if m.type == "error" else None)
+        pg.on("request", lambda r: pg.problemas.append(f"acesso à rede: {r.url}") if r.url.startswith("http") else None)
+        pg.goto((RAIZ / f"web/modulos/{modulo}/index.html").as_uri())
+        pg.wait_for_function("document.getElementById('leitura').textContent.length > 0")
+        paginas.append(pg)
+        return pg
+
+    yield f
+    for pg in paginas:
+        assert pg.problemas == []
+        pg.close()
+
+
+def texto(pg, id_):
+    return pg.locator(f"#{id_}").inner_text()
+
+
+def mudar(pg, id_, valor):
+    pg.locator(f"#{id_}").evaluate(
+        "(e, v) => { if (e.type === 'checkbox') e.checked = v; else e.value = v; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); }",
+        valor,
+    )
+
+
+def marcar(pg, nome, valor):
+    pg.locator(f'input[name="{nome}"][value="{valor}"]').check()
+
+
+CONTROLES = """() => [...document.querySelectorAll('#controles input, #controles select, #controles button[type=button], .figura button')]
+  .map((e) => ({id: e.id, nome: e.name, tipo: e.type, valor: e.value, min: e.min, max: e.max, ops: e.options ? [...e.options].map((o) => o.value) : []}))"""
+
+
+@pytest.mark.parametrize("modulo", MODULOS)
+def test_todos_os_controles(abrir, modulo):
+    """Leva cada controle aos extremos. Nenhum erro de programa, nenhum NaN na tela; reiniciar volta ao começo."""
+    pg = abrir(modulo)
+    inicio = pg.locator(".figura").inner_text()
+    for c in pg.evaluate(CONTROLES):
+        if c["tipo"] == "range":
+            for v in (c["min"], c["max"]):
+                mudar(pg, c["id"], v)
+        elif c["tipo"] == "radio":
+            marcar(pg, c["nome"], c["valor"])
+        elif c["tipo"] == "checkbox":
+            pg.locator(f"#{c['id']}").click()
+        elif c["ops"]:
+            for v in c["ops"]:
+                mudar(pg, c["id"], v)
+        elif c["tipo"] == "button" and pg.locator(f"#{c['id']}").is_visible() and pg.locator(f"#{c['id']}").is_enabled():
+            pg.locator(f"#{c['id']}").click()
+        assert not re.search(r"NaN|undefined|Infinity|\[object", pg.locator("main").inner_text()), c
+        assert not re.search(r"NaN|Infinity|undefined", pg.locator(".figura").evaluate("e => e.innerHTML")), c
+    pg.locator("button[type=reset]").click()
+    pg.wait_for_timeout(80)
+    assert pg.locator(".figura").inner_text() == inicio
+
+
+@pytest.mark.parametrize("modulo", MODULOS)
+def test_celular(abrir, modulo):
+    pg = abrir(modulo, 360)
+    assert pg.evaluate("document.documentElement.scrollWidth") <= 360
+    cortadas = pg.evaluate("[...document.querySelectorAll('.equacao, .rolar')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.id || e.className)")
+    assert cortadas == []
+
+
+@pytest.mark.parametrize("modulo", MODULOS)
+def test_acessibilidade(abrir, modulo):
+    """Regras WCAG 2.1 A e AA do axe. Não substitui o teste com leitor de tela."""
+    axe = pytest.importorskip("axe_playwright_python.sync_playwright", reason="Instale requirements-dev.txt.")
+    r = axe.Axe().run(abrir(modulo), options={"runOnly": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"], "preload": False})
+    assert [(v["id"], [n["html"][:120] for n in v["nodes"]]) for v in r.response["violations"]] == []
+
+
+@pytest.mark.parametrize("modulo", MODULOS)
+def test_partes_obrigatorias(modulo):
+    h = (RAIZ / f"web/modulos/{modulo}/index.html").read_text(encoding="utf-8")
+    for parte in ('class="abre"', 'type="reset"', 'class="equacao"', 'id="leitura"', "Para pensar", ".ipynb", "dados sintéticos"):
+        assert parte in h, parte
+
+
+def test_condicional(abrir):
+    pg = abrir("condicional")
+    assert "110 atrasaram: 21,4%" in texto(pg, "leitura")
+    marcar(pg, "den", "coluna")
+    assert "Dos 320 pedidos atrasados, 110 são do aplicativo: 34,4%" in texto(pg, "leitura")
+    marcar(pg, "den", "total")
+    assert "3,7%" in texto(pg, "leitura")
+    pg.locator("#c00 input").fill("0")
+    assert "0,0%" in texto(pg, "leitura") and texto(pg, "t0") == "405"
+    pg.locator("#c00 input").fill("-3")
+    assert "inteiros" in texto(pg, "erro")
+
+
+def test_boxplot(abrir):
+    pg = abrir("boxplot")
+    for _ in range(5):
+        pg.locator("#depois").click()
+    assert [texto(pg, i) for i in ("n_q1", "n_md", "n_q3", "n_iqr", "n_cerca")] == ["4", "6", "8", "4", "−2 e 14"]
+    assert "Além das cercas: 15" in texto(pg, "leitura2")
+    marcar(pg, "metodo", "interpolacao")
+    q = descritiva.quartis([2, 3, 4, 4, 5, 6, 6, 7, 8, 9, 15], "interpolacao")
+    assert [texto(pg, i).replace(",", ".") for i in ("n_q1", "n_md", "n_q3")] == [f"{v:g}" for v in q]
+    pg.locator("#valores").fill("1, 2, x")
+    assert "Separe os números" in texto(pg, "erro")
+    pg.locator("#valores").fill("5, 5, 5, 5")
+    assert not pg.locator("#erro").is_visible() and texto(pg, "n_iqr") == "0"
+
+
+def test_correlacao(abrir):
+    pg = abrir("correlacao")
+    pg.locator("#conferir").click()
+    assert texto(pg, "n_rodadas") == "1" and re.search(r"O r é −?0,\d\d", texto(pg, "leitura"))
+    pg.locator("#novo").click()
+    assert "Qual é o r" in texto(pg, "leitura")
+    marcar(pg, "modo", "simpson")
+    assert "Paradoxo criado" in texto(pg, "leitura")
+    r = [float(texto(pg, i).replace(",", ".").replace("−", "-")) for i in ("n_total", "n_peq", "n_gra")]
+    assert r[0] > 0 > max(r[1:])
+    mudar(pg, "dentro", 1)
+    assert "Sem paradoxo" in texto(pg, "leitura")
+
+
+def test_minimos_quadrados(abrir):
+    pg = abrir("minimos-quadrados")
+    assert texto(pg, "n_sq") == "11,75" and texto(pg, "n_min") == "2,40"
+    mudar(pg, "b0", 2.8)
+    mudar(pg, "b1", 1.4)
+    assert texto(pg, "n_sq") == "2,40" and "Você chegou lá" in texto(pg, "leitura")
+    # arrastar com o mouse e com o teclado muda a reta
+    c = pg.locator('[data-chave="ponta1"]').bounding_box()
+    pg.mouse.move(c["x"] + 11, c["y"] + 11)
+    pg.mouse.down()
+    pg.mouse.move(c["x"] + 11, c["y"] + 80, steps=4)
+    pg.mouse.up()
+    depois = texto(pg, "n_sq")
+    assert depois != "2,40"
+    pg.keyboard.press("ArrowUp")
+    pg.keyboard.press("ArrowUp")
+    assert texto(pg, "n_sq") != depois
+    mudar(pg, "base", "rede")
+    lojas = pd.read_csv(RAIZ / "datasets/lojas_mensal.csv")
+    m = stats.linregress(lojas["marketing_mil"], lojas["receita_mil"])
+    sq = ((lojas["receita_mil"] - m.intercept - m.slope * lojas["marketing_mil"]) ** 2).sum()
+    assert texto(pg, "n_min").replace(".", "") == f"{sq:.0f}" and "5,21" in texto(pg, "inclinacao")
+    mudar(pg, "base", "seus")
+    pg.locator("#sy").fill("10, 9, 14, 150")
+    x, y = np.array([4, 6, 8, 10]), np.array([10, 9, 14, 150])
+    b = np.polyfit(x, y, 1)
+    assert texto(pg, "n_min") == br(((y - np.polyval(b, x)) ** 2).sum(), 0)
+    pg.locator("#sy").fill("10, 9")
+    assert "Precisam ser iguais" in texto(pg, "erro")
+
+
+def test_corte(abrir):
+    """Os cortes da tabela da aula 20."""
+    pg = abrir("corte")
+    for corte, vp, fp, fn, ac, ganho in [
+        (0.1, 73, 230, 2, "35,6%", None),
+        (0.2, 46, 103, 29, "63,3%", "−1.020"),
+        (0.3, 25, 34, 50, "76,7%", "105"),
+        (0.4, 14, 17, 61, "78,3%", "120"),
+        (0.5, 7, 9, 68, "78,6%", "45"),
+    ]:
+        mudar(pg, "corte", corte)
+        assert [texto(pg, i) for i in ("m_vp", "m_fp", "m_fn", "n_ac")] == [str(vp), str(fp), str(fn), ac]
+        assert ganho is None or f"R$ {ganho}." in texto(pg, "leitura")
+    mudar(pg, "valor", 300)
+    mudar(pg, "corte", 0.2)
+    assert "R$ 2.430" in texto(pg, "leitura")
+    pg.locator("#ir").click()
+    melhor = re.search(r"melhor resultado é (R\$ [\d.]+)", texto(pg, "leitura2")).group(1)
+    assert melhor in texto(pg, "leitura")
+
+
+def test_eixo(abrir):
+    pg = abrir("eixo")
+    assert texto(pg, "n_real") == "+3,9%" and texto(pg, "n_vis") == "4,9"
+    mudar(pg, "inicio", 0)
+    assert texto(pg, "n_f") == "1,0" and "o desenho diz o mesmo" in texto(pg, "leitura")
+    mudar(pg, "inicio", 50)
+    assert texto(pg, "n_f") == "2,0"
+    pg.locator("#v2").fill("20")
+    assert "abaixo do início do eixo" in texto(pg, "erro")
+    pg.locator("#v1").fill("abc")
+    assert "positivos" in texto(pg, "erro")
+
+
+def test_bayes(abrir):
+    pg = abrir("bayes")
+    assert [texto(pg, i) for i in ("l_vp", "l_fp", "l_fn", "l_vn")] == ["18", "49", "2", "931"] and "26,9%" in texto(pg, "leitura")
+    assert pg.locator("#fig rect").count() == 1000
+    mudar(pg, "falso", 0)
+    assert "100,0%" in texto(pg, "leitura")
+
+
+def test_limpeza_igual_ao_pandas(abrir):
+    """Os tratamentos da aula 5, refeitos em pandas, dão os mesmos indicadores do módulo."""
+    b, v = pd.read_csv(RAIZ / "datasets/pedidos_bruto.csv"), pd.read_csv(RAIZ / "datasets/pedidos.csv")
+    pg = abrir("limpeza")
+
+    def linha(k):
+        return pg.locator(f"#ind{k} td").first.inner_text()
+
+    assert linha(0) == "3.060" and linha(1) == br((b["canal"] == "Loja").sum(), 0) == "1.480" and linha(3) == br(b["valor_total"].mean(), 2)
+    for id_ in ("dup", "graf", "tot"):
+        pg.locator(f"#{id_}").check()
+    assert [linha(k) for k in range(4)] == ["3.000", "1.604", br(v["valor_total"].sum() / 1000, 0), br(v["valor_total"].mean(), 2)]
+    d = b.drop_duplicates().copy()
+    d["canal"] = d["canal"].str.strip().str.lower().replace({"app": "aplicativo"})
+    p = d["prazo_entrega_dias"]
+    for op, s in {
+        "vazio": p,
+        "zero": p.fillna(0),
+        "geral": p.fillna(p.median()),
+        "canal": p.fillna(d.groupby("canal")["prazo_entrega_dias"].transform("median")),
+    }.items():
+        mudar(pg, "prazo", op)
+        assert linha(4) == br(s[d["canal"] == "aplicativo"].mean(), 2), op
+    assert "255 prazos são estimativas" in texto(pg, "leitura2")
+
+
+def test_atipicos(abrir):
+    pg = abrir("atipicos")
+    assert "As cercas marcam 90" in texto(pg, "leitura") and [texto(pg, i) for i in ("n_media", "n_md", "n_s", "n_z", "n_zmax")] == [
+        "25,2",
+        "19,0",
+        "21,9",
+        "2,97",
+        "3,02",
+    ]
+    # sem o extremo, os critérios concordam; o arraste e as setas mudam o valor
+    c = pg.locator('[data-chave="v10"]').bounding_box()
+    pg.mouse.move(c["x"] + 8, c["y"] + 8)
+    pg.mouse.down()
+    pg.mouse.move(c["x"] - 160, c["y"], steps=5)
+    pg.mouse.up()
+    v = float(pg.locator('[data-chave="v10"]').get_attribute("aria-valuenow"))
+    pg.keyboard.press("ArrowRight")
+    assert v < 90 and float(pg.locator('[data-chave="v10"]').get_attribute("aria-valuenow")) == v + 1
+    mudar(pg, "base", "dois")
+    assert "88; 95" in texto(pg, "leitura")
+    mudar(pg, "base", "seus")
+    pg.locator("#valores").fill("5, 5, 5, 5, 5")
+    assert "iguais" in texto(pg, "leitura")
+    pg.locator("#valores").fill("5, 6")
+    assert "5 a 40" in texto(pg, "erro")
+
+
+def test_dados_em_dia():
+    """Se falhar: python scripts/gerar_dados_web.py."""
+    import gerar_dados_web as g
+
+    for nome, conteudo in (("dados.js", g.dados()), ("dados_pedidos_bruto.js", g.bruto())):
+        t = (RAIZ / "web/nucleo" / nome).read_text(encoding="utf-8")
+        assert json.loads(t[t.index(" = {", t.index("window.ADD.")) + 3 : t.rindex(";")]) == json.loads(json.dumps(conteudo, ensure_ascii=False)), nome

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como cinco números viram um desenho – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 10</p>
+<h1>Como cinco números viram um desenho</h1>
+</div></header>
+<main>
+<p class="abre">O boxplot resume os dados em mínimo, três quartis e máximo, e separa os valores que merecem investigação. Monte um, passo a passo, com os prazos de entrega da aula ou com os seus dados.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="valores">Valores</label><textarea id="valores" rows="3" aria-describedby="v_dica">2, 3, 4, 4, 5, 6, 6, 7, 8, 9, 15</textarea><p class="dica" id="v_dica">De 4 a 40 números, separados por vírgula e espaço.</p></div><fieldset><legend>Método dos quartis</legend><label class="opcao"><input type="radio" name="metodo" value="metades" checked><span>Metades, como na conta à mão</span></label><label class="opcao"><input type="radio" name="metodo" value="interpolacao"><span>Interpolação, como no pandas</span></label></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><p id="passo_txt" aria-live="polite"></p><div class="botoes"><button type="button" id="antes" class="leve">Anterior</button><button type="button" id="depois">Próximo passo</button><button type="button" id="tudo" class="leve">Ver tudo</button></div><dl class="numeros"><div><dt>Q₁</dt><dd id="n_q1"></dd></div><div><dt>Mediana</dt><dd id="n_md"></dd></div><div><dt>Q₃</dt><dd id="n_q3"></dd></div><div><dt>IQR</dt><dd id="n_iqr"></dd></div><div><dt>Cercas</dt><dd id="n_cerca"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>Os dois métodos são válidos e podem dar quartis diferentes em bases pequenas. Em bases grandes, a diferença some. Diga qual usou.</p>
+<h2>O que o desenho esconde</h2><p>Cada trecho tem cerca de 25% dos dados. Haste comprida quer dizer dados espalhados, não mais dados. O boxplot também não mostra quantos casos há nem se existem dois picos: escreva o <em>n</em> e olhe o histograma.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Troque o 15 por 150. O que acontece com a caixa, com a haste e com a amplitude (máximo menos mínimo)? Qual dessas medidas você usaria para comparar duas transportadoras?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_02/lab10_quantis.ipynb" download>Notebook da aula 10</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* Contas dos laboratórios web. Sem interface: roda no navegador (window.ADD) e no Node.
+   Cada função é comparada com o pacote Python em tests/web/test_nucleo.py. */
+(function (raiz) {
+  "use strict";
+
+  function numeros(x, minimo = 1) {
+    if (!Array.isArray(x) || x.some((v) => typeof v !== "number" || !Number.isFinite(v))) throw new Error("Use só números.");
+    if (x.length < minimo) throw new Error(`São necessários ao menos ${minimo} valores.`);
+    return x;
+  }
+  const ordenar = (x) => [...x].sort((a, b) => a - b);
+  const soma = (x) => x.reduce((a, b) => a + b, 0);
+  const media = (x) => soma(numeros(x)) / x.length;
+
+  function mediana(x) {
+    const s = ordenar(numeros(x)), m = s.length >> 1;
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  /* "metades": medianas das metades, sem o valor central quando n é ímpar. "interpolacao": o padrão do pandas. */
+  function quartis(x, metodo = "metades") {
+    const s = ordenar(numeros(x, 2)), n = s.length;
+    if (metodo === "metades") {
+      const m = n >> 1;
+      return [mediana(s.slice(0, m)), mediana(s), mediana(s.slice(n - m))];
+    }
+    if (metodo !== "interpolacao") throw new Error("Método desconhecido.");
+    return [0.25, 0.5, 0.75].map((p) => {
+      const i = p * (n - 1), k = Math.floor(i);
+      return k + 1 < n ? s[k] + (i - k) * (s[k + 1] - s[k]) : s[k];
+    });
+  }
+
+  function cercas(x, k = 1.5, metodo = "metades") {
+    const [q1, , q3] = quartis(x, metodo);
+    return [q1 - k * (q3 - q1), q3 + k * (q3 - q1)];
+  }
+
+  function desvio(x) {
+    const m = media(numeros(x, 2));
+    return Math.sqrt(soma(x.map((v) => (v - m) ** 2)) / (x.length - 1));
+  }
+
+  function escoresZ(x) {
+    const m = media(x), s = desvio(x);
+    if (s === 0) throw new Error("Todos os valores são iguais: o escore z não está definido.");
+    return x.map((v) => (v - m) / s);
+  }
+
+  function somas(x, y) {
+    numeros(x, 2); numeros(y, 2);
+    if (x.length !== y.length) throw new Error("x e y têm tamanhos diferentes.");
+    const mx = media(x), my = media(y);
+    return {
+      mx, my,
+      sxy: soma(x.map((v, i) => (v - mx) * (y[i] - my))),
+      sxx: soma(x.map((v) => (v - mx) ** 2)),
+      syy: soma(y.map((v) => (v - my) ** 2)),
+    };
+  }
+
+  function correlacao(x, y) {
+    const { sxy, sxx, syy } = somas(x, y);
+    if (sxx === 0 || syy === 0) throw new Error("Uma das variáveis não varia: a correlação não está definida.");
+    return sxy / Math.sqrt(sxx * syy);
+  }
+
+  const somaQuadrados = (x, y, b0, b1) => soma(x.map((v, i) => (y[i] - b0 - b1 * v) ** 2));
+
+  function minimosQuadrados(x, y) {
+    const { mx, my, sxy, sxx } = somas(x, y);
+    if (sxx === 0) throw new Error("x não varia: não há reta única.");
+    const b1 = sxy / sxx, b0 = my - b1 * mx;
+    return { b0, b1, sq: somaQuadrados(x, y, b0, b1) };
+  }
+
+  /* P(evento | condição) a partir de contagens. */
+  function condicional(casos, base) {
+    if (!(casos >= 0) || casos > base) throw new Error("Os casos devem estar entre zero e a base.");
+    if (base === 0) throw new Error("Nenhum caso atende à condição: a probabilidade não está definida.");
+    return casos / base;
+  }
+
+  function bayes(prevalencia, sensibilidade, falsoPositivo) {
+    if ([prevalencia, sensibilidade, falsoPositivo].some((p) => !(p >= 0 && p <= 1))) throw new Error("Probabilidades ficam entre 0 e 1.");
+    const vp = prevalencia * sensibilidade, fp = (1 - prevalencia) * falsoPositivo;
+    if (vp + fp === 0) throw new Error("O teste nunca dá positivo: a probabilidade não está definida.");
+    return vp / (vp + fp);
+  }
+
+  function confusao(p, y, corte) {
+    const r = { vp: 0, fp: 0, fn: 0, vn: 0 };
+    p.forEach((v, i) => { r[v >= corte ? (y[i] ? "vp" : "fp") : y[i] ? "fn" : "vn"]++; });
+    return r;
+  }
+
+  /* Medidas sem casos no denominador ficam null, e não zero. */
+  function medidas({ vp, fp, fn, vn }) {
+    const d = (a, b) => (b ? a / b : null);
+    return { acuracia: d(vp + vn, vp + fp + fn + vn), precisao: d(vp, vp + fp), sensibilidade: d(vp, vp + fn), especificidade: d(vn, vn + fp) };
+  }
+
+  /* Ganho da ação sobre os apontados: quem sairia é mantido na fração "reducao". */
+  const ganho = ({ vp, fp }, custo, valor, reducao) => reducao * valor * vp - custo * (vp + fp);
+
+  /* Quantas vezes a variação desenhada em barras é maior que a real. */
+  function distorcao(v1, inicio) {
+    if (!(inicio < v1)) throw new Error("O eixo precisa começar abaixo do primeiro valor.");
+    return v1 / (v1 - inicio);
+  }
+
+  /* Sorteio com semente: a mesma semente repete a mesma sequência. */
+  function sorteador(semente) {
+    let a = semente >>> 0;
+    const uniforme = () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const normal = () => Math.sqrt(-2 * Math.log(1 - uniforme())) * Math.cos(2 * Math.PI * uniforme());
+    return { uniforme, normal };
+  }
+
+  /* Número em português: vírgula decimal, ponto de milhar, metade para cima. */
+  function br(v, casas = 1) {
+    if (v === null || !Number.isFinite(v)) return "–";
+    const n = Math.round(Number((Math.abs(v) * 10 ** casas).toPrecision(12))) / 10 ** casas;
+    const [i, d] = n.toFixed(casas).split(".");
+    return (v < 0 && n > 0 ? "−" : "") + i.replace(/\B(?=(\d{3})+$)/g, ".") + (d ? "," + d : "");
+  }
+  const pct = (p, casas = 1) => (p === null ? "–" : br(100 * p, casas) + "%");
+
+  /* Lê "12, 15; 3,5" ou "1 2 3". Com ponto e vírgula ou espaço, a vírgula sem espaço é decimal. */
+  function lerNumeros(texto) {
+    const partes = texto.trim().split(/;\s*|,\s+|\s+/).filter(Boolean);
+    const x = partes.map((p) => Number(p.replace(/,$/, "").replace(",", ".")));
+    if (x.some((v) => !Number.isFinite(v))) throw new Error("Separe os números com vírgula e espaço, assim: 2, 3,5, 8.");
+    return x;
+  }
+
+  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, somas, correlacao, somaQuadrados, minimosQuadrados, condicional, bayes, confusao, medidas, ganho, distorcao, sorteador, br, pct, lerNumeros };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else raiz.ADD = Object.assign(raiz.ADD || {}, api);
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O alerta disparou. É fraude? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 4</p>
+<h1>O alerta disparou. É fraude?</h1>
+</div></header>
+<main>
+<p class="abre">Um sistema acusa 90% das fraudes e só erra em 5% dos pedidos honestos. Mesmo assim, a maioria dos alertas pode ser engano. Para ver por quê, <strong>conte 1.000 pedidos</strong> em vez de pensar em porcentagens.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div class="principal"><div class="linha-nome"><label for="base">Fraudes entre os pedidos</label><output for="base"></output></div><input type="range" id="base" min="0.5" max="50" step="0.5" value="2" data-unidade="%"></div><div><div class="linha-nome"><label for="sens">Fraudes que o sistema acusa</label><output for="sens"></output></div><input type="range" id="sens" min="50" max="100" step="1" value="90" data-unidade="%"></div><div><div class="linha-nome"><label for="falso">Honestos acusados por engano</label><output for="falso"></output></div><input type="range" id="falso" min="0" max="30" step="1" value="5" data-unidade="%"></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<ul class="legenda"><li><span style="background:#D70000"></span>Fraude acusada: <b id="l_vp"></b></li><li><span style="background:#132190"></span>Honesto acusado: <b id="l_fp"></b></li><li><span style="background:#fff;border:3px solid #D70000"></span>Fraude que passou: <b id="l_fn"></b></li><li><span style="background:#C9D3E6"></span>Honesto aprovado: <b id="l_vn"></b></li></ul><svg id="fig"></svg><h2 class="sub">Só os alertas</h2><svg id="alertas"></svg><h2 class="sub">E se a fraude fosse mais comum?</h2><svg id="curva"></svg>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><p>O teorema de Bayes faz a mesma contagem, com probabilidades. <em>F</em> é fraude, <em>E</em> é o alerta e a barra sobre <em>F</em> quer dizer “não é fraude”.</p><div class="equacao" id="eq"></div>
+<h2>Três números, três perguntas</h2><ul><li><strong>Taxa-base:</strong> quantos casos existem antes de olhar o alerta?</li><li><strong>Sensibilidade:</strong> dos casos que existem, quantos o sistema acusa?</li><li><strong>Falso alarme:</strong> dos honestos, quantos ele acusa por engano?</li></ul><p>O resultado é tão bom quanto a taxa-base informada. Os valores iniciais são hipotéticos.</p>
+<section class="pensar"><h2>Para pensar</h2><p>A empresa pode aplicar o sistema a todos os pedidos ou só aos que já parecem suspeitos. Qual dos três controles essa escolha muda? O que ela faz com a confiança no alerta?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_01/lab04_monte_carlo.ipynb" download>Notebook da aula 4</a> · <a href="../../../notas/aula_04.md">Nota da aula 4</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

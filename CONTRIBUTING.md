@@ -17,6 +17,14 @@ Alunos e colegas podem apontar erros, sugerir exercícios e propor melhorias. Ab
 - Verifique vazios, tipos e denominador zero antes de calcular.
 - Não apresente número que não tenha saído do código.
 
+## Laboratórios web
+
+- Conta nova entra em `web/nucleo/estatistica.js`, com teste que a compara com o Python.
+- Cada módulo é uma pasta em `web/modulos/`, com `index.html` e `modulo.js`. Use `condicional` como modelo.
+- Depois de criar um módulo, rode `python scripts/gerar_planejamento.py`: os links são gerados.
+- Tudo funciona por teclado, em tela de 360 px e sem acesso à rede. Nada é enviado nem guardado.
+- Execute `npm run lint` e `pytest tests/web`.
+
 ## Notação
 
 - Desvio-padrão amostral, com divisor n − 1. Se usar outro, avise.

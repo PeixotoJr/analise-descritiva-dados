@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é o denominador? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 3</p>
+<h1>Qual é o denominador?</h1>
+</div></header>
+<main>
+<p class="abre">O gerente de logística diz que só 34% dos pedidos atrasados vieram do aplicativo. A diretora diz que 21% dos pedidos do aplicativo atrasam. Os dois números estão certos. O que muda é <strong>quem entra na base da conta</strong>.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Dados</label><select id="base"><option value="canal" selected>Pedidos: canal e atraso</option><option value="nota">Clientes: nota e cancelamento</option><option value="sua">Sua própria tabela</option></select></div><div><label class="nome" for="grupo">Grupo</label><select id="grupo"></select></div><fieldset><legend>Base da conta</legend><label class="opcao"><input type="radio" name="den" value="linha" checked><span><span id="r_linha"></span></span></label><label class="opcao"><input type="radio" name="den" value="coluna"><span><span id="r_coluna"></span></span></label><label class="opcao"><input type="radio" name="den" value="total"><span><span id="r_total"></span></span></label></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<div class="rolar"><table id="tabela"></table></div><p class="dica">Você pode mudar os números da tabela.</p><svg id="barras"></svg>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><p>A barra vertical se lê “sabendo que”. O que vem depois dela é o novo universo, isto é, o denominador.</p><div class="equacao" id="eq"></div>
+<h2>Saber o grupo muda a chance?</h2><p id="indep"></p><p>Quando as duas taxas são iguais, grupo e evento são <strong>independentes</strong>. Em dados reais elas quase nunca são idênticas: diferença pequena pode ser acaso. E associação, por si só, não mostra a causa.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Um jornal publica: “a maioria dos acidentes envolve motoristas experientes”. Qual é o denominador dessa frase? Que outra conta você pediria antes de concluir que a experiência é perigosa?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_01/lab03_probabilidade.ipynb" download>Notebook da aula 3</a> · <a href="../../../notas/aula_03.md">Nota da aula 3</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

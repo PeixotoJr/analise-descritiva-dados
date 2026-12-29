@@ -1,0 +1,91 @@
+/* Laboratórios web da Análise Descritiva de Dados. O azul-claro só decora: não tem contraste para texto. */
+:root { --marinho: #132190; --anil: #004af7; --claro: #87b7fe; --gelo: #e4f2fe; --vermelho: #d70000; --verde: #007a33; --tinta: #1b2140; --cinza: #5b6280; --linha: #c9d3e6; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--tinta); background: #fff; font: 1.0625rem/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+main, .topo > div, footer > div { max-width: 66rem; margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--anil); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .arrastavel:focus-visible { outline: 3px solid var(--anil); outline-offset: 2px; }
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: .5rem; background: #fff; padding: .4rem .8rem; z-index: 2; }
+
+.topo { background: var(--marinho); color: #fff; padding: 1rem 0 1.6rem; }
+.topo a { color: #fff; }
+.topo p { margin: 0; font-size: .95rem; }
+.topo h1 { margin: 1.1rem 0 0; font-size: clamp(1.6rem, 4.5vw, 2.5rem); line-height: 1.15; font-weight: 650; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 1.3rem; color: var(--marinho); margin: 2.4rem 0 .5rem; line-height: 1.25; }
+.sub { font-size: 1.05rem; color: inherit; margin: 1.5rem 0 .5rem; }
+p, li { max-width: 42rem; }
+.abre { font-size: 1.15rem; margin: 1.5rem 0 1.6rem; }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; border: 1px solid var(--linha); border-top: 4px solid var(--marinho); }
+.figura, .controles { grid-row: 1; }
+.controles { grid-column: 2; }
+.figura { grid-column: 1; padding: 1.1rem 1.25rem 1.25rem; min-width: 0; }
+.figura svg { display: block; width: 100%; overflow: visible; }
+.figura svg text { font-size: 13px; fill: var(--tinta); }
+.figura svg text.rotulo { fill: var(--cinza); }
+.figura svg text.forte { font-weight: 650; }
+.figura svg text.branco { fill: #fff; }
+.controles { background: var(--gelo); padding: 1.1rem 1.25rem 1.25rem; display: flex; flex-direction: column; gap: 1.05rem; }
+.controles fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.controles legend, .controles .nome { font-weight: 600; padding: 0; margin-bottom: .25rem; display: block; }
+.controles label.opcao { display: flex; gap: .55rem; align-items: flex-start; padding: .3rem 0; min-height: 1.9rem; }
+.controles input[type=radio], .controles input[type=checkbox] { width: 1.15rem; height: 1.15rem; margin: .2rem 0 0; flex: none; accent-color: var(--marinho); }
+.controles input[type=range] { width: 100%; height: 1.75rem; accent-color: var(--marinho); display: block; margin: 0; }
+.linha-nome { display: flex; justify-content: space-between; gap: .75rem; font-weight: 600; }
+output { font-variant-numeric: tabular-nums; }
+select, textarea, input[type=text], input[type=number] { font: inherit; color: inherit; width: 100%; padding: .4rem .55rem; border: 1px solid var(--cinza); border-radius: 3px; background: #fff; }
+button { font: inherit; font-weight: 600; padding: .5rem .95rem; min-height: 2.6rem; border-radius: 3px; border: 1px solid var(--marinho); background: var(--marinho); color: #fff; cursor: pointer; }
+button.leve { background: #fff; color: var(--marinho); }
+button:disabled { opacity: 1; background: #fff; color: var(--cinza); border-color: var(--linha); cursor: default; }
+.botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dica { font-size: .92rem; color: var(--cinza); margin: .25rem 0 0; }
+.controles .dica { color: #474d6b; }
+#erro { color: var(--vermelho); font-weight: 600; margin: .6rem 0 0; }
+
+.leitura { border-left: 4px solid var(--anil); padding: .1rem 0 .1rem 1rem; margin: 1.3rem 0 0; font-size: 1.1rem; }
+.leitura p { margin: 0 0 .4rem; }
+.numeros { display: flex; flex-wrap: wrap; gap: .4rem 2.2rem; margin: 1rem 0 0; }
+.numeros div { min-width: 6.2rem; }
+.numeros dt { font-size: .92rem; color: var(--cinza); }
+.numeros dd { margin: 0; font-size: 1.45rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.legenda { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: .95rem; margin: 0 0 .7rem; padding: 0; list-style: none; }
+.legenda span { display: inline-block; width: .9rem; height: .9rem; margin-right: .4rem; vertical-align: -.1rem; }
+
+.rolar { overflow-x: auto; }
+td input[type=number] { max-width: 6.5rem; min-width: 4rem; text-align: right; appearance: textfield; -moz-appearance: textfield; }
+td input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .4rem .7rem; text-align: right; border-bottom: 1px solid var(--linha); font-weight: 400; }
+th:first-child, td:first-child { text-align: left; }
+thead th, thead td { font-weight: 600; border-bottom: 2px solid var(--marinho); vertical-align: bottom; }
+.equacao { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+.equacao .katex-display { margin: .6rem 0; text-align: left; }
+.equacao .katex-display > .katex { text-align: left; }
+.pensar { background: var(--gelo); padding: 1.1rem 1.25rem; margin-top: 2.4rem; }
+.pensar h2 { margin-top: 0; }
+.pensar p { margin: 0; }
+footer { margin-top: 3rem; border-top: 1px solid var(--linha); padding: 1.2rem 0 2.5rem; font-size: .95rem; color: var(--cinza); }
+.arrastavel { cursor: grab; touch-action: none; }
+.arrastavel:active { cursor: grabbing; }
+
+.lista { list-style: none; padding: 0; margin: 1.5rem 0; }
+.lista li { max-width: none; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .2rem 1rem; padding: .85rem 0; border-top: 1px solid var(--linha); }
+.lista span { color: var(--cinza); }
+.lista a { font-weight: 650; font-size: 1.1rem; }
+
+/* No celular os controles vêm antes, com o principal encostado no gráfico. */
+@media (max-width: 52rem) {
+  .lab { display: block; }
+  .controles { padding: 1rem; }
+  .figura { padding: 1rem .7rem; }
+  .controles { gap: .8rem; }
+  .controles .principal { order: 1; }
+  th, td { padding: .35rem .3rem; }
+  .rolar table { font-size: .92rem; }
+  #amostra { font-size: .76rem; }
+  #amostra th, #amostra td { padding: .35rem .14rem; }
+  td input[type=number] { min-width: 3.6rem; padding: .35rem .3rem; }
+  .numeros { gap: .4rem 1.4rem; }
+}

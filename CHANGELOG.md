@@ -2,6 +2,18 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.3.0 – 29/12/2026 (Fase 3, primeira entrega; não publicada)
+
+### Acrescentado
+- Nove laboratórios web, de 21 previstos: `condicional`, `bayes`, `limpeza`, `atipicos`, `boxplot`, `correlacao`, `minimos-quadrados`, `corte` e `eixo`. Abrem sem instalação, sem conta e sem internet.
+- Núcleo em JavaScript (`web/nucleo/`), comparado com o pacote Python por teste.
+- Notas das aulas 1 a 6, com os números conferidos por teste.
+- Testes no navegador: controles, celular e acessibilidade.
+- Coluna de notas na tabela do README.
+
+### Material de terceiros
+- KaTeX 0.19.4, licença MIT, em `web/nucleo/katex/`, com as fontes só em woff2.
+
 ## 0.2.0 – 29/12/2026 (Fase 2, não publicada)
 
 ### Acrescentado

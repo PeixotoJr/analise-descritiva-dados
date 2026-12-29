@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que a correlação vê, e o que ela não vê – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 13</p>
+<h1>O que a correlação vê, e o que ela não vê</h1>
+</div></header>
+<main>
+<p class="abre">O <em>r</em> vai de −1 a 1 e mede o quanto dois números andam juntos <strong>em linha reta</strong>. Treine o olho no primeiro modo. No segundo, crie uma situação em que o total diz o contrário de cada grupo.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<fieldset><legend>Modo</legend><label class="opcao"><input type="radio" name="modo" value="olho" checked><span>Adivinhe o r</span></label><label class="opcao"><input type="radio" name="modo" value="simpson"><span>Paradoxo de Simpson</span></label></fieldset><fieldset id="c_olho"><div><div class="linha-nome"><label for="palpite">Seu palpite</label><output for="palpite"></output></div><input type="range" id="palpite" min="-1" max="1" step="0.05" value="0" data-unidade=""></div><div class="botoes" style="margin-top:.8rem"><button type="button" id="conferir">Conferir</button><button type="button" id="novo" class="leve">Novos pontos</button></div></fieldset><fieldset id="c_simpson" hidden><div><div class="linha-nome"><label for="dentro">Tendência dentro de cada grupo</label><output for="dentro"></output></div><input type="range" id="dentro" min="-2" max="2" step="0.25" value="-1" data-unidade=""></div><div><div class="linha-nome"><label for="distancia">Vantagem das lojas grandes</label><output for="distancia"></output></div><input type="range" id="distancia" min="-10" max="10" step="0.5" value="6" data-unidade=""></div></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<ul class="legenda" id="legenda" hidden><li><span style="background:#132190;border-radius:50%"></span>Lojas pequenas</li><li><span style="background:#D70000"></span>Lojas grandes</li><li>Linha tracejada: todas juntas</li></ul><svg id="fig"></svg><div id="placar"><dl class="numeros"><div><dt>Rodadas</dt><dd id="n_rodadas"></dd></div><div><dt>Erro médio</dt><dd id="n_erro"></dd></div><div><dt>Menor erro</dt><dd id="n_melhor"></dd></div></dl></div><div id="tres" hidden><dl class="numeros"><div><dt>r de todas</dt><dd id="n_total"></dd></div><div><dt>r das pequenas</dt><dd id="n_peq"></dd></div><div><dt>r das grandes</dt><dd id="n_gra"></dd></div></dl></div>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>O numerador soma os pares que andam juntos e desconta os que andam ao contrário. A divisão tira a unidade: por isso o <em>r</em> não muda se você trocar reais por mil reais.</p>
+<h2>Três limites</h2><ul><li>Só enxerga linha reta: uma curva em U pode ter <em>r</em> perto de zero.</li><li>Um único ponto extremo pode criar ou destruir a correlação.</li><li>Não diz o porquê. No paradoxo, o porte da loja influencia o desconto e as vendas.</li></ul>
+<section class="pensar"><h2>Para pensar</h2><p>No modo do paradoxo, um relatório mostra só o total. Que decisão sobre desconto a diretoria tomaria? E se visse os dois grupos separados? Que variável do seu trabalho poderia esconder algo assim?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_03/lab13_correlacao.ipynb" download>Notebook da aula 13</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

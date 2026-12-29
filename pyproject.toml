@@ -1,6 +1,6 @@
 [project]
 name = "analise-descritiva-dados"
-version = "0.2.0"
+version = "0.3.0"
 description = "Material da disciplina Análise Descritiva de Dados: do dado bruto à decisão."
 readme = "README.md"
 # NumPy 2.5.3 e SciPy 1.18.1, as versões testadas, exigem Python 3.12 ou superior.
@@ -30,6 +30,7 @@ select = ["E", "F", "W", "I"]
 [tool.ruff.lint.per-file-ignores]
 "scripts/gerar_planejamento.py" = ["E501"]
 "tests/notebooks/casos.py" = ["E501"]
+"tests/web/test_modulos.py" = ["E501"]
 "laboratorios/unidade_01/app_unidade_01.py" = ["E731"]
 
 [tool.pytest.ini_options]

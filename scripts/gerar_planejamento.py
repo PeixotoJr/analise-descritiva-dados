@@ -1,9 +1,10 @@
-"""Fonte única do planejamento: gera os .md de planejamento/ e a tabela de aulas do README.
+"""Fonte única do planejamento: gera os .md de planejamento/, a tabela de aulas do README e os links dos laboratórios web.
 
 Uso: python scripts/gerar_planejamento.py             grava
      python scripts/gerar_planejamento.py --conferir  só verifica se está tudo em dia
 """
 
+import re
 import sys
 from pathlib import Path
 
@@ -124,23 +125,56 @@ def objetivos():
     return "# Objetivos de aprendizagem por aula\n\n" + "\n".join(partes)
 
 
+def arquivo(padrao):
+    """Caminho relativo do primeiro arquivo que combina, ou None. Só se cria link para o que existe."""
+    achado = next(iter(sorted(RAIZ.glob(padrao))), None)
+    return achado and achado.relative_to(RAIZ).as_posix()
+
+
+def materiais(i):
+    return {
+        "nota": arquivo(f"notas/aula_{i:02d}.md"),
+        "notebook": arquivo(f"laboratorios/unidade_0{unidade(i)}/lab{i:02d}_*.ipynb"),
+        "web": arquivo(f"web/modulos/{WEB[i]}/index.html") if i in WEB else None,
+    }
+
+
 def navegacao():
-    """Tabela do README. Só cria link para arquivo que existe."""
-    linhas = ["| Aula | Unidade | Conteúdo | Slides | Notebook | Laboratório web |", "|---|---|---|---|---|---|"]
+    """Tabela do README."""
+    linhas = ["| Aula | Unidade | Conteúdo | Slides | Nota de aula | Notebook | Laboratório web |", "|---|---|---|---|---|---|---|"]
     for i, a in enumerate(AULAS, 1):
-        u = unidade(i)
-        nb = next((RAIZ / f"laboratorios/unidade_0{u}").glob(f"lab{i:02d}_*.ipynb"), None)
-        web = f"web/modulos/{WEB[i]}/index.html" if i in WEB else None
-        cel_web = "—" if web is None else f"[{WEB[i]}]({web})" if (RAIZ / web).exists() else "em desenvolvimento"
-        cel_nb = f"[{nb.stem}]({nb.relative_to(RAIZ).as_posix()})" if nb else "— (banca)"
-        linhas.append(f"| A{i:02d} | {ROMANO[u - 1]} | {barra(a[0])} | aguarda autorização | {cel_nb} | {cel_web} |")
+        m = materiais(i)
+        nota = f"[nota]({m['nota']})" if m["nota"] else "em desenvolvimento"
+        nb = f"[{Path(m['notebook']).stem}]({m['notebook']})" if m["notebook"] else "— (banca)"
+        web = f"[{WEB[i]}]({m['web']})" if m["web"] else "em desenvolvimento" if i in WEB else "—"
+        linhas.append(f"| A{i:02d} | {ROMANO[unidade(i) - 1]} | {barra(a[0])} | aguarda autorização | {nota} | {nb} | {web} |")
     return "\n".join(linhas)
 
 
-def readme():
-    t = (RAIZ / "README.md").read_text(encoding="utf-8")
-    inicio, fim = "<!-- navegacao:inicio -->", "<!-- navegacao:fim -->"
-    return t[: t.index(inicio) + len(inicio)] + "\n" + navegacao() + "\n" + t[t.index(fim) :]
+def entre_marcas(caminho, marca, conteudo):
+    t = caminho.read_text(encoding="utf-8")
+    inicio, fim = f"<!-- {marca}:inicio -->", f"<!-- {marca}:fim -->"
+    return t[: t.index(inicio) + len(inicio)] + "\n" + conteudo + "\n" + t[t.index(fim) :]
+
+
+def paginas_web():
+    """Links de cada laboratório web e a lista de web/index.html."""
+    saidas, itens = {}, []
+    for i, nome in sorted(WEB.items()):
+        m = materiais(i)
+        if not m["web"]:
+            continue
+        links = [f'<a href="../../../{m["notebook"]}" download>Notebook da aula {i}</a>'] + (
+            [f'<a href="../../../{m["nota"]}">Nota da aula {i}</a>'] if m["nota"] else []
+        )
+        pagina = RAIZ / m["web"]
+        saidas[pagina] = entre_marcas(pagina, "links", f"<p>{' · '.join(links)}</p>")
+        titulo = re.search(r"<h1>(.*?)</h1>", saidas[pagina]).group(1)
+        itens.append(f'<li><span>Aula {i}</span><div><a href="modulos/{nome}/index.html">{titulo}</a><br>{AULAS[i - 1][0]}</div></li>')
+    falta = len(WEB) - len(itens)
+    resto = f"\n<p>Mais {falta} laboratórios estão em desenvolvimento.</p>" if falta else ""
+    saidas[RAIZ / "web/index.html"] = entre_marcas(RAIZ / "web/index.html", "lista", '<ul class="lista">\n' + "\n".join(itens) + "\n</ul>" + resto)
+    return saidas
 
 
 def main():
@@ -148,9 +182,10 @@ def main():
         P / "cronograma_36_aulas.md": cronograma(),
         P / "matriz_aulas_slides_laboratorios.md": matriz(),
         P / "objetivos_aprendizagem.md": objetivos(),
-        RAIZ / "README.md": readme(),
+        RAIZ / "README.md": entre_marcas(RAIZ / "README.md", "navegacao", navegacao()),
+        **paginas_web(),
     }
-    velhos = [f.name for f, t in saidas.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
+    velhos = [f.relative_to(RAIZ).as_posix() for f, t in saidas.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
     if "--conferir" in sys.argv:
         print("desatualizados:", velhos or "nenhum")
         return int(bool(velhos))

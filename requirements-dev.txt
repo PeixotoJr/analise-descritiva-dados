@@ -6,3 +6,6 @@ nbformat==5.11.1
 pypdf==6.21.4
 pytest==9.2.0
 ruff==0.17.8
+# Laboratórios web: navegador e acessibilidade. Precisa também do Node.js e do Chrome ou Chromium.
+playwright==1.66.1
+axe-playwright-python==0.1.10
