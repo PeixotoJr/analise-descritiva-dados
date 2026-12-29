@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem escolhe a classe escolhe a história – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 8</p>
+<h1>Quem escolhe a classe escolhe a história</h1>
+</div></header>
+<main>
+<p class="abre">O histograma agrupa os valores em classes e mostra quantos casos caem em cada uma. A <strong>largura da classe</strong> é escolha de quem desenha. Mude a largura dos 3.000 pedidos e descubra o que o primeiro gráfico escondia.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Dados</label><select id="base"><option value="pedido" selected>Valor do pedido (R$)</option><option value="renda">Renda do cliente (R$)</option><option value="idade">Idade do cliente (anos)</option><option value="seus">Seus dados</option></select></div><div id="c_seus" hidden><label class="nome" for="valores">Valores</label><textarea id="valores" rows="3" aria-describedby="v_dica">5, 6, 6, 7, 8, 8, 9, 20, 21, 22, 22, 23, 24, 25</textarea><p class="dica" id="v_dica">De 5 a 200 números, separados por vírgula e espaço.</p></div><label class="opcao"><input type="checkbox" id="separar"><span>Separar por categoria</span></label><div><div class="linha-nome"><label for="inicio">Deslocar o início</label><output for="inicio"></output></div><input type="range" id="inicio" min="0" max="75" step="25" value="0" data-unidade="%"></div><div class="principal"><div class="linha-nome"><label for="largura">Largura da classe</label><output for="largura"></output></div><input data-lista="25;50;100;250;500;1000;2000" type="range" id="largura" min="0" max="6" step="1" value="5" data-unidade=""></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><dl class="numeros"><div><dt>Classes</dt><dd id="n_k"></dd></div><div><dt>Classe com mais casos</dt><dd id="n_maior"></dd></div><div><dt>Média</dt><dd id="n_media"></dd></div><div><dt>Mediana</dt><dd id="n_md"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>Pontos de partida</h2><div class="equacao" id="eq"></div><p id="regras"></p><p>Não existe largura certa. Teste ao menos três, prefira limites redondos e mostre a que revela a estrutura.</p>
+<h2>O que procurar</h2><p>Descreva nesta ordem: centro, espalhamento, forma e pontos estranhos. Dois picos quase sempre querem dizer dois processos misturados: separe os grupos antes de calcular uma média.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Com qual largura o segundo pico dos pedidos aparece? Uma regra única de frete grátis serve aos dois grupos? Que largura você levaria à reunião, e o que diria sobre a escolha?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_02/lab08_histogramas.ipynb" download>Notebook da aula 8</a> · <a href="../../../notas/aula_08.md">Nota da aula 8</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados_valores.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

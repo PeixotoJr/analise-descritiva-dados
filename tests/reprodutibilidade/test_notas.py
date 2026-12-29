@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 from analise import dados, descritiva
 from analise.probabilidade import bayes
@@ -146,7 +147,123 @@ def aula_06():
     ]
 
 
-NUMEROS = {f"aula_{i:02d}": f for i, f in enumerate([aula_01, aula_02, aula_03, aula_04, aula_05, aula_06], 1)}
+def tx(v, casas=1):
+    """Número dentro de fórmula."""
+    return br(v, casas).replace(",", "{,}")
+
+
+def aula_07():
+    c = dados.carregar("clientes.csv")
+    f = c["satisfacao"].value_counts().sort_index()
+    r = f * pd.Series([0.6, 0.4, 0.08, 0.12, 0.45], index=f.index)
+    media, s = (r * r.index).sum() / r.sum(), c["renda_mensal"].std()
+    return [
+        *[f"| {k} | {f[k]} | {100 * r[k] / f[k]:.0f}% | {br(r[k])} |" for k in f.index],
+        f"| | {br(r.sum())} |",
+        tx(100 * r.sum() / 1200),
+        tx(100 * r[5] / r.sum()),
+        pct(f[5] / 1200),
+        pct(r[:2].sum() / r.sum()),
+        pct(f[:2].sum() / 1200),
+        f"{br(media, 2)}. Média verdadeira: {br(c['satisfacao'].mean(), 2)}",
+        f"viés é de cerca de {br(media - c['satisfacao'].mean())}",
+        f"R$ {br(s, 0)}.",
+        f"R$ {br(s / 10, 0)};",
+        f"R$ {br(s / 20, 0)}.",
+    ]
+
+
+def aula_08():
+    x, p = dados.carregar("clientes.csv")["renda_mensal"], dados.carregar("pedidos.csv")["valor_total"]
+    lim = [0, 2000, 4000, 6000, 8000, 12000, 24000]
+    f = np.histogram(x, lim)[0]
+    linhas = [
+        f"| {br(a, 0)} a {br(b, 0)} | {n} | {br(b - a, 0)} | {br(1000 * n / (b - a))} | {pct(q / len(x))} |"
+        for a, b, n, q in zip(lim, lim[1:], f, f.cumsum(), strict=False)
+    ]
+    est = 2000 + (600 - f[0]) / f[1] * 2000
+    assert 0.01 <= est / x.median() - 1 < 0.015 and round(1 / (x >= 8000).mean()) == 12
+    iqr = p.quantile(0.75) - p.quantile(0.25)
+    return [
+        *linhas,
+        f"={br(est, 0)}$",
+        f"R$ {br(x.median(), 0)}",
+        f"R$ {br(2 * iqr / len(p) ** (1 / 3), 0)}",
+        f"{round(np.sqrt(len(p)))} classes",
+        f"{int(np.ceil(1 + np.log2(len(p))))} classes",
+    ]
+
+
+def aula_09():
+    p, r = dados.carregar("pedidos.csv"), dados.carregar("clientes.csv")["renda_mensal"]
+    g = p.groupby("canal").agg(n=("atrasou", "size"), v=("valor_total", "mean"), a=("atrasou", "mean"))
+    v, a = p["valor_total"].mean(), p["atrasou"].mean()
+    return [
+        *[f"| {k} | {br(q.n, 0)} | {br(q.v, 2)} | {pct(q.a)} |" for k, q in g.iterrows()],
+        tx(g["v"].mean(), 2),
+        tx(v, 2),
+        f"sem peso:** {pct(g['a'].mean())}",
+        f"ou {pct(a)}",
+        f"R$ {br(v - g['v'].mean(), 2)}",
+        f"{br(100 * (g['a'].mean() - a))} pontos",
+        f"R$ {br(r.mean(), 0)}",
+        f"R$ {br(r.median(), 0)}",
+        pct((r < r.mean()).mean()),
+    ]
+
+
+def aula_10():
+    p = dados.carregar("pedidos.csv")
+    x = p.loc[p["canal"] == "Loja", "prazo_entrega_dias"]
+    n = {k: int((x > k).sum()) for k in range(1, 6)}
+    assert descritiva.quartis(x)[::2] == (1, 3) and np.sort(x)[int(np.ceil(0.9 * len(x))) - 1] == 4
+    return [
+        *[f"| {k} | {pct((x <= k).mean())} | {n[k]} |" for k in n],
+        f"{br(len(x), 0)} pedidos",
+        f"média é de {br(x.mean())} dias",
+        br(0.9 * len(x)),
+        f"{br((x <= 3).sum(), 0)} em 3 dias e a {br((x <= 4).sum(), 0)} em 4",
+        f"{n[2] - n[4]} decepções a menos",
+        f"só mais {n[4] - n[5]}",
+    ]
+
+
+def aula_11():
+    x = np.array([22, 25, 19, 28, 26])
+    d, loj = descritiva.dispersao(x), dados.carregar("lojas_mensal.csv")
+    c = loj.groupby("loja").agg(area=("area_m2", "first"), m=("consumo_kwh", "mean"), s=("consumo_kwh", "std"))
+    assert c["area"].idxmax() == "L01" and c["area"].idxmin() == "L02" and (c["s"] / c["m"]).idxmax() == "L09"
+    r = dados.carregar("clientes.csv")["renda_mensal"]
+    assert r.mean() - 2 * r.std() < 0
+    return [
+        f"={tx(d['variancia'])}$",
+        f"$s={tx(d['desvio_padrao'])}$",
+        f"CV={tx(100 * d['cv'])}",
+        *[f"{br(c.area[k], 0)} | {br(c.m[k], 0)} | {br(c.s[k], 0)} | {pct(c.s[k] / c.m[k])} |" for k in ("L01", "L09", "L02")],
+    ]
+
+
+def aula_12():
+    p, c = dados.carregar("pedidos.csv"), dados.carregar("clientes.csv")
+    d = p.loc[p["canal"] != "Loja", "prazo_entrega_dias"]
+    series = {"Idade dos clientes": c["idade"], "Prazo à distância": d, "Renda dos clientes": c["renda_mensal"], "Valor do pedido": p["valor_total"]}
+    x = np.array([4, 6, 6, 7, 17.0])
+    m2, m3 = (((x - x.mean()) ** k).mean() for k in (2, 3))
+    assert [d.quantile(q) for q in (0.25, 0.5, 0.75, 0.9)] == [4, 6, 7, 9] and (d >= 9).mean() >= 0.1
+    return [
+        *[f"| {k} | {br(s.skew(), 2)} | {br(s.kurt(), 2).replace('-', '−')} |" for k, s in series.items()],
+        tx(m2),
+        tx(m3),
+        f"={tx(m3 / m2**1.5, 2)}$",
+        f"daria {br(pd.Series(x).skew(), 2)}",
+        f"{br(len(d), 0)} pedidos",
+        f"{(d > 9).sum()} pedidos passaram de 9",
+        f"{br(d.mean())} dias",
+        pct((d > 6).mean()),
+    ]
+
+
+NUMEROS = {n: f for n, f in globals().items() if re.fullmatch(r"aula_\d\d", n)}
 
 
 @pytest.mark.parametrize("nota", NOTAS, ids=lambda f: f.stem)

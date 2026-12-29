@@ -2,6 +2,13 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.4.0 – 29/12/2026 (Fase 3, Unidade II; não publicada)
+
+### Acrescentado
+- Cinco laboratórios web: `amostragem`, `histograma`, `centro`, `dispersao` e `forma`. São 14 de 21.
+- Notas das aulas 7 a 12, com os números conferidos por teste.
+- Classes, modas, assimetria e curtose no núcleo em JavaScript, comparadas com o Python.
+
 ## 0.3.0 – 29/12/2026 (Fase 3, primeira entrega; não publicada)
 
 ### Acrescentado

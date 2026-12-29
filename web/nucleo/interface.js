@@ -18,6 +18,7 @@
   };
 
   ADD.valor = (id) => Number(ADD.el(id).value.toString().replace(",", "."));
+  ADD.daLista = (id) => Number(ADD.el(id).dataset.lista.split(";")[ADD.valor(id)]); // controle que percorre valores fixos
   ADD.escolhido = (nome) => document.querySelector(`input[name="${nome}"]:checked`).value;
   ADD.escrever = (id, texto) => { const e = ADD.el(id); if (e.textContent !== texto) e.textContent = texto; };
 
@@ -42,7 +43,7 @@
       f.querySelectorAll("input[type=range]").forEach((r) => {
         const o = f.querySelector(`output[for="${r.id}"]`);
         if (o) {
-          o.textContent = (r.dataset.antes || "") + ADD.br(Number(r.value), (r.step.split(".")[1] || "").length) + (r.dataset.unidade || "");
+          o.textContent = (r.dataset.antes || "") + (r.dataset.lista ? ADD.br(ADD.daLista(r.id), 0) : ADD.br(Number(r.value), (r.step.split(".")[1] || "").length)) + (r.dataset.unidade || "");
           r.setAttribute("aria-valuetext", o.textContent);
         }
       });
@@ -142,6 +143,14 @@
       e.preventDefault();
       tecla(...d);
       refocar();
+    });
+  };
+
+  /* Barras coladas de um histograma. cor(classe) escolhe o preenchimento. */
+  ADD.histograma = function (t, classes, X, Y, cor) {
+    const vao = Math.abs(X(classes[0].ate) - X(classes[0].de)) > 4 ? 1 : 0;
+    classes.forEach((c) => {
+      if (c.f) t.p("rect", { x: X(c.de) + vao / 2, y: Y(c.f), width: Math.max(0.5, X(c.ate) - X(c.de) - vao), height: Y(0) - Y(c.f), fill: cor(c) });
     });
   };
 

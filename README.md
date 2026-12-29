@@ -3,7 +3,7 @@
 Do dado bruto à decisão: preparar, descrever, relacionar e comunicar.
 Prof. Me. Júlio Peixoto da Silva Júnior. Curso de 72 h, em 36 encontros de 2 h.
 
-> **Fase 3 de 6 em andamento.** Notebooks, dados, listas, guias, aplicativos e o pacote Python estão completos. Há 9 de 21 laboratórios web e as notas da Unidade I. Faltam os demais, o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
+> **Fase 3 de 6 em andamento.** Notebooks, dados, listas, guias, aplicativos e o pacote Python estão completos. Há 14 de 21 laboratórios web e as notas das Unidades I e II. Faltam os demais, o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
 
 A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sintéticos**. Nenhum resultado vale como fato do mercado.
 
@@ -27,12 +27,12 @@ A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sinté
 | A04 | I | Probabilidade II: Bayes, Valor Esperado e Distribuições | aguarda autorização | [nota](notas/aula_04.md) | [lab04_monte_carlo](laboratorios/unidade_01/lab04_monte_carlo.ipynb) | [bayes](web/modulos/bayes/index.html) |
 | A05 | I | Qualidade dos Dados: Erros, Vazios e Repetições | aguarda autorização | [nota](notas/aula_05.md) | [lab05_qualidade](laboratorios/unidade_01/lab05_qualidade.ipynb) | [limpeza](web/modulos/limpeza/index.html) |
 | A06 | I | Outliers, Transformação e Preparação dos Dados | aguarda autorização | [nota](notas/aula_06.md) | [lab06_outliers_transformacao](laboratorios/unidade_01/lab06_outliers_transformacao.ipynb) | [atipicos](web/modulos/atipicos/index.html) |
-| A07 | II | População, Amostra e Frequências | aguarda autorização | em desenvolvimento | [lab07_amostragem](laboratorios/unidade_02/lab07_amostragem.ipynb) | em desenvolvimento |
-| A08 | II | Tabelas e Gráficos da Distribuição | aguarda autorização | em desenvolvimento | [lab08_histogramas](laboratorios/unidade_02/lab08_histogramas.ipynb) | em desenvolvimento |
-| A09 | II | Média, Mediana e Moda | aguarda autorização | em desenvolvimento | [lab09_tendencia_central](laboratorios/unidade_02/lab09_tendencia_central.ipynb) | em desenvolvimento |
-| A10 | II | Quartis, Percentis e Boxplot | aguarda autorização | em desenvolvimento | [lab10_quantis](laboratorios/unidade_02/lab10_quantis.ipynb) | [boxplot](web/modulos/boxplot/index.html) |
-| A11 | II | Variância, Desvio-Padrão e Coeficiente de Variação | aguarda autorização | em desenvolvimento | [lab11_dispersao](laboratorios/unidade_02/lab11_dispersao.ipynb) | em desenvolvimento |
-| A12 | II | Assimetria, Curtose e Parecer Descritivo | aguarda autorização | em desenvolvimento | [lab12_forma](laboratorios/unidade_02/lab12_forma.ipynb) | em desenvolvimento |
+| A07 | II | População, Amostra e Frequências | aguarda autorização | [nota](notas/aula_07.md) | [lab07_amostragem](laboratorios/unidade_02/lab07_amostragem.ipynb) | [amostragem](web/modulos/amostragem/index.html) |
+| A08 | II | Tabelas e Gráficos da Distribuição | aguarda autorização | [nota](notas/aula_08.md) | [lab08_histogramas](laboratorios/unidade_02/lab08_histogramas.ipynb) | [histograma](web/modulos/histograma/index.html) |
+| A09 | II | Média, Mediana e Moda | aguarda autorização | [nota](notas/aula_09.md) | [lab09_tendencia_central](laboratorios/unidade_02/lab09_tendencia_central.ipynb) | [centro](web/modulos/centro/index.html) |
+| A10 | II | Quartis, Percentis e Boxplot | aguarda autorização | [nota](notas/aula_10.md) | [lab10_quantis](laboratorios/unidade_02/lab10_quantis.ipynb) | [boxplot](web/modulos/boxplot/index.html) |
+| A11 | II | Variância, Desvio-Padrão e Coeficiente de Variação | aguarda autorização | [nota](notas/aula_11.md) | [lab11_dispersao](laboratorios/unidade_02/lab11_dispersao.ipynb) | [dispersao](web/modulos/dispersao/index.html) |
+| A12 | II | Assimetria, Curtose e Parecer Descritivo | aguarda autorização | [nota](notas/aula_12.md) | [lab12_forma](laboratorios/unidade_02/lab12_forma.ipynb) | [forma](web/modulos/forma/index.html) |
 | A13 | III | Correlação: Associação não é Causa | aguarda autorização | em desenvolvimento | [lab13_correlacao](laboratorios/unidade_03/lab13_correlacao.ipynb) | [correlacao](web/modulos/correlacao/index.html) |
 | A14 | III | Regressão Linear Simples e Mínimos Quadrados | aguarda autorização | em desenvolvimento | [lab14_mqo](laboratorios/unidade_03/lab14_mqo.ipynb) | [minimos-quadrados](web/modulos/minimos-quadrados/index.html) |
 | A15 | III | Ajuste e Inferência na Regressão | aguarda autorização | em desenvolvimento | [lab15_inferencia](laboratorios/unidade_03/lab15_inferencia.ipynb) | em desenvolvimento |

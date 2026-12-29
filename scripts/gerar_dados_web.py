@@ -1,6 +1,10 @@
 """Leva os dados do curso aos laboratórios web. Uso: python scripts/gerar_dados_web.py
 
-web/nucleo/dados.js: tabelas e resumos pequenos. web/nucleo/dados_pedidos_bruto.js: a base bruta, só para o módulo de limpeza.
+Grava em web/nucleo/:
+    dados.js               tabelas e resumos pequenos
+    dados_valores.js       colunas inteiras, para desenhar distribuições
+    dados_pedidos_bruto.js a base bruta, só para o módulo de limpeza
+
 São arquivos .js, e não .json, porque assim os laboratórios abrem com dois cliques, sem servidor.
 """
 
@@ -68,6 +72,21 @@ def bruto():
     return saida
 
 
+def valores():
+    """Colunas inteiras, para os módulos que desenham distribuições."""
+    ped, cli, lojas = (pd.read_csv(D / f"{n}.csv") for n in ("pedidos", "clientes", "lojas_mensal"))
+    categorias = sorted(ped["categoria"].unique())
+    return {
+        "pedido": ped["valor_total"].tolist(),
+        "categoria": ped["categoria"].map(categorias.index).tolist(),
+        "categorias": categorias,
+        "idade": cli["idade"].tolist(),
+        "renda": cli["renda_mensal"].tolist(),
+        "satisfacao": cli["satisfacao"].tolist(),
+        "receita": lojas["receita_mil"].tolist(),
+    }
+
+
 def gravar(nome, chave, conteudo):
     texto = json.dumps(conteudo, ensure_ascii=False, separators=(",", ":"))
     (SAIDA / nome).write_text(f"{AVISO}window.ADD = window.ADD || {{}};\nwindow.ADD.{chave} = {texto};\n", encoding="utf-8")
@@ -76,4 +95,5 @@ def gravar(nome, chave, conteudo):
 
 if __name__ == "__main__":
     gravar("dados.js", "DADOS", dados())
+    gravar("dados_valores.js", "VALORES", valores())
     gravar("dados_pedidos_bruto.js", "BRUTO", bruto())

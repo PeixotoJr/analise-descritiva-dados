@@ -87,3 +87,4 @@ Outlier é sempre relativo a um grupo. Um pedido de R$ 900 é estranho em utilid
 - Exercícios: [lista da Unidade I](../atividades/lista_unidade_01.md), questões 24 a 28
 - Convenções: [quartis e desvio-padrão](../docs/convencoes-de-calculo.md)
 - Leituras: Levine, Stephan e Szabat (2016), Tukey (1977) e Wickham (2014), na [bibliografia da unidade](../referencias/bibliografia_unidade_01.md)
+- Próxima: [aula 7](aula_07.md)

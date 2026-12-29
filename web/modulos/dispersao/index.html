@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O desvio-padrão, quadrado por quadrado – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 11</p>
+<h1>O desvio-padrão, quadrado por quadrado</h1>
+</div></header>
+<main>
+<p class="abre">Duas lojas vendem em média R$ 50 mil por semana. Uma quase não varia; a outra tira o sono do gerente. O desvio-padrão (<em>standard deviation</em>) mede isso. Construa-o em cinco passos ou arraste as semanas.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Vendas da semana (R$ mil)</label><select id="base"><option value="b" selected>Loja B</option><option value="a">Loja A</option><option value="seus">Seus dados</option></select></div><div id="c_seus" hidden><label class="nome" for="valores">Valores</label><textarea id="valores" rows="2" aria-describedby="v_dica">18, 25, 21, 40, 26, 20</textarea><p class="dica" id="v_dica">De 2 a 12 números positivos, separados por vírgula e espaço.</p></div><fieldset><legend>Dividir por</legend><label class="opcao"><input type="radio" name="div" value="n1" checked><span>n − 1, para amostra</span></label><label class="opcao"><input type="radio" name="div" value="n"><span>n, para população inteira</span></label></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><p id="passo_txt" aria-live="polite"></p><div class="botoes"><button type="button" id="antes" class="leve">Anterior</button><button type="button" id="depois">Próximo passo</button><button type="button" id="tudo" class="leve">Ver tudo</button></div><dl class="numeros"><div><dt>Média</dt><dd id="n_media"></dd></div><div><dt>Soma dos quadrados</dt><dd id="n_sq"></dd></div><div><dt>Variância</dt><dd id="n_var"></dd></div><div><dt>Desvio-padrão</dt><dd id="n_s"></dd></div><div><dt>CV</dt><dd id="n_cv"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>O quadrado evita que desvios para cima e para baixo se anulem. A raiz devolve a unidade original. Divide-se por <em>n</em> − 1 porque a amostra mede os desvios a partir da própria média, o que os deixa pequenos demais.</p>
+<h2>Desvio-padrão ou CV?</h2><p>O desvio-padrão está em reais: serve para dimensionar a folga de caixa. O coeficiente de variação (CV) divide pelo tamanho típico: serve para comparar lojas de portes diferentes. Só use o CV em escala de razão, com média longe de zero.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Mova uma semana só até o desvio-padrão dobrar. Se essa semana foi o Natal, a variação é surpresa ou calendário? O que muda na decisão sobre a reserva de caixa?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_02/lab11_dispersao.ipynb" download>Notebook da aula 11</a> · <a href="../../../notas/aula_11.md">Nota da aula 11</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

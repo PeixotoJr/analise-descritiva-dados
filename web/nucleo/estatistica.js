@@ -74,6 +74,39 @@
     return { b0, b1, sq: somaQuadrados(x, y, b0, b1) };
   }
 
+  /* Valores mais frequentes. Sem repetição, a lista fica vazia. */
+  function modas(x) {
+    const vezes = new Map();
+    numeros(x).forEach((v) => vezes.set(v, (vezes.get(v) || 0) + 1));
+    const maior = Math.max(...vezes.values());
+    return maior > 1 ? ordenar([...vezes].filter(([, n]) => n === maior).map(([v]) => v)) : [];
+  }
+
+  /* Assimetria e excesso de curtose com a correção de amostra usada por pandas e Excel. A normal tem zero nas duas. */
+  function forma(x) {
+    numeros(x, 4);
+    const n = x.length, z = escoresZ(x), s3 = soma(z.map((v) => v ** 3)), s4 = soma(z.map((v) => v ** 4));
+    return {
+      assimetria: (n / ((n - 1) * (n - 2))) * s3,
+      curtose: ((n * (n + 1)) / ((n - 1) * (n - 2) * (n - 3))) * s4 - (3 * (n - 1) ** 2) / ((n - 2) * (n - 3)),
+    };
+  }
+
+  /* Classes de mesma largura. Cada uma inclui o limite inferior e exclui o superior. */
+  function classes(x, largura, inicio) {
+    if (!(largura > 0)) throw new Error("A largura da classe deve ser positiva.");
+    const i = numeros(x).map((v) => Math.floor((v - inicio) / largura + 1e-9)), primeira = Math.min(...i), k = Math.max(...i) - primeira + 1;
+    if (k > 2000) throw new Error("São classes demais. Use uma largura maior.");
+    const r = Array.from({ length: k }, (_, j) => ({ de: inicio + (primeira + j) * largura, ate: inicio + (primeira + j + 1) * largura, f: 0 }));
+    i.forEach((j) => { r[j - primeira].f++; });
+    return r;
+  }
+  const sturges = (n) => Math.ceil(1 + Math.log2(n));
+  function freedmanDiaconis(x) {
+    const [q1, , q3] = quartis(x, "interpolacao");
+    return (2 * (q3 - q1)) / Math.cbrt(x.length);
+  }
+
   /* P(evento | condição) a partir de contagens. */
   function condicional(casos, base) {
     if (!(casos >= 0) || casos > base) throw new Error("Os casos devem estar entre zero e a base.");
@@ -140,7 +173,7 @@
     return x;
   }
 
-  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, somas, correlacao, somaQuadrados, minimosQuadrados, condicional, bayes, confusao, medidas, ganho, distorcao, sorteador, br, pct, lerNumeros };
+  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, modas, forma, classes, sturges, freedmanDiaconis, somas, correlacao, somaQuadrados, minimosQuadrados, condicional, bayes, confusao, medidas, ganho, distorcao, sorteador, br, pct, lerNumeros };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.ADD = Object.assign(raiz.ADD || {}, api);
 })(typeof window !== "undefined" ? window : globalThis);

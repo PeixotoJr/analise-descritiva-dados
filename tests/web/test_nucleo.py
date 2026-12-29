@@ -40,6 +40,33 @@ def test_medidas(x):
     assert r["c"] == pytest.approx(descritiva.cercas(x, 2))
 
 
+def test_modas():
+    assert js("[A.modas([2, 3, 3, 4]), A.modas([1, 1, 2, 2, 3]), A.modas([1, 2, 3])]") == [[3], [1, 2], []]
+
+
+@pytest.mark.parametrize("coluna", ["idade", "renda_mensal", "sorteio"])
+def test_forma(coluna):
+    x = rng.gamma(2, 10, 200).tolist() if coluna == "sorteio" else dados.carregar("clientes.csv")[coluna].tolist()
+    ref = descritiva.forma(x)
+    r = js("A.forma(d.x)", x=x)
+    assert (r["assimetria"], r["curtose"]) == pytest.approx((ref["assimetria"], ref["excesso_curtose"]))
+
+
+@pytest.mark.parametrize("largura,inicio", [(100, 0), (250, 0), (1000, 250), (115.5, 0)])
+def test_classes_iguais_ao_numpy(largura, inicio):
+    x = dados.carregar("pedidos.csv")["valor_total"].tolist()
+    r = js("A.classes(d.x, d.l, d.i)", x=x, l=largura, i=inicio)
+    f, _ = np.histogram(x, [c["de"] for c in r] + [r[-1]["ate"]])
+    assert [c["f"] for c in r] == f.tolist() and sum(f) == len(x)
+    assert js("A.classes([0.1, 0.2, 0.3], 0.1, 0).map((c) => c.f)") == [1, 1, 1]  # limites decimais não trocam de classe
+
+
+def test_regras_de_classes():
+    x = dados.carregar("pedidos.csv")["valor_total"]
+    iqr = x.quantile(0.75) - x.quantile(0.25)
+    assert js("A.sturges(3000)") == 13 and js("A.freedmanDiaconis(d.x)", x=x.tolist()) == pytest.approx(2 * iqr / 3000 ** (1 / 3))
+
+
 def test_escore_z():
     x = AMOSTRAS[0]
     assert js("A.escoresZ(d.x)", x=x) == pytest.approx(stats.zscore(x, ddof=1).tolist())
@@ -127,6 +154,10 @@ def test_le_numeros_digitados(texto):
         "A.distorcao(5, 5)",
         "A.quartis([1, 2], 'outro')",
         "A.lerNumeros('2, x')",
+        "A.forma([1, 1, 1, 1])",
+        "A.forma([1, 2, 3])",
+        "A.classes([1, 2], 0, 0)",
+        "A.classes([0, 1e6], 1, 0)",
     ],
 )
 def test_casos_extremos_avisam(codigo):

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mais respostas resolvem? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 7</p>
+<h1>Mais respostas resolvem?</h1>
+</div></header>
+<main>
+<p class="abre">A Rede Aroeira quer saber a satisfação média dos seus 1.200 clientes. Aqui conhecemos a resposta certa, <strong>3,67</strong>, e podemos ver quanto cada pesquisa erra. Sorteie muitas pesquisas e compare dois erros bem diferentes: o do acaso e o da seleção.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<fieldset><legend>Quem entra na pesquisa</legend><label class="opcao"><input type="radio" name="quem" value="todos" checked><span>Todo convidado responde</span></label><label class="opcao"><input type="radio" name="quem" value="alguns"><span>Quem ama ou odeia responde mais</span></label></fieldset><div id="c_forca" hidden><div><div class="linha-nome"><label for="forca">Força dessa diferença</label><output for="forca"></output></div><input type="range" id="forca" min="0" max="100" step="10" value="100" data-unidade="%"></div></div><div class="principal"><div class="linha-nome"><label for="n">Clientes convidados</label><output for="n"></output></div><input data-lista="10;25;50;100;200;400;800;1200" type="range" id="n" min="0" max="7" step="1" value="3" data-unidade=""></div><div class="botoes principal"><button type="button" id="uma" class="leve">Mais uma</button><button type="button" id="cem">Mais 200</button></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<h2 class="sub">A última pesquisa</h2><ul class="legenda"><li><span style="background:#132190"></span>Quem respondeu</li><li><span style="background:#fff;border:2px solid #5B6280"></span>Todos os clientes</li></ul><svg id="fig"></svg><h2 class="sub">A média de cada pesquisa</h2><svg id="medias"></svg><dl class="numeros"><div><dt>Pesquisas</dt><dd id="n_pesq"></dd></div><div><dt>Respostas, em média</dt><dd id="n_resp"></dd></div><div><dt>Viés</dt><dd id="n_vies"></dd></div><div><dt>Oscilação</dt><dd id="n_osc"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>A raiz explica por que precisão custa caro: para cortar a oscilação pela metade, é preciso quadruplicar as respostas. A fórmula supõe uma população muito maior que a amostra. Quando se ouve boa parte dos clientes, a oscilação real é menor.</p>
+<h2>Dois erros, dois remédios</h2><ul><li><strong>Erro amostral:</strong> vem do sorteio, vai para qualquer lado e diminui com mais respostas.</li><li><strong>Viés:</strong> vem de quem fica de fora, puxa sempre para o mesmo lado e não diminui com mais convites.</li></ul>
+<section class="pensar"><h2>Para pensar</h2><p>Escolha “Quem ama ou odeia responde mais” e convide os 1.200 clientes. A pesquisa ficou melhor ou só mais confiante? Se você tivesse verba para mais 500 convites, em que a gastaria?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_02/lab07_amostragem.ipynb" download>Notebook da aula 7</a> · <a href="../../../notas/aula_07.md">Nota da aula 7</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados_valores.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

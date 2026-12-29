@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é o cliente típico? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 9</p>
+<h1>Qual é o cliente típico?</h1>
+</div></header>
+<main>
+<p class="abre">Média, mediana e moda respondem à mesma pergunta de três jeitos. Arraste um cliente para longe e veja <strong>qual medida vai atrás dele</strong>.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Dados</label><select id="base"><option value="cinco" selected>Cinco clientes (R$ mil)</option><option value="seis">Chega um milionário</option><option value="seus">Seus dados</option></select></div><div id="c_seus" hidden><label class="nome" for="valores">Valores</label><textarea id="valores" rows="3" aria-describedby="v_dica">12, 14, 14, 15, 17, 18, 21, 22</textarea><p class="dica" id="v_dica">De 3 a 30 números, separados por vírgula e espaço.</p></div><div class="botoes"><button type="button" id="mais" class="leve">Mais um cliente</button><button type="button" id="menos" class="leve">Tirar o maior</button></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><dl class="numeros"><div><dt>Média</dt><dd id="n_media"></dd></div><div><dt>Mediana</dt><dd id="n_md"></dd></div><div><dt>Moda</dt><dd id="n_moda"></dd></div><div><dt>Soma dos valores</dt><dd id="n_total"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>A média é o ponto de equilíbrio: as distâncias de um lado e do outro sempre se anulam. A mediana só conta quantos casos há de cada lado, e não a que distância estão.</p>
+<h2>Que medida usar?</h2><ul><li><strong>Para o total</strong> (folha, receita, estoque): a média. Só ela, vezes o número de casos, devolve a soma.</li><li><strong>Para o típico</strong>, com cauda longa: a mediana.</li><li><strong>Para o mais comum</strong> (tamanho, cor, canal): a moda.</li></ul>
+<section class="pensar"><h2>Para pensar</h2><p>Uma notícia fala da “renda média do brasileiro”. Quem puxa esse número para cima? Que medida você usaria para descrever a maioria, e qual usaria para estimar quanto o país pode gastar?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_02/lab09_tendencia_central.ipynb" download>Notebook da aula 9</a> · <a href="../../../notas/aula_09.md">Nota da aula 9</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

@@ -67,7 +67,8 @@ def test_todos_os_controles(abrir, modulo):
         elif c["tipo"] == "radio":
             marcar(pg, c["nome"], c["valor"])
         elif c["tipo"] == "checkbox":
-            pg.locator(f"#{c['id']}").click()
+            caixa = pg.locator(f"#{c['id']}")
+            caixa.click() if caixa.is_enabled() else mudar(pg, c["id"], True)
         elif c["ops"]:
             for v in c["ops"]:
                 mudar(pg, c["id"], v)
@@ -271,10 +272,93 @@ def test_atipicos(abrir):
     assert "5 a 40" in texto(pg, "erro")
 
 
+def numero(pg, id_):
+    return float(re.sub(r"[^\d,−]", "", texto(pg, id_)).replace(",", ".").replace("−", "-"))
+
+
+def test_amostragem(abrir):
+    """O sorteio não tem viés e oscila como s/raiz(n); o viés não some com mais convites."""
+    pg = abrir("amostragem")
+    c = pd.read_csv(RAIZ / "datasets/clientes.csv")["satisfacao"]
+    pg.locator("#cem").click()
+    assert texto(pg, "n_pesq") == "400" and abs(numero(pg, "n_vies")) <= 0.02
+    assert numero(pg, "n_osc") == pytest.approx(c.std() / 10 * np.sqrt(1 - 100 / 1200), abs=0.012)
+    pg.locator("#uma").click()
+    assert texto(pg, "n_pesq") == "401"
+    chance = c.map(dict(zip(range(1, 6), [0.6, 0.4, 0.08, 0.12, 0.45])))
+    esperado, osc = (c * chance).sum() / chance.sum() - c.mean(), []
+    marcar(pg, "quem", "alguns")
+    for i in ("4", "7"):  # 200 e 1.200 convites
+        mudar(pg, "n", i)
+        assert numero(pg, "n_vies") == pytest.approx(esperado, abs=0.04)
+        osc.append(numero(pg, "n_osc"))
+    assert osc[1] < 0.6 * osc[0]
+    mudar(pg, "forca", 0)
+    assert abs(numero(pg, "n_vies")) <= 0.03
+
+
+def test_histograma(abrir):
+    pg = abrir("histograma")
+    x = pd.read_csv(RAIZ / "datasets/pedidos.csv")["valor_total"]
+    assert texto(pg, "n_k") == "7" and f"{br(100 * (x < 1000).mean())}%" in texto(pg, "leitura")
+    mudar(pg, "largura", 2)
+    assert texto(pg, "n_k") == str(int(x.max() // 100 - x.min() // 100) + 1)
+    pg.locator("#separar").click()
+    assert "Cada categoria" in texto(pg, "leitura2") and pg.locator("#fig .forte").count() == 4
+    mudar(pg, "base", "seus")
+    assert texto(pg, "n_md") == "14,5"
+    pg.locator("#valores").fill("1, 2")
+    assert "5 a 200" in texto(pg, "erro")
+
+
+def test_centro(abrir):
+    """Exemplo 1 da aula 9."""
+    pg = abrir("centro")
+    assert [texto(pg, i) for i in ("n_media", "n_md", "n_moda")] == ["3,4", "3,0", "3"]
+    mudar(pg, "base", "seis")
+    assert [texto(pg, i) for i in ("n_media", "n_md", "n_moda")] == ["19,5", "3,5", "3"]
+    pg.locator("#menos").click()
+    assert texto(pg, "n_media") == "3,4"
+    pg.locator('[data-chave="v0"]').focus()
+    pg.keyboard.press("ArrowRight")
+    assert texto(pg, "n_total") == "17,5"
+
+
+def test_dispersao(abrir):
+    """Exemplo 1 da aula 11."""
+    pg = abrir("dispersao")
+    for _ in range(5):
+        pg.locator("#depois").click()
+    assert [texto(pg, i) for i in ("n_media", "n_sq", "n_var", "n_s", "n_cv")] == ["50,0", "1.000,0", "250,0", "15,8", "31,6%"]
+    marcar(pg, "div", "n")
+    assert texto(pg, "n_var") == "200,0"
+    marcar(pg, "div", "n1")
+    mudar(pg, "base", "a")
+    pg.locator("#tudo").click() if pg.locator("#tudo").is_enabled() else None
+    assert [texto(pg, i) for i in ("n_var", "n_s")] == ["1,5", "1,2"]
+    mudar(pg, "base", "seus")
+    pg.locator("#valores").fill("0, 0, 0")
+    assert texto(pg, "n_cv") == "–" and "não há variação" in texto(pg, "leitura")
+
+
+def test_forma(abrir):
+    pg = abrir("forma")
+    assert abs(numero(pg, "n_as")) < 0.15 and abs(numero(pg, "n_cu")) < 0.3
+    for assim, cauda in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1)):
+        mudar(pg, "assim", assim)
+        mudar(pg, "cauda", cauda)
+        assert (texto(pg, "n_media"), texto(pg, "n_s")) == ("50,0", "10,0")
+        assert numero(pg, "n_as") * assim > 0.5 * abs(assim) - 0.01
+        assert cauda == 0 or numero(pg, "n_cu") * cauda > 0.3
+    x = pd.read_csv(RAIZ / "datasets/clientes.csv")["renda_mensal"]
+    mudar(pg, "base", "renda")
+    assert [texto(pg, i) for i in ("n_media", "n_md", "n_as", "n_cu")] == [br(x.mean(), 0), br(x.median(), 0), br(x.skew(), 2), br(x.kurt(), 2)]
+
+
 def test_dados_em_dia():
     """Se falhar: python scripts/gerar_dados_web.py."""
     import gerar_dados_web as g
 
-    for nome, conteudo in (("dados.js", g.dados()), ("dados_pedidos_bruto.js", g.bruto())):
+    for nome, conteudo in (("dados.js", g.dados()), ("dados_valores.js", g.valores()), ("dados_pedidos_bruto.js", g.bruto())):
         t = (RAIZ / "web/nucleo" / nome).read_text(encoding="utf-8")
         assert json.loads(t[t.index(" = {", t.index("window.ADD.")) + 3 : t.rindex(";")]) == json.loads(json.dumps(conteudo, ensure_ascii=False)), nome

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesma média, mesmo desvio, outra história – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 12</p>
+<h1>Mesma média, mesmo desvio, outra história</h1>
+</div></header>
+<main>
+<p class="abre">Média e desvio-padrão não contam tudo. Aqui eles ficam <strong>presos em 50 e 10</strong>. Mova a assimetria e as caudas e veja quantas distribuições diferentes cabem no mesmo resumo.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Dados</label><select id="base"><option value="monte" selected>Monte a sua</option><option value="idade">Idade dos clientes (anos)</option><option value="renda">Renda dos clientes (R$)</option><option value="pedido">Valor do pedido (R$)</option><option value="receita">Receita das lojas (R$ mil)</option></select></div><div><div class="linha-nome"><label for="casos">Quantidade de casos</label><output for="casos"></output></div><input data-lista="30;100;300;1000;3000" type="range" id="casos" min="0" max="4" step="1" value="4" data-unidade=""></div><div class="principal" id="c_forma"><div><div class="linha-nome"><label for="assim">Lado da cauda</label><output for="assim"></output></div><input type="range" id="assim" min="-1" max="1" step="0.1" value="0" data-unidade=""></div><div><div class="linha-nome"><label for="cauda">Peso das caudas</label><output for="cauda"></output></div><input type="range" id="cauda" min="-1" max="1" step="0.1" value="0" data-unidade=""></div></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<ul class="legenda"><li><span style="background:#D70000"></span>Média</li><li><span style="background:#007A33"></span>Mediana</li><li><span style="background:#87B7FE"></span>A mais de 3 desvios da média</li></ul><svg id="fig"></svg><dl class="numeros"><div><dt>Média</dt><dd id="n_media"></dd></div><div><dt>Desvio-padrão</dt><dd id="n_s"></dd></div><div><dt>Mediana</dt><dd id="n_md"></dd></div><div><dt>Assimetria</dt><dd id="n_as"></dd></div><div><dt>Excesso de curtose</dt><dd id="n_cu"></dd></div><div><dt>Além de 3 desvios</dt><dd id="n_fora"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>O cubo guarda o sinal: por isso a assimetria diz o lado da cauda. A quarta potência só dá peso a quem está muito longe: por isso a curtose mede <strong>caudas</strong>, e não a altura do pico. A normal tem zero nas duas. Os valores acima usam a mesma correção de amostra do pandas e do Excel.</p>
+<h2>Da forma à decisão</h2><ul><li><strong>Cauda à direita</strong> (dinheiro, tempo): use mediana e percentis.</li><li><strong>Caudas pesadas:</strong> extremos virão mais vezes do que a normal prevê. Reserve folga.</li><li><strong>Dois picos:</strong> são dois processos. Separe os grupos.</li></ul>
+<section class="pensar"><h2>Para pensar</h2><p>Deixe os dois controles no zero e reduza para 30 casos. A assimetria e a curtose continuam em zero? O que isso diz sobre um relatório que tira conclusões de forma com poucos dados?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_02/lab12_forma.ipynb" download>Notebook da aula 12</a> · <a href="../../../notas/aula_12.md">Nota da aula 12</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados_valores.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

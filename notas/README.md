@@ -10,7 +10,13 @@ Uma página por aula, para ler antes ou depois do encontro. Complementam os slid
 | [4](aula_04.md) | Probabilidade II: Bayes, valor esperado e distribuições |
 | [5](aula_05.md) | Qualidade dos dados: erros, vazios e repetições |
 | [6](aula_06.md) | Outliers, transformação e preparação dos dados |
+| [7](aula_07.md) | População, amostra e frequências |
+| [8](aula_08.md) | Tabelas e gráficos da distribuição |
+| [9](aula_09.md) | Média, mediana e moda |
+| [10](aula_10.md) | Quartis, percentis e boxplot |
+| [11](aula_11.md) | Variância, desvio-padrão e coeficiente de variação |
+| [12](aula_12.md) | Assimetria, curtose e parecer descritivo |
 
-As notas das Unidades II a IV estão em desenvolvimento.
+As notas das Unidades III e IV estão em desenvolvimento.
 
 A Rede Aroeira é fictícia, e seus dados são sintéticos. Os números citados são conferidos por teste automático.
