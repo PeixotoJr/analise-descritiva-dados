@@ -3,7 +3,7 @@
 Do dado bruto à decisão: preparar, descrever, relacionar e comunicar.
 Prof. Me. Júlio Peixoto da Silva Júnior. Curso de 72 h, em 36 encontros de 2 h.
 
-> **Fase 3 de 6 em andamento.** Notebooks, dados, listas, guias, aplicativos e o pacote Python estão completos. Há 17 de 21 laboratórios web e as notas das Unidades I a III. Faltam os demais, o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
+> **Fase 3 de 6 concluída.** Notebooks, dados, listas, guias, aplicativos, o pacote Python, os 21 laboratórios web e as notas das 36 aulas estão completos. Faltam o portal e a automação. Os slides aguardam a autorização da UNIFOR para publicar o template.
 
 A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sintéticos**. Nenhum resultado vale como fato do mercado.
 
@@ -41,22 +41,22 @@ A empresa dos exemplos, a **Rede Aroeira, é fictícia, e seus dados são sinté
 | A18 | III | Multicolinearidade e Escolha do Modelo | aguarda autorização | [nota](notas/aula_18.md) | [lab18_multicolinearidade](laboratorios/unidade_03/lab18_multicolinearidade.ipynb) | — |
 | A19 | III | Regressão Logística: Sigmoide e Chances | aguarda autorização | [nota](notas/aula_19.md) | [lab19_logistica](laboratorios/unidade_03/lab19_logistica.ipynb) | [logistica](web/modulos/logistica/index.html) |
 | A20 | III | Matriz de Confusão, Corte e Responsabilidade | aguarda autorização | [nota](notas/aula_20.md) | [lab20_matriz_confusao](laboratorios/unidade_03/lab20_matriz_confusao.ipynb) | [corte](web/modulos/corte/index.html) |
-| A21 | IV | Fundamentos da Visualização e Percepção | aguarda autorização | em desenvolvimento | [lab21_percepcao](laboratorios/unidade_04/lab21_percepcao.ipynb) | em desenvolvimento |
-| A22 | IV | Princípios de Design da Informação | aguarda autorização | em desenvolvimento | [lab22_redesenho](laboratorios/unidade_04/lab22_redesenho.ipynb) | — |
-| A23 | IV | A Escolha do Gráfico | aguarda autorização | em desenvolvimento | [lab23_seletor](laboratorios/unidade_04/lab23_seletor.ipynb) | — |
-| A24 | IV | Barras e Linhas | aguarda autorização | em desenvolvimento | [lab24_barras_linhas](laboratorios/unidade_04/lab24_barras_linhas.ipynb) | [eixo](web/modulos/eixo/index.html) |
-| A25 | IV | Histogramas e Distribuições | aguarda autorização | em desenvolvimento | [lab25_distribuicoes](laboratorios/unidade_04/lab25_distribuicoes.ipynb) | — |
-| A26 | IV | Boxplots e Comparação entre Grupos | aguarda autorização | em desenvolvimento | [lab26_boxplots](laboratorios/unidade_04/lab26_boxplots.ipynb) | — |
-| A27 | IV | Dispersão e Mapas de Calor | aguarda autorização | em desenvolvimento | [lab27_relacoes](laboratorios/unidade_04/lab27_relacoes.ipynb) | — |
-| A28 | IV | Cor, Acessibilidade e Gráficos Enganosos | aguarda autorização | em desenvolvimento | [lab28_cor_integridade](laboratorios/unidade_04/lab28_cor_integridade.ipynb) | em desenvolvimento |
-| A29 | IV | Storytelling com Dados | aguarda autorização | em desenvolvimento | [lab29_storytelling](laboratorios/unidade_04/lab29_storytelling.ipynb) | — |
-| A30 | IV | Indicadores de Desempenho (KPIs) | aguarda autorização | em desenvolvimento | [lab30_kpis](laboratorios/unidade_04/lab30_kpis.ipynb) | — |
-| A31 | IV | Design de Dashboards | aguarda autorização | em desenvolvimento | [lab31_layout](laboratorios/unidade_04/lab31_layout.ipynb) | em desenvolvimento |
-| A32 | IV | Dashboards no Data Studio (Looker Studio) | aguarda autorização | em desenvolvimento | [lab32_data_studio](laboratorios/unidade_04/lab32_data_studio.ipynb) | — |
-| A33 | IV | Filtros, Segmentação e Interatividade | aguarda autorização | em desenvolvimento | [lab33_filtros](laboratorios/unidade_04/lab33_filtros.ipynb) | em desenvolvimento |
-| A34 | IV | Painéis por Público e Google AI Studio | aguarda autorização | em desenvolvimento | [lab34_paineis_ia](laboratorios/unidade_04/lab34_paineis_ia.ipynb) | — |
-| A35 | IV | Oficina do Projeto: Validar e Comunicar | aguarda autorização | em desenvolvimento | [lab35_validacao](laboratorios/unidade_04/lab35_validacao.ipynb) | — |
-| A36 | IV | Apresentação dos Projetos e Síntese | aguarda autorização | em desenvolvimento | — (banca) | — |
+| A21 | IV | Fundamentos da Visualização e Percepção | aguarda autorização | [nota](notas/aula_21.md) | [lab21_percepcao](laboratorios/unidade_04/lab21_percepcao.ipynb) | [percepcao](web/modulos/percepcao/index.html) |
+| A22 | IV | Princípios de Design da Informação | aguarda autorização | [nota](notas/aula_22.md) | [lab22_redesenho](laboratorios/unidade_04/lab22_redesenho.ipynb) | — |
+| A23 | IV | A Escolha do Gráfico | aguarda autorização | [nota](notas/aula_23.md) | [lab23_seletor](laboratorios/unidade_04/lab23_seletor.ipynb) | — |
+| A24 | IV | Barras e Linhas | aguarda autorização | [nota](notas/aula_24.md) | [lab24_barras_linhas](laboratorios/unidade_04/lab24_barras_linhas.ipynb) | [eixo](web/modulos/eixo/index.html) |
+| A25 | IV | Histogramas e Distribuições | aguarda autorização | [nota](notas/aula_25.md) | [lab25_distribuicoes](laboratorios/unidade_04/lab25_distribuicoes.ipynb) | — |
+| A26 | IV | Boxplots e Comparação entre Grupos | aguarda autorização | [nota](notas/aula_26.md) | [lab26_boxplots](laboratorios/unidade_04/lab26_boxplots.ipynb) | — |
+| A27 | IV | Dispersão e Mapas de Calor | aguarda autorização | [nota](notas/aula_27.md) | [lab27_relacoes](laboratorios/unidade_04/lab27_relacoes.ipynb) | — |
+| A28 | IV | Cor, Acessibilidade e Gráficos Enganosos | aguarda autorização | [nota](notas/aula_28.md) | [lab28_cor_integridade](laboratorios/unidade_04/lab28_cor_integridade.ipynb) | [cor](web/modulos/cor/index.html) |
+| A29 | IV | Storytelling com Dados | aguarda autorização | [nota](notas/aula_29.md) | [lab29_storytelling](laboratorios/unidade_04/lab29_storytelling.ipynb) | — |
+| A30 | IV | Indicadores de Desempenho (KPIs) | aguarda autorização | [nota](notas/aula_30.md) | [lab30_kpis](laboratorios/unidade_04/lab30_kpis.ipynb) | — |
+| A31 | IV | Design de Dashboards | aguarda autorização | [nota](notas/aula_31.md) | [lab31_layout](laboratorios/unidade_04/lab31_layout.ipynb) | [layout](web/modulos/layout/index.html) |
+| A32 | IV | Dashboards no Data Studio (Looker Studio) | aguarda autorização | [nota](notas/aula_32.md) | [lab32_data_studio](laboratorios/unidade_04/lab32_data_studio.ipynb) | — |
+| A33 | IV | Filtros, Segmentação e Interatividade | aguarda autorização | [nota](notas/aula_33.md) | [lab33_filtros](laboratorios/unidade_04/lab33_filtros.ipynb) | [filtros](web/modulos/filtros/index.html) |
+| A34 | IV | Painéis por Público e Google AI Studio | aguarda autorização | [nota](notas/aula_34.md) | [lab34_paineis_ia](laboratorios/unidade_04/lab34_paineis_ia.ipynb) | — |
+| A35 | IV | Oficina do Projeto: Validar e Comunicar | aguarda autorização | [nota](notas/aula_35.md) | [lab35_validacao](laboratorios/unidade_04/lab35_validacao.ipynb) | — |
+| A36 | IV | Apresentação dos Projetos e Síntese | aguarda autorização | [nota](notas/aula_36.md) | — (banca) | — |
 <!-- navegacao:fim -->
 
 ## Começar

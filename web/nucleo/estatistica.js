@@ -188,6 +188,64 @@
     return v1 / (v1 - inicio);
   }
 
+  /* Intervalo de Wilson para uma proporção: funciona com poucos casos. */
+  function wilson(casos, base, z = 1.959964) {
+    if (!(base > 0) || !(casos >= 0 && casos <= base)) throw new Error("É preciso ter base positiva e casos entre 0 e a base.");
+    const p = casos / base, d = 1 + (z * z) / base, c = (p + (z * z) / (2 * base)) / d, h = (z * Math.sqrt((p * (1 - p)) / base + (z * z) / (4 * base * base))) / d;
+    return [Math.max(0, c - h), Math.min(1, c + h)];
+  }
+
+  /* Cor: luminância e contraste da WCAG 2.1. */
+  function rgbLinear(cor) {
+    if (!/^#[0-9a-f]{6}$/i.test(cor)) throw new Error("Escreva a cor no formato #RRGGBB, como #132190.");
+    return [1, 3, 5].map((i) => parseInt(cor.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  }
+  const luminancia = (cor) => { const [r, g, b] = rgbLinear(cor); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  function contraste(a, b) {
+    const [x, y] = [luminancia(a), luminancia(b)];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  }
+
+  /* Simulação aproximada de daltonismo: Machado, Oliveira e Fernandes (2009), em RGB linear. */
+  const VISAO = {
+    deuteranopia: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+    protanopia: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  };
+  function simularVisao(cor, visao) {
+    const c = rgbLinear(cor);
+    if (visao === "tipica") return cor.toUpperCase();
+    const v = visao === "cinza" ? Array(3).fill(luminancia(cor)) : VISAO[visao].map((l) => l.reduce((s, k, i) => s + k * c[i], 0));
+    return "#" + v.map((x) => Math.min(1, Math.max(0, x))).map((x) => Math.round(255 * (x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)).toString(16).padStart(2, "0").toUpperCase()).join("");
+  }
+
+  /* Distância entre duas cores no espaço CIELAB (delta E de 1976). Perto de zero, parecem iguais. */
+  function lab(cor) {
+    const [r, g, b] = rgbLinear(cor), f = (t) => (t > (6 / 29) ** 3 ? Math.cbrt(t) : t / (3 * (6 / 29) ** 2) + 4 / 29);
+    const x = f((0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047), y = f(0.2126729 * r + 0.7151522 * g + 0.072175 * b), z = f((0.0193339 * r + 0.119192 * g + 0.9503041 * b) / 1.08883);
+    return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+  }
+  const distanciaCor = (a, b) => { const [p, q] = [lab(a), lab(b)]; return Math.hypot(...p.map((v, i) => v - q[i])); };
+
+  /* Conferência de uma tela na grade de 12 colunas. Bloco: { nome, tipo, c, l, w, h }. */
+  function conferirTela(blocos) {
+    const ocupado = new Map(), avisos = new Set(), conta = (...t) => blocos.filter((b) => t.includes(b.tipo)).length, linhas = (...t) => blocos.filter((b) => t.includes(b.tipo)).map((b) => b.l);
+    blocos.forEach(({ nome, c, l, w, h }) => {
+      if (c < 0 || w < 1 || c + w > 12) avisos.add(`“${nome}” sai da grade de 12 colunas`);
+      for (let x = c; x < c + w; x++) for (let y = l; y < l + h; y++) {
+        const k = `${x},${y}`;
+        if (ocupado.has(k) && ocupado.get(k) !== nome) avisos.add(`“${nome}” cobre “${ocupado.get(k)}”`);
+        ocupado.set(k, nome);
+      }
+    });
+    if (conta("cartão") > 5) avisos.add("mais de 5 cartões");
+    if (conta("linha", "barras") > 3) avisos.add("mais de 3 gráficos");
+    if (conta("filtro") > 4) avisos.add("mais de 4 filtros");
+    if (!conta("título")) avisos.add("falta o título com o escopo");
+    const topoC = linhas("cartão"), topoG = linhas("linha", "barras");
+    if (topoC.length && topoG.length && Math.min(...topoC) > Math.min(...topoG)) avisos.add("os cartões estão abaixo dos gráficos");
+    return [...avisos];
+  }
+
   /* Sorteio com semente: a mesma semente repete a mesma sequência. */
   function sorteador(semente) {
     let a = semente >>> 0;
@@ -219,7 +277,7 @@
     return x;
   }
 
-  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, modas, forma, classes, sturges, freedmanDiaconis, somas, correlacao, somaQuadrados, minimosQuadrados, caudasT, tCritico, inferencia, sigmoide, chance, condicional, bayes, confusao, medidas, ganho, distorcao, sorteador, br, pct, lerNumeros };
+  const api = { ordenar, soma, media, mediana, quartis, cercas, desvio, escoresZ, modas, forma, classes, sturges, freedmanDiaconis, somas, correlacao, somaQuadrados, minimosQuadrados, caudasT, tCritico, inferencia, sigmoide, chance, condicional, bayes, confusao, medidas, ganho, distorcao, wilson, luminancia, contraste, simularVisao, distanciaCor, conferirTela, sorteador, br, pct, lerNumeros };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.ADD = Object.assign(raiz.ADD || {}, api);
 })(typeof window !== "undefined" ? window : globalThis);

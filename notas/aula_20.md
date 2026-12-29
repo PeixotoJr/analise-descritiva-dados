@@ -83,3 +83,4 @@ Não pergunte só quanto o modelo acerta. Pergunte o que acontece com quem ele e
 - Notebook: [lab20_matriz_confusao](../laboratorios/unidade_03/lab20_matriz_confusao.ipynb)
 - Exercícios: [lista da Unidade III](../atividades/lista_unidade_03.md), questões 28 a 30
 - Leituras: Belfiore (2015) e a LGPD (Lei nº 13.709/2018), na [bibliografia da unidade](../referencias/bibliografia_unidade_03.md)
+- Próxima: [aula 21](aula_21.md)

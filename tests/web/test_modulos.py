@@ -413,6 +413,76 @@ def test_logistica(abrir):
     assert texto(pg, "n_p") == "7,9%"
 
 
+def test_percepcao(abrir):
+    """Cada bloco de quatro rodadas passa pelos quatro desenhos; o erro é palpite menos valor."""
+    pg = abrir("percepcao")
+    vistos, erros = [], []
+    for _ in range(8):
+        vistos.append(re.search(r", (\w+):", texto(pg, "pergunta")).group(1))
+        mudar(pg, "palpite", 60)
+        pg.locator("#conferir").click()
+        p = int(re.search(r"vale (\d+)%", texto(pg, "leitura")).group(1))
+        assert 20 <= p <= 95 and numero(pg, "n_ult") == 60 - p
+        erros.append(abs(60 - p))
+        assert not pg.locator("#conferir").is_enabled()
+        pg.locator("#proxima").click()
+    assert len(set(vistos[:4])) == len(set(vistos[4:])) == 4
+    assert numero(pg, "n_erro") == pytest.approx(sum(erros) / 8, abs=0.051)
+    pg.locator("button[type=reset]").click()
+    pg.wait_for_function("document.getElementById('n_rod').textContent === '0'")
+
+
+def test_cor(abrir):
+    from analise import graficos
+
+    pg = abrir("cor")
+    assert texto(pg, "n_c") == "2,05" and "não passa" in texto(pg, "n_gra")
+    mudar(pg, "texto", "#132190")
+    assert texto(pg, "n_c") == "12,74"
+    pg.locator("#trocar").click()
+    assert texto(pg, "n_c") == "12,74"
+    mudar(pg, "fundo", "#D70000")
+    assert numero(pg, "n_c") == pytest.approx(graficos.contraste("#FFFFFF", "#D70000"), abs=0.006)
+    marcar(pg, "modo", "visao")
+    assert numero(pg, "n_sim") < 0.5 * numero(pg, "n_tip")  # é o que a nota da aula 28 afirma
+    mudar(pg, "visao", "tipica")
+    assert numero(pg, "n_sim") == numero(pg, "n_tip")
+
+
+def test_layout(abrir):
+    pg = abrir("layout")
+    assert int(texto(pg, "n_prob")) == pg.locator("#avisos li").count() > 3
+    mudar(pg, "base", "bom")
+    assert texto(pg, "n_prob") == "0"
+    mudar(pg, "bloco", "6")  # o cartão da taxa: sem ele, falta uma resposta
+    mudar(pg, "tem", False)
+    assert "cumprimos o prazo" in texto(pg, "avisos")
+    mudar(pg, "tem", True)
+    g = pg.locator('[data-chave="b6"]')
+    g.focus()
+    pg.keyboard.press("ArrowDown")
+    pg.keyboard.press("ArrowDown")
+    assert "cobre" in texto(pg, "avisos")
+    mudar(pg, "celular", True)
+    assert "celular" in texto(pg, "leitura2")
+
+
+def test_filtros(abrir):
+    pg = abrir("filtros")
+    assert texto(pg, "c_valor") == "10,7%" and texto(pg, "n_peq") == "26 de 60"
+    for id_, v in (("canal", "Aplicativo"), ("categoria", "Eletro"), ("cidade", "Maracanaú")):
+        mudar(pg, id_, v)
+    assert texto(pg, "c_valor") == "35,7%" and "de 16% a 61%" in texto(pg, "leitura")
+    mudar(pg, "aviso", True)
+    assert texto(pg, "c_valor") == "5 de 14 pedidos" and texto(pg, "n_rec") == "3"
+    marcar(pg, "dados", "acaso")
+    piores = set()
+    for _ in range(6):
+        piores.add(texto(pg, "leitura2"))
+        pg.locator("#sortear").click()
+    assert len(piores) > 2
+
+
 def test_dados_em_dia():
     """Se falhar: python scripts/gerar_dados_web.py."""
     import gerar_dados_web as g

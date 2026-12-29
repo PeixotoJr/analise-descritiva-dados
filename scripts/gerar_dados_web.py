@@ -35,6 +35,20 @@ def modelo_cancelamento(cli):
     return {"p": m.predict(teste).round(6).tolist(), "y": teste["cancelou"].tolist()}
 
 
+def recortes():
+    """Pedidos e atrasos em cada um dos 60 recortes de canal, categoria e cidade."""
+    p = pd.read_csv(D / "painel" / "painel_pedidos.csv")
+    g = p.groupby(["canal", "categoria", "cidade"])["atrasou"].agg(["size", "sum"]).reset_index()
+    return g.to_numpy().tolist()
+
+
+def tres_lojas(lojas):
+    """Receita média mensal por trimestre de três lojas, em R$ mil."""
+    d = lojas[lojas["loja"].isin(["L01", "L02", "L05"])]
+    t = d.pivot_table(index=pd.PeriodIndex(d["mes"].str[:7], freq="Q").astype(str), columns="loja", values="receita_mil")
+    return {"trimestre": [f"{q[5]}T{q[2:4]}" for q in t.index], **{c: t[c].round(1).tolist() for c in t.columns}}
+
+
 def coeficientes(cli):
     """Modelo da aula 19, ajustado aos 1.200 clientes."""
     m = smf.logit("cancelou ~ satisfacao + reclamacoes + meses_relacionamento + app", cli.assign(app=(cli["canal_preferido"] == "Aplicativo").astype(int))).fit(
@@ -55,6 +69,8 @@ def dados():
         "receita_anual": {a: round(float(v), 4) for a, v in anual.items()},
         "marketing": lojas["marketing_mil"].tolist(),
         "receita": lojas["receita_mil"].tolist(),
+        "recortes": recortes(),
+        "tres_lojas": tres_lojas(lojas),
         "cancelamento": modelo_cancelamento(cli),
         "logistica": coeficientes(cli),
     }

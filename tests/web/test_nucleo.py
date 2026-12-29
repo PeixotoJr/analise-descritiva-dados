@@ -129,6 +129,35 @@ def test_ganho_e_distorcao():
     assert js("A.distorcao(62.66, 62)") == pytest.approx(((v2 - v1) / (v1 - inicio)) / ((v2 - v1) / v1))
 
 
+def test_cor_e_wilson():
+    from analise import graficos, indicadores
+
+    cores = ["#132190", "#D70000", "#00923E", "#87B7FE", "#B8860B", "#FFFFFF", "#000000", "#0A0A0A"]
+    for c in cores:
+        assert js("A.luminancia(d.c)", c=c) == pytest.approx(graficos.luminancia(c))
+        assert js("A.contraste(d.c, '#FFFFFF')", c=c) == pytest.approx(graficos.contraste(c, "#FFFFFF"))
+        for v in graficos.DALTONISMO:
+            assert js("A.simularVisao(d.c, d.v)", c=c, v=v) == graficos.simular_daltonismo(c, v)
+    for k, n in ((5, 14), (0, 9), (110, 515), (7, 7)):
+        assert js("A.wilson(d.k, d.n)", k=k, n=n) == pytest.approx(indicadores.wilson(k, n))
+
+
+def test_distancia_entre_cores():
+    """Valores conhecidos do CIELAB em sRGB, D65: branco tem L = 100; o vermelho puro, (53,24; 80,09; 67,20)."""
+    assert js("A.distanciaCor('#FFFFFF', '#000000')") == pytest.approx(100, abs=0.05)
+    assert js("A.distanciaCor('#FF0000', '#000000')") == pytest.approx(math.sqrt(53.24**2 + 80.09**2 + 67.20**2), abs=0.1)
+    assert js("A.distanciaCor('#123456', '#123456')") == 0
+
+
+def test_conferir_tela():
+    b = lambda nome, tipo, *p: dict(zip("nome tipo c l w h".split(), (nome, tipo, *p), strict=True))  # noqa: E731
+    boa = [b("t", "título", 0, 0, 12, 1), b("k", "cartão", 0, 1, 4, 1), b("g", "linha", 0, 2, 8, 2)]
+    assert js("A.conferirTela(d.b)", b=boa) == []
+    ruim = [b("k", "cartão", 0, 3, 4, 1), b("g", "linha", 0, 0, 8, 2), b("h", "barras", 6, 1, 8, 2)]
+    a = " | ".join(js("A.conferirTela(d.b)", b=ruim))
+    assert all(x in a for x in ("sai da grade", "cobre", "falta o título", "abaixo dos gráficos"))
+
+
 def test_sorteador_repete_e_tem_a_distribuicao_certa():
     s = js("(() => { const f = (k) => { const g = A.sorteador(k); return Array.from({length: 4000}, g.normal); }; return [f(1), f(1), f(2)]; })()")
     assert s[0] == s[1] != s[2]
@@ -182,6 +211,9 @@ def test_le_numeros_digitados(texto):
         "A.tCritico(0.95, 0)",
         "A.inferencia([1, 2], [1, 2])",
         "A.forma([1, 2, 3])",
+        "A.wilson(3, 0)",
+        "A.wilson(5, 3)",
+        "A.luminancia('azul')",
         "A.classes([1, 2], 0, 0)",
         "A.classes([0, 1e6], 1, 0)",
     ],

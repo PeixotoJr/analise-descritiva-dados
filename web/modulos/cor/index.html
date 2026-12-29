@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos conseguem ler o seu gráfico? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 28</p>
+<h1>Todos conseguem ler o seu gráfico?</h1>
+</div></header>
+<main>
+<p class="abre">Uma cor não é boa nem ruim sozinha: o que se avalia é o <strong>par</strong>, texto e fundo. E duas cores fáceis de separar para você podem ser quase iguais para um colega. Teste as suas.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<fieldset><legend>Modo</legend><label class="opcao"><input type="radio" name="modo" value="contraste" checked><span>Contraste</span></label><label class="opcao"><input type="radio" name="modo" value="visao"><span>Daltonismo e cinza</span></label></fieldset><fieldset id="c_con"><div><label class="nome" for="texto">Cor do texto</label><div style="display:grid;grid-template-columns:3.2rem 1fr;gap:.5rem"><input type="color" id="texto_c" value="#87B7FE" aria-label="Cor do texto: escolher na paleta" style="width:100%;height:2.6rem;padding:.15rem"><input type="text" id="texto" value="#87B7FE" maxlength="7" spellcheck="false"></div></div><div style="height:.8rem"></div><div><label class="nome" for="fundo">Cor do fundo</label><div style="display:grid;grid-template-columns:3.2rem 1fr;gap:.5rem"><input type="color" id="fundo_c" value="#FFFFFF" aria-label="Cor do fundo: escolher na paleta" style="width:100%;height:2.6rem;padding:.15rem"><input type="text" id="fundo" value="#FFFFFF" maxlength="7" spellcheck="false"></div></div><div class="botoes" style="margin-top:.8rem"><button type="button" id="trocar" class="leve">Trocar texto e fundo</button></div></fieldset><fieldset id="c_vis" hidden><div><label class="nome" for="paleta">Paleta</label><select id="paleta"><option value="rg" selected>Vermelho, verde e ocre</option><option value="curso">Slides do curso</option><option value="al">Azul e laranja</option><option value="sua">A sua</option></select></div><div id="c_sua" hidden style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem"><input type="color" id="k0" value="#7B2D8B" aria-label="Cor 1" style="width:100%;height:2.6rem;padding:.15rem"><input type="color" id="k1" value="#2E8B57" aria-label="Cor 2" style="width:100%;height:2.6rem;padding:.15rem"><input type="color" id="k2" value="#D2691E" aria-label="Cor 3" style="width:100%;height:2.6rem;padding:.15rem"></div><div style="height:.8rem"></div><div><label class="nome" for="visao">Quem está olhando</label><select id="visao"><option value="deuteranopia" selected>Deuteranopia: verde pouco sensível</option><option value="protanopia">Protanopia: vermelho pouco sensível</option><option value="cinza">Impressão em cinza</option><option value="tipica">Visão típica</option></select></div><label class="opcao"><input type="checkbox" id="reforco"><span>Acrescentar traço e rótulo</span></label></fieldset>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<div id="d_con"><svg id="amostra"></svg><dl class="numeros"><div><dt>Contraste</dt><dd id="n_c"></dd></div><div><dt>Texto normal: 4,5</dt><dd id="n_txt"></dd></div><div><dt>Texto grande e gráficos: 3</dt><dd id="n_gra"></dd></div></dl></div><div id="d_vis" hidden><svg id="linhas"></svg><h2 class="sub">As cores, antes e depois</h2><svg id="pares"></svg><dl class="numeros"><div><dt>Menor distância, visão típica</dt><dd id="n_tip"></dd></div><div><dt>Menor distância, simulada</dt><dd id="n_sim"></dd></div></dl></div>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p><em>L</em> é a luminância relativa, de 0 (preto) a 1 (branco). O contraste vai de 1 a 21. Os mínimos são os da WCAG 2.1, nível AA. A distância entre cores usa o espaço CIELAB: quanto mais perto de zero, mais parecidas.</p>
+<h2>Três cuidados</h2><ul><li>Nunca use a cor como única pista: acrescente rótulo, traço ou símbolo.</li><li>Teste na sala. O projetor lava as cores.</li><li>A simulação é aproximada. Ela ajuda a achar problemas, mas não substitui a opinião de quem tem a condição.</li></ul>
+<section class="pensar"><h2>Para pensar</h2><p>Escolha o último gráfico que você fez. Ele sobrevive à impressão em cinza? Se não, qual é a mudança mais barata: outra paleta, um traço diferente ou um rótulo na ponta da linha?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_04/lab28_cor_integridade.ipynb" download>Notebook da aula 28</a> · <a href="../../../notas/aula_28.md">Nota da aula 28</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

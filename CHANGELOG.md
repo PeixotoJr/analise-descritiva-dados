@@ -2,6 +2,14 @@
 
 Mais recente primeiro. A partir da publicação, cada semestre letivo recebe uma versão.
 
+## 0.6.0 – 29/12/2026 (Fase 3, Unidade IV; não publicada)
+
+### Acrescentado
+- Quatro laboratórios web: `percepcao`, `cor`, `layout` e `filtros`. Os 21 previstos estão prontos.
+- Notas das aulas 21 a 36, com os números conferidos por teste. As 36 aulas têm nota.
+- Contraste, simulação de daltonismo, distância entre cores, intervalo de Wilson e verificador de grade no núcleo em JavaScript, comparados com o Python.
+- Fonte para a frequência do daltonismo (Birch, 2012) e as referências de Becker e Wickham na bibliografia da Unidade IV.
+
 ## 0.5.0 – 29/12/2026 (Fase 3, Unidade III; não publicada)
 
 ### Acrescentado

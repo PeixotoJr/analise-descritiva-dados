@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 import statsmodels.formula.api as smf
-from analise import classificacao, dados, descritiva, regressao
+from analise import classificacao, dados, descritiva, graficos, indicadores, regressao
 from analise.probabilidade import bayes
 from calculos import br, pct
 from scipy import stats
@@ -449,6 +449,232 @@ def aula_20():
         f"Aqui, {br(auc, 2)}",
         f"daria só R$ {br(ganho(0), 0)}",
         f"R$ {br(-ganho(0.2, 0.2), 0)}.",
+    ]
+
+
+def energia():
+    loj = dados.carregar("lojas_mensal.csv")
+    loj["ano"], loj["m"] = loj["mes"].astype(str).str[:4].astype(int), loj["mes"].astype(str).str[5:7].astype(int)
+    return loj, loj.pivot_table(index="loja", columns="ano", values="consumo_kwh", aggfunc="sum")
+
+
+def var(tabela, loja):
+    return tabela.loc[loja, 2025] / tabela.loc[loja, 2024] - 1
+
+
+def painel():
+    return pd.read_csv(RAIZ / "datasets/painel/painel_pedidos.csv", parse_dates=["data"])
+
+
+def aula_21():
+    m = dados.carregar("lojas_mensal.csv").groupby("loja")["receita_mil"].mean()
+    a, b = m["L01"], m["L02"]
+    return [f"${tx(a)}/{tx(b)}={tx(round(a, 1) / round(b, 1), 2)}$", tx((a / b) ** 2, 2), f"={tx(np.sqrt(a / b), 2)}$"]
+
+
+def aula_22():
+    _, k = energia()
+    v = k[2025] / k[2024] - 1
+    assert (v > 0.05).sum() == 1
+    linhas = [f"| {c} | {k.loc[c, 2024]} | {k.loc[c, 2025]} | {menos(br(v[c], 6))} |" for c in ("L01", "L02", "L04", "L06", "L12")]
+    sinal = {c: ("+" if v[c] > 0 else "") + menos(pct(v[c])) for c in ("L04", "L06", "L01", "L02")}
+    return [*linhas, f"142,2 | **+{pct(v['L12'])}**", *[f"| {c} | {br(k.loc[c, 2024] / 1000)} | {br(k.loc[c, 2025] / 1000)} | {s} |" for c, s in sinal.items()]]
+
+
+def aula_23():
+    loj, k = energia()
+    d = loj[loj["ano"] == 2025]
+    g = d.groupby("loja").agg(k=("consumo_kwh", "sum"), a=("area_m2", "first"))
+    g["i"] = g["k"] / g["a"] / 12
+    assert (g["i"].idxmax(), g["i"].idxmin(), g["k"].idxmax()) == ("L02", "L01", "L01")
+    q = d["consumo_kwh"] / 1000
+    return [
+        f"L02, {br(g['i'].max())} kWh por m² ao mês; L01, {br(g['i'].min())}",
+        f"{br(k[2024].sum() / 1e6, 2)} milhões de kWh em 2024 e {br(k[2025].sum() / 1e6, 2)} em 2025",
+        f"mediana de {br(q.median())} mil kWh; de {br(q.min())} a {br(q.max())} mil",
+        f"$r={tx(g['a'].corr(g['i']), 2)}$",
+        f"{pct(g['k'].nlargest(3).sum() / g['k'].sum())} do total",
+    ]
+
+
+def aula_24():
+    loj = dados.carregar("lojas_mensal.csv")
+    d = loj[loj["loja"] == "L06"]
+    d = d.set_index(d["mes"].astype(str).str[:7])["receita_mil"]
+    a, b = round(d["2024-01":"2024-12"].sum()), round(d["2025-01":"2025-12"].sum())
+    t4, t3, ant = (d[i:f].sum() for i, f in (("2025-10", "2025-12"), ("2025-07", "2025-09"), ("2024-10", "2024-12")))
+    rede = loj.groupby(loj["mes"].astype(str).str[:4])["receita_mil"].sum()
+    return [
+        f"({br(b, 0)}-{br(a, 0)})/{br(a, 0)}={tx(100 * (b / a - 1))}",
+        f"as alturas são {a - 5600} e {b - 5600}",
+        f"${tx(100 * (b - a) / (a - 5600))}\\%$",
+        f"{br(a, 0)}/{a - 5600}={tx(graficos.distorcao_eixo(a, b, 5600))}",
+        f"crescemos {pct(t4 / t3 - 1)}",
+        f"R$ {br(t4, 0)} mil contra R$ {br(t3, 0)} mil",
+        f"com R$ {br(ant, 0)} mil",
+        f"**{menos(pct(t4 / ant - 1))}**",
+        f"rede cresceu {pct(rede['2025'] / rede['2024'] - 1)}",
+    ]
+
+
+def aula_25():
+    p = dados.carregar("pedidos.csv")
+    acima = (p["valor_total"] > 1350).groupby(p["categoria"]).mean()
+    assert (p["prazo_entrega_dias"] <= 9).mean() >= 0.90 > (p["prazo_entrega_dias"] <= 7).mean()
+    return [
+        f"percentil 70 é R$ {br(p.loc[p['categoria'] == 'Móveis', 'valor_total'].quantile(0.7), 0)}",
+        *[f"| {c} | {pct(v)} |" for c, v in acima.items()],
+        f"| Rede | {pct((p['valor_total'] > 1350).mean())} |",
+    ]
+
+
+def aula_26():
+    g = dados.carregar("pedidos.csv").groupby("canal")["valor_total"]
+    q, m, s, n = g.quantile([0.25, 0.5, 0.75]).unstack(), g.mean(), g.std(), g.size()
+    e = s / np.sqrt(n)
+    f = lambda v: br(v, 0)  # noqa: E731
+    return [
+        *[f"| {c} | {f(n[c])} | {f(q.loc[c, 0.25])} | {f(q.loc[c, 0.5])} | {f(q.loc[c, 0.75])} | {f(m[c])} | {f(s[c])} | {f(e[c])} |" for c in n.index],
+        f"loja e aplicativo: R$ {f(m['Loja'] - m['Aplicativo'])}.",
+        f"\\approx{f(np.hypot(e['Loja'], e['Aplicativo']))}$",
+    ]
+
+
+def aula_27():
+    n = dados.carregar("pedidos.csv")
+    n = pd.to_datetime(n["data"]).dt.dayofweek.value_counts().sort_index().to_numpy()
+    d = pd.Series(pd.date_range("2025-01-01", "2025-12-31")).dt.dayofweek.value_counts().sort_index().to_numpy()
+    s = np.random.default_rng(1).poisson(n.sum() / 365 * d, (5000, 7)) / d
+    nomes = ("Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo")
+    return [
+        *[f"| {c} | {a} | {b} | {br(a / b, 2)} |" for c, a, b in zip(nomes, n, d, strict=True)],
+        f"**{br(np.median(np.ptp(s, axis=1)), 2)}**",
+        f"**{br(np.ptp(n / d), 2)}**",
+    ]
+
+
+def aula_28():
+    c = graficos.contraste
+    v, m, w, z = "#D70000", "#132190", "#FFFFFF", "#87B7FE"
+    a, b = (br(graficos.luminancia(x), 4) for x in (v, m))
+    pares = (
+        ("Vermelho sobre azul-marinho", v, m),
+        ("Vermelho sobre branco", v, w),
+        ("Branco sobre azul-marinho", w, m),
+        ("Azul-claro sobre azul-marinho", z, m),
+    )
+    conta = (float(a.replace(",", ".")) + 0.05) / (float(b.replace(",", ".")) + 0.05)
+    return [f"vermelho {a}; azul-marinho {b}", f"={tx(conta, 2)}$", *[f"| {nome} | {br(c(x, y), 2)} |" for nome, x, y in pares]]
+
+
+def aula_29():
+    loj, k = energia()
+    r = loj.pivot_table(index="loja", columns="ano", values="receita_mil", aggfunc="sum")
+    x = loj[loj["loja"] == "L12"].pivot_table(index="m", columns="ano", values="consumo_kwh")
+    extra = k.loc["L12", 2025] - k.loc["L12", 2024]
+    return [
+        f"caiu {pct(1 - k[2025].sum() / k[2024].sum())} de 2024",
+        f"subiu {pct(var(k, 'L12'))}, ou {br(extra / 1000)} mil kWh",
+        f"Em {(x[2025] > x[2024]).sum()} dos 12 meses",
+        f"vendeu {pct(var(r, 'L12'))} mais",
+        f"vendeu {pct(var(r, 'L04'))} mais e gastou só {pct(var(k, 'L04'))}",
+        f"R$ {br(0.8 * extra, 0)}",
+    ]
+
+
+def ate_sete():
+    p = painel()
+    return p.assign(ok=p["prazo_entrega_dias"] <= 7).groupby("canal")["ok"].agg(["size", "sum"])
+
+
+def aula_30():
+    g = ate_sete()
+    t, m = g["sum"] / g["size"], g["sum"].sum() / g["size"].sum()
+    return [
+        *[f"| {c} | {br(g.loc[c, 'size'], 0)} | {br(g.loc[c, 'sum'], 0)} | {pct(t[c])} |" for c in g.index],
+        f"/3={tx(100 * t.mean())}",
+        f"{br(g['sum'].sum(), 0)}/3.000={tx(100 * m)}",
+        f"={tx(100 * (round(100 * m, 1) - 90) / 90)}\\%$. Perto",
+    ]
+
+
+def aula_31():
+    _, k = energia()
+    assert k[2025].idxmax() == "L01" and (k[2025] / k[2024]).idxmax() != "L01"
+    return ["$3+3+6=12$; $8+4=12$"]
+
+
+def aula_32():
+    p, c = dados.carregar("pedidos.csv"), dados.carregar("clientes.csv")
+    j = p.merge(c, on="id_cliente", validate="many_to_one")
+    n = j["id_cliente"].nunique()
+    return [
+        f"{br(len(c), 0)} | {br(len(j), 0)} linhas, {br(n, 0)} clientes distintos",
+        f"Os {len(c) - n} clientes sem pedido",
+        f"| Satisfação média | {br(c['satisfacao'].mean(), 2)} | {br(j['satisfacao'].mean(), 2)} |",
+        f"| Renda média | R$ {br(c['renda_mensal'].mean(), 0)} | R$ {br(j['renda_mensal'].mean(), 0)} |",
+        f"| Cancelamento | {pct(c['cancelou'].mean())} | {pct(j['cancelou'].mean())} |",
+    ]
+
+
+def aula_33():
+    p = painel()
+    g, t = p.groupby(["canal", "categoria"])["atrasou"].agg(["sum", "size"]), p.groupby("canal")["atrasou"].mean()
+    assert len(g) == 12 and g["size"].min() > 80 and (g["sum"] / g["size"]).idxmax() == ("Aplicativo", "Utilidades")
+    (k, n), (k2, n2) = g.loc[("Aplicativo", "Utilidades")], g.loc[("Site", "Móveis")]
+    a, b = indicadores.wilson(k, n), indicadores.wilson(k2, n2)
+    assert a[0] < t["Aplicativo"] < a[1] and b[0] < t["Site"] < b[1] and min(a[0], b[0]) > p["atrasou"].mean()
+    return [
+        f"{k}/{n}={tx(100 * k / n)}",
+        f"de {pct(a[0])} a {pct(a[1])}",
+        f"{pct(k2 / n2)} ({k2} de {n2}), de {pct(b[0])} a {pct(b[1])}",
+        f"canal** ({pct(t['Aplicativo'])})",
+        f"taxa do site, {pct(t['Site'])}",
+        f"rede** ({pct(p['atrasou'].mean())})",
+    ]
+
+
+def aula_34():
+    p, g = painel(), ate_sete()
+    d = p[(p["canal"] == "Loja") & (p["prazo_entrega_dias"] <= 7)]
+    w = {c: indicadores.wilson(g.loc[c, "sum"], g.loc[c, "size"]) for c in ("Aplicativo", "Site")}
+    t = g["sum"] / g["size"]
+    assert not indicadores.auditar_texto("76,3% contra 77,8%; 99,9% em até 7 dias", {**(100 * t).to_dict(), "limite": 7})["sem_origem"]
+    return [
+        f"{pct(t['Aplicativo'])} contra {pct(t['Site'])}",
+        f"{br(g.loc['Loja', 'sum'], 0)} de {br(g.loc['Loja', 'size'], 0)}",
+        f"{d['atrasou'].sum()} dos {br(len(d), 0)} atrasaram, {pct(d['atrasou'].mean())}",
+        f"{pct(w['Aplicativo'][0])} a {pct(w['Aplicativo'][1])} no aplicativo e {pct(w['Site'][0])} a {pct(w['Site'][1])} no site",
+        "1,5 ponto" if round(100 * (t["Site"] - t["Aplicativo"]), 1) in (1.4, 1.5) else "erro",
+    ]
+
+
+def aula_35():
+    p = painel()
+    m = p["data"].dt.month
+    e = pd.concat([p, p[m == 12]])
+    k = e["data"].dt.month
+    linhas = [
+        ("Número de pedidos", br(len(p), 0), br(len(e), 0)),
+        ("Soma do valor", br(p["valor_total"].sum(), 2), br(e["valor_total"].sum(), 2)),
+        ("Taxa de atraso", pct(p["atrasou"].mean()), pct(e["atrasou"].mean())),
+        ("Pedidos em fevereiro", (m == 2).sum(), (k == 2).sum()),
+        ("Pedidos em dezembro", (m == 12).sum(), (k == 12).sum()),
+    ]
+    return [*[f"| {a} | {b} | {c} |" for a, b, c in linhas], f"é de {pct(len(e) / len(p) - 1)}"]
+
+
+def aula_36():
+    p = painel().groupby("canal")["atrasou"].agg(["mean", "size"])
+    a, s, n = p.loc["Aplicativo", "mean"], p.loc["Site", "mean"], p.loc["Aplicativo", "size"]
+    ep = lambda k: 100 * np.sqrt((a * (1 - a) + s * (1 - s)) / k)  # noqa: E731
+    k = int(n * 60 / 365 / 2)
+    return [
+        f"cerca de {n * 60 / 365:.0f}, ou **{k} por grupo**",
+        f"de {pct(a)} para {pct(s)}, uma queda de {br(100 * (a - s))} pontos",
+        f"é de {br(ep(k))} pontos",
+        f"**{br(1.96 * ep(k))} pontos**",
+        f"cai para {br(1.96 * ep(500))} pontos",
     ]
 
 

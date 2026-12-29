@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Três cliques até o culpado – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 33</p>
+<h1>Três cliques até o culpado</h1>
+</div></header>
+<main>
+<p class="abre">Filtre o painel de entregas até achar um recorte assustador. Depois olhe <strong>quantos pedidos</strong> há nele. Com 60 recortes possíveis, algum sempre será o pior, mesmo que nada de diferente aconteça lá.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="canal">Canal</label><select id="canal"></select></div><div><label class="nome" for="categoria">Categoria</label><select id="categoria"></select></div><div><label class="nome" for="cidade">Cidade</label><select id="cidade"></select></div><label class="opcao"><input type="checkbox" id="aviso"><span>Avisar quando o grupo é pequeno</span></label><fieldset><legend>Dados</legend><label class="opcao"><input type="radio" name="dados" value="reais" checked><span>Os da base</span></label><label class="opcao"><input type="radio" name="dados" value="acaso"><span>Sorteio: canal é a única diferença</span></label></fieldset><div class="botoes"><button type="button" id="sortear" class="leve">Sortear de novo</button></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<div id="cartao" style="border:1px solid #C9D3E6;padding:.9rem 1.1rem"><p id="c_titulo" style="margin:0;color:#5B6280"></p><p id="c_valor" style="margin:0;font-size:2.4rem;font-weight:650;line-height:1.2"></p><p id="c_nota" style="margin:0"></p></div><h2 class="sub">O que estes pedidos permitem dizer</h2><svg id="faixa"></svg><h2 class="sub">Os 60 recortes</h2><svg id="funil"></svg><dl class="numeros"><div><dt>Recortes que você olhou</dt><dd id="n_rec"></dd></div><div><dt>Com menos de 30 pedidos</dt><dd id="n_peq"></dd></div><div><dt>Pior recorte</dt><dd id="n_pior"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>A faixa é o intervalo de Wilson, de 95%, próprio para proporções com poucos casos. O limite de 30 pedidos é uma convenção do curso, e não uma lei.</p>
+<h2>O teste do sorteio</h2><p>No modo de sorteio, cada pedido atrasa com a taxa do seu canal, sem nenhuma diferença entre cidades ou categorias. Mesmo assim, aparece um pior recorte, e ele muda a cada sorteio. Se o pior da base não é pior que os do sorteio, a explicação mais simples é o acaso.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Quantos recortes você olhou antes de achar o pior? Que diferença isso faz para quem recebe só a manchete? O que você faria com essa pista antes de trocar a transportadora?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_04/lab33_filtros.ipynb" download>Notebook da aula 33</a> · <a href="../../../notas/aula_33.md">Nota da aula 33</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="../../nucleo/dados.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

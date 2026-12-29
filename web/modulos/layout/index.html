@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conserte este painel – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 31</p>
+<h1>Conserte este painel</h1>
+</div></header>
+<main>
+<p class="abre">Todos os dados estão na tela, e a diretora abriu uma vez só. Mova, redimensione e <strong>retire</strong> blocos até o painel responder às perguntas dela: cumprimos o prazo? Está melhorando? Onde agir?</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div><label class="nome" for="base">Começar de</label><select id="base"><option value="ruim" selected>Painel que ninguém abre</option><option value="bom">Uma solução possível</option></select></div><div><label class="nome" for="bloco">Bloco escolhido</label><select id="bloco"></select></div><div><div class="linha-nome"><label for="w">Largura</label><output for="w"></output></div><input type="range" id="w" min="1" max="12" step="1" value="3" data-unidade=" col."></div><div><div class="linha-nome"><label for="h">Altura</label><output for="h"></output></div><input type="range" id="h" min="1" max="6" step="1" value="3" data-unidade=" lin."></div><label class="opcao"><input type="checkbox" id="tem" checked><span>Manter este bloco na tela</span></label><p class="dica">Arraste o bloco no desenho ou use as setas do teclado.</p><label class="opcao"><input type="checkbox" id="celular"><span>Ver no celular</span></label>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<svg id="fig"></svg><dl class="numeros"><div><dt>Problemas</dt><dd id="n_prob"></dd></div><div><dt>Blocos na tela</dt><dd id="n_bl"></dd></div><div><dt>Altura, em linhas</dt><dd id="n_alt"></dd></div></dl><ul id="avisos" style="padding-left:1.2rem"></ul>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>Doze colunas dividem bem por 2, 3, 4 e 6. O verificador só mede a grade: sobreposição, excesso e ordem. Ele não sabe se as perguntas são as certas. Isso se descobre com um usuário e papel.</p>
+<h2>Três níveis</h2><ol><li><strong>Visão geral:</strong> cartões com meta, no alto.</li><li><strong>Tendência e comparação:</strong> o gráfico da pergunta principal é o maior.</li><li><strong>Detalhe:</strong> a tabela, por último, para quem precisa agir.</li></ol>
+<section class="pensar"><h2>Para pensar</h2><p>Que bloco foi mais difícil de tirar? Quem sentiria falta dele, e em que reunião? Se ninguém fizer a pergunta que o bloco responde, por que ele está na tela?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_04/lab31_layout.ipynb" download>Notebook da aula 31</a> · <a href="../../../notas/aula_31.md">Nota da aula 31</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>

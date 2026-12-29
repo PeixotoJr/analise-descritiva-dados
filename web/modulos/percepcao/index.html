@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu olho mede bem? – Análise Descritiva de Dados</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../nucleo/katex/katex.min.css">
+<link rel="stylesheet" href="../../nucleo/estilo.css">
+</head>
+<body>
+<a class="pular" href="#lab">Ir para o laboratório</a>
+<header class="topo"><div>
+<p>Análise Descritiva de Dados · <a href="../../index.html">Laboratórios web</a> · Aula 21</p>
+<h1>Seu olho mede bem?</h1>
+</div></header>
+<main>
+<p class="abre">Um gráfico traduz números em posição, comprimento, ângulo ou área. Nem todos se leem com a mesma precisão. Estime <strong>quantos por cento de A vale B</strong> em vários desenhos e descubra em quais você erra mais.</p>
+<section class="lab" id="lab" aria-label="Laboratório">
+<form class="controles" id="controles" autocomplete="off">
+<div class="principal"><div class="linha-nome"><label for="palpite">B vale</label><output for="palpite"></output></div><input type="range" id="palpite" min="0" max="100" step="1" value="50" data-unidade="% de A"></div><div class="botoes principal"><button type="button" id="conferir">Conferir</button><button type="button" id="proxima" class="leve">Próximo desenho</button></div>
+<div class="botoes"><button type="reset" class="leve">Recomeçar</button></div>
+</form>
+<div class="figura">
+<h2 class="sub" id="pergunta"></h2><svg id="fig"></svg><h2 class="sub">Seu erro médio em cada desenho</h2><svg id="placar"></svg><dl class="numeros"><div><dt>Rodadas</dt><dd id="n_rod"></dd></div><div><dt>Erro médio</dt><dd id="n_erro"></dd></div><div><dt>Último erro</dt><dd id="n_ult"></dd></div></dl>
+<p id="erro" role="alert" hidden></p>
+<div class="leitura" aria-live="polite"><p id="leitura"></p><p id="leitura2"></p></div>
+</div>
+</section>
+<h2>A conta</h2><div class="equacao" id="eq"></div><p>Nos círculos, o valor está na <strong>área</strong>. Se alguém dobrar o raio para mostrar o dobro, a área fica quatro vezes maior. Para dobrar a área, o raio cresce só 1,41 vez.</p>
+<h2>O que fazer com isso</h2><p>Dê a posição ao dado mais importante. Deixe área e cor para “grande ou pequeno”. A pizza serve para uma ideia só, como “quase metade”. E, quando o número importa, escreva-o. A ordem costuma ser posição, comprimento, ângulo e área, como em Cleveland e McGill (1984). Com poucas rodadas, a sua pode ser outra: junte os resultados da turma.</p>
+<section class="pensar"><h2>Para pensar</h2><p>Em qual desenho você errou mais? Procure um painel ou uma notícia que use esse desenho para o número principal. Como você o refaria?</p></section>
+</main>
+<footer><div>
+<!-- links:inicio -->
+<p><a href="../../../laboratorios/unidade_04/lab21_percepcao.ipynb" download>Notebook da aula 21</a> · <a href="../../../notas/aula_21.md">Nota da aula 21</a></p>
+<!-- links:fim -->
+<p>Rede Aroeira: empresa fictícia, dados sintéticos. Nada do que você digita sai do seu aparelho.</p>
+</div></footer>
+<script src="../../nucleo/katex/katex.min.js"></script>
+<script src="../../nucleo/estatistica.js"></script>
+<script src="../../nucleo/interface.js"></script>
+<script src="modulo.js"></script>
+</body>
+</html>
